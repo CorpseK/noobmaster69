@@ -16,6 +16,12 @@ what you give them, even after you part ways.
 - **Checked, not just ordered**: a re-dress is checked again 2 seconds later, and loaded dismissed followers are
   checked one at a time in the background (one NPC every half second), so an NPC another mod undressed silently gets
   dressed again. In crowded cells at most two NPCs are dressed per frame, which keeps the load hitch small.
+- **No load lag in crowded homes** (1.0.4): a dismissed follower who still wears exactly their original outfit is
+  "parked". The outfit goes back on the NPC (in memory) and the pieces they wear get the outfit marker again, so the
+  game dresses them during the load screen like any other NPC. Without this, every dismissed follower was stripped
+  on cell load and dressed again afterwards, and each re-dress rebuilt that NPC's 3D (about 0.4s each). When they
+  follow you again they are released as before. Followers wearing other gear keep the re-dress. If the game does not
+  accept the outfit marker, the plugin undoes it and logs "Could not park".
 - **Leaves intended undressing alone**: NPCs in the Skystone Castle pool (`LA_SS_NakedEffect`, or any active effect
   named "naked"/"undress"), in a SexLab animation (`SexLabAnimatingFaction`) or enslaved in Diary of Mine
   (`DOMPlayerSlaveFaction`) are not re-dressed and their remembered set is not changed. When it is over, the other

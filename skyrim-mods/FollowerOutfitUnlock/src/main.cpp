@@ -26,6 +26,7 @@
 #include <mutex>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 using namespace std::literals;
@@ -37,6 +38,7 @@ namespace
 	constexpr std::uint32_t kSerializationID = 'FOUL';
 	constexpr std::uint32_t kRecordReleased = 'RLSD';
 	constexpr std::uint32_t kRecordWorn = 'WORN';
+	constexpr std::uint32_t kRecordParked = 'PRK2';  // actor -> outfit it was parked with
 	constexpr std::uint32_t kRecordVersion = 1;
 	constexpr RE::FormID    kPlayerID = 0x14;
 
@@ -226,6 +228,37 @@ namespace
 			npc->sleepOutfit = original.sleepOutfit;
 		}
 		g_originals.clear();
+	}
+
+	// Record the original outfits without clearing them (parked actors keep their default outfit).
+	void RememberOriginalOutfits(RE::TESNPC* a_npc)
+	{
+		std::scoped_lock lock(g_lock);
+		if (!g_originals.contains(a_npc)) {
+			g_originals.emplace(a_npc, OriginalOutfits{ a_npc->defaultOutfit, a_npc->sleepOutfit });
+		}
+	}
+
+	// ---- Parking ----------------------------------------------------------------------------
+	// A dismissed released follower who still wears exactly their original outfit is "parked":
+	// the outfit goes back on the NPC base (in memory) and the worn copies get the outfit marker
+	// again. The engine then dresses them itself while the cell loads, like any other NPC,
+	// instead of stripping them and us equipping everything again after the load screen (that
+	// re-dress rebuilds each NPC's 3D, about 0.4s per NPC, and lagged crowded player homes).
+	// Rejoining the party releases them again (markers off, outfit cleared).
+	std::unordered_map<RE::FormID, RE::FormID> g_parked;  // actor -> outfit; under g_lock, in the co-save
+	std::unordered_set<RE::FormID> g_parkFailed;  // main thread only; engine did not accept, do not retry this session
+
+	bool IsParked(RE::FormID a_actorID)
+	{
+		std::scoped_lock lock(g_lock);
+		return g_parked.contains(a_actorID);
+	}
+
+	void Unpark(RE::FormID a_actorID)
+	{
+		std::scoped_lock lock(g_lock);
+		g_parked.erase(a_actorID);
 	}
 
 	// ---- Remember / restore what a released follower wears ---------------------------------
@@ -480,6 +513,123 @@ namespace
 		return equipped.size();
 	}
 
+	// Park a dismissed, fully dressed released actor (see "Parking" above). Only when every piece of
+	// the original outfit is a plain armor that the actor wears right now and is in the remembered
+	// set: then the engine's outfit is exactly what they wear and it never hands out new copies.
+	// Extra remembered pieces (a shield, say) are not outfit items; the re-dress path keeps those.
+	void TryPark(RE::Actor* a_actor)
+	{
+		const auto id = a_actor->GetFormID();
+		if (a_actor->IsPlayerTeammate() || !IsReleased(id) || IsParked(id) || g_parkFailed.contains(id)) {
+			return;
+		}
+		const auto npc = a_actor->GetActorBase();
+		if (!npc) {
+			return;
+		}
+		const auto remembered = GetRemembered(id);
+
+		// Which outfit: the one the NPC base had when we cleared it, the one on the base right now
+		// (SPID's outfit distribution sets its outfit after load), or the one recorded on release.
+		std::vector<RE::BGSOutfit*> candidates;
+		auto addCandidate = [&](RE::BGSOutfit* a_outfit) {
+			if (a_outfit && !a_outfit->outfitItems.empty() && std::ranges::find(candidates, a_outfit) == candidates.end()) {
+				candidates.push_back(a_outfit);
+			}
+		};
+		addCandidate(npc->defaultOutfit);
+		addCandidate(GetOriginalDefaultOutfit(npc));
+		{
+			std::scoped_lock lock(g_lock);
+			if (const auto it = g_released.find(id); it != g_released.end()) {
+				addCandidate(RE::TESForm::LookupByID<RE::BGSOutfit>(it->second));
+			}
+		}
+
+		RE::BGSOutfit*                  outfit = nullptr;
+		std::vector<RE::ExtraDataList*> worn;
+		std::string                     why;
+		for (const auto candidate : candidates) {
+			std::vector<RE::ExtraDataList*> lists;
+			std::string                     miss;
+			for (const auto form : candidate->outfitItems) {
+				const auto armor = form ? form->As<RE::TESObjectARMO>() : nullptr;
+				if (!armor) {
+					miss = std::format("has a non-armor entry {}", Describe(form));
+					break;
+				}
+				if (std::ranges::find(remembered, armor->GetFormID()) == remembered.end()) {
+					miss = std::format("{} is not in the remembered set", Describe(armor));
+					break;
+				}
+				RE::ExtraDataList* wornList = nullptr;
+				if (const auto entry = FindEntry(a_actor, armor); entry && entry->extraLists) {
+					for (const auto xList : *entry->extraLists) {
+						if (IsWornList(xList)) {
+							wornList = xList;
+							break;
+						}
+					}
+				}
+				if (!wornList) {
+					miss = std::format("{} is not worn right now", Describe(armor));
+					break;
+				}
+				lists.push_back(wornList);
+			}
+			if (miss.empty()) {
+				outfit = candidate;
+				worn = std::move(lists);
+				break;
+			}
+			why += std::format("{}outfit [{:08X}]: {}", why.empty() ? "" : "; ", candidate->GetFormID(), miss);
+		}
+		if (!outfit) {
+			static std::unordered_map<RE::FormID, std::string> logged;  // main thread only; log each reason once
+			if (candidates.empty()) {
+				why = "no outfit found";
+			}
+			if (auto& last = logged[id]; last != why) {
+				last = why;
+				logger::info("Not parking {} (keeps the re-dress): {}", Describe(a_actor), why);
+			}
+			return;
+		}
+
+		std::vector<RE::ExtraDataList*> marked;
+		for (const auto xList : worn) {
+			if (const auto existing = xList->GetByType<RE::ExtraOutfitItem>()) {
+				existing->id = outfit->GetFormID();
+				continue;
+			}
+			const auto xOutfit = RE::BSExtraData::Create<RE::ExtraOutfitItem>();
+			xOutfit->id = outfit->GetFormID();
+			xOutfit->pad14 = 0;
+			xList->Add(xOutfit);
+			marked.push_back(xList);
+		}
+		npc->defaultOutfit = outfit;  // sleep outfit stays cleared, as for every released actor
+
+		// Ask the engine whether it now counts them as wearing the outfit. If not, it would hand
+		// out a fresh set on the next load: undo and keep the old re-dress for this actor.
+		if (!a_actor->HasOutfitItems(outfit)) {
+			for (const auto xList : marked) {
+				xList->RemoveByType(RE::ExtraDataType::kOutfitItem);
+			}
+			npc->defaultOutfit = nullptr;
+			g_parkFailed.insert(id);
+			logger::warn("Could not park {}: the engine does not see the outfit [{:08X}] items, keeping the re-dress",
+				Describe(a_actor), outfit->GetFormID());
+			return;
+		}
+		{
+			std::scoped_lock lock(g_lock);
+			g_parked[id] = outfit->GetFormID();
+		}
+		logger::info("Parked {}: wears outfit [{:08X}] again, the game dresses them on cell load", Describe(a_actor),
+			outfit->GetFormID());
+	}
+
 	// Did the last re-dress stick? Fix it if not, then check again (a few times at most).
 	void VerifyDressed(RE::Actor* a_actor, int a_attempt)
 	{
@@ -536,8 +686,11 @@ namespace
 				a_actor->Update3DModel();
 				ScheduleVerify(a_actor->GetFormID(), a_attempt + 1);
 			}
-		} else if (a_attempt > 0) {
-			logger::info("Check: {} is dressed now", Describe(a_actor));
+		} else {
+			if (a_attempt > 0) {
+				logger::info("Check: {} is dressed now", Describe(a_actor));
+			}
+			TryPark(a_actor);
 		}
 	}
 
@@ -550,11 +703,32 @@ namespace
 		if (!npc) {
 			return;
 		}
-		const auto outfit = GetOriginalDefaultOutfit(npc);
+		// The outfit to release from. The recorded original can be empty: SPID gives its outfit
+		// after we cleared the base, so for SPID-dressed NPCs it is the one on the base now, or the
+		// one they were parked with.
+		RE::BGSOutfit* outfit = GetOriginalDefaultOutfit(npc);
+		RE::FormID     parkedWith = 0;
+		{
+			std::scoped_lock lock(g_lock);
+			if (const auto it = g_parked.find(a_actor->GetFormID()); it != g_parked.end()) {
+				parkedWith = it->second;
+			}
+		}
+		if (!outfit && parkedWith != 0) {
+			outfit = RE::TESForm::LookupByID<RE::BGSOutfit>(parkedWith);
+		}
+		if (!outfit) {
+			outfit = npc->defaultOutfit;
+		}
 		if (!outfit) {
 			return;
 		}
+		if (parkedWith != 0) {
+			Unpark(a_actor->GetFormID());
+			logger::info("{} follows again: unparked", Describe(a_actor));
+		}
 		SuppressOutfit(npc);
+		npc->defaultOutfit = nullptr;  // also when the recorded original was already empty
 
 		std::vector<RE::FormID> stripped;
 		if (const auto changes = a_actor->GetInventoryChanges(); changes && changes->entryList) {
@@ -595,7 +769,11 @@ namespace
 		if (const auto processLists = RE::ProcessLists::GetSingleton()) {
 			processLists->ForEachHighActor([](RE::Actor* a_actor) {
 				if (a_actor && !a_actor->IsPlayerTeammate() && IsReleased(a_actor->GetFormID())) {
-					MarkRedressPending(a_actor->GetFormID(), 0);
+					if (IsParked(a_actor->GetFormID())) {
+						ScheduleVerify(a_actor->GetFormID(), 0);
+					} else {
+						MarkRedressPending(a_actor->GetFormID(), 0);
+					}
 				}
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
@@ -615,7 +793,23 @@ namespace
 		for (const auto id : ids) {
 			const auto actor = RE::TESForm::LookupByID<RE::Actor>(id);
 			const auto npc = actor ? actor->GetActorBase() : nullptr;
-			if (npc) {
+			if (!npc) {
+				continue;
+			}
+			RE::FormID parkedWith = 0;
+			{
+				std::scoped_lock lock(g_lock);
+				if (const auto it = g_parked.find(id); it != g_parked.end()) {
+					parkedWith = it->second;
+				}
+			}
+			if (parkedWith != 0) {
+				RememberOriginalOutfits(npc);  // sleep outfit stays off; default = the outfit their items are marked with
+				npc->sleepOutfit = nullptr;
+				if (const auto outfit = RE::TESForm::LookupByID<RE::BGSOutfit>(parkedWith)) {
+					npc->defaultOutfit = outfit;
+				}
+			} else {
 				SuppressOutfit(npc);
 			}
 		}
@@ -769,6 +963,9 @@ namespace
 				}
 				NoteTeammateState(actor, equipped ? "equip" : "unequip");
 				if (actor->IsPlayerTeammate()) {
+					if (IsParked(actorID)) {
+						ReleaseActor(actor);  // rejoined: tradeable again
+					}
 					MarkSnapshotPending(actorID);  // wait for equip changes to settle
 				} else if (!equipped && IsRemembered(actorID, objectID)) {
 					MarkRedressPending(actorID, objectID);  // re-dress once after the burst
@@ -800,7 +997,13 @@ namespace
 					return;
 				}
 				NoteTeammateState(actor, "3D load");
-				if (!actor->IsPlayerTeammate()) {
+				if (actor->IsPlayerTeammate()) {
+					if (IsParked(actorID)) {
+						ReleaseActor(actor);
+					}
+				} else if (IsParked(actorID)) {
+					ScheduleVerify(actorID, 0);  // the game dressed them; only fill in extra pieces if needed
+				} else {
 					MarkRedressPending(actorID, 0);
 				}
 			});
@@ -932,7 +1135,14 @@ namespace
 					continue;
 				}
 				const auto actor = RE::TESForm::LookupByID<RE::Actor>(id);
-				if (!actor || !actor->Is3DLoaded() || actor->IsPlayerTeammate() || actor->IsDead() || actor->IsDisabled()) {
+				if (!actor || !actor->Is3DLoaded() || actor->IsDead() || actor->IsDisabled()) {
+					continue;
+				}
+				if (actor->IsPlayerTeammate()) {
+					if (IsParked(id)) {
+						ReleaseActor(actor);  // recruited without an equip event or dialogue
+						break;
+					}
 					continue;
 				}
 				VerifyDressed(actor, 0);
@@ -985,6 +1195,16 @@ namespace
 				a_intfc->WriteRecordData(baseID);
 			}
 		}
+
+		if (!a_intfc->OpenRecord(kRecordParked, kRecordVersion)) {
+			logger::error("Failed to open co-save record");
+			return;
+		}
+		a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_parked.size()));
+		for (const auto& [actorID, outfitID] : g_parked) {
+			a_intfc->WriteRecordData(actorID);
+			a_intfc->WriteRecordData(outfitID);
+		}
 	}
 
 	void OnLoad(SKSE::SerializationInterface* a_intfc)
@@ -1030,9 +1250,22 @@ namespace
 						g_worn[newActor] = std::move(bases);
 					}
 				}
+			} else if (type == kRecordParked) {
+				std::uint32_t count = 0;
+				a_intfc->ReadRecordData(count);
+				for (std::uint32_t i = 0; i < count; ++i) {
+					RE::FormID actorID = 0, outfitID = 0, newActor = 0, newOutfit = 0;
+					a_intfc->ReadRecordData(actorID);
+					a_intfc->ReadRecordData(outfitID);
+					if (a_intfc->ResolveFormID(actorID, newActor) && a_intfc->ResolveFormID(outfitID, newOutfit)) {
+						g_parked[newActor] = newOutfit;
+					}
+				}
 			}
 		}
-		logger::info("Loaded {} released actor(s), {} remembered outfit(s) from co-save", g_released.size(), g_worn.size());
+		std::erase_if(g_parked, [](const auto& a_entry) { return !g_released.contains(a_entry.first); });
+		logger::info("Loaded {} released actor(s) ({} parked), {} remembered outfit(s) from co-save", g_released.size(),
+			g_parked.size(), g_worn.size());
 	}
 
 	void OnRevert(SKSE::SerializationInterface*)
@@ -1041,6 +1274,8 @@ namespace
 		std::scoped_lock lock(g_lock);
 		g_released.clear();
 		g_worn.clear();
+		g_parked.clear();
+		g_parkFailed.clear();
 		g_wasTeammate.clear();
 		g_undressedByMod.clear();
 	}
@@ -1068,7 +1303,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 0, 3, 0 },
+	.Version = REL::Version{ 1, 0, 4, 0 },
 	.Name = "FollowerOutfitUnlock"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
