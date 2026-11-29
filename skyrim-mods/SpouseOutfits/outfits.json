@@ -228,8 +228,8 @@
       "items": [["Skyrim.esm:013986", "Steel Dagger"], ["Skyrim.esm:013985", "Hunting Bow"],
                 ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
     {"name": "Aduri Sarethi", "npc": "Skyrim.esm:019BFF", "_obody_note": "Mage's Daily Outfit (áo + khăn choàng) bị clip/kéo giãn với mọi preset to hơn mặc định: dùng preset nhỏ.", "outfit": [
-      ["Mage's Daily Outfit.esp:000800", "Mage's Daily Outfit"], ["Mage's Daily Outfit.esp:000801", "Shawl"],
-      ["Mage's Daily Outfit.esp:000802", "Boots"], ["Mage's Daily Outfit.esp:000803", "Choker"]],
+      ["Mage's Daily Outfit.esp:000800", "Mage's Daily Outfit"], ["Mage's Daily Outfit.esp:000802", "Boots"],
+      ["Mage's Daily Outfit.esp:000803", "Choker"]],
       "obody_presets": ["CBBE Slim (Outfit)", "CBBE Athletic"],
       "items": [["Skyrim.esm:01399E", "Elven Dagger"], ["Skyrim.esm:01399D", "Elven Bow"],
                 ["Skyrim.esm:01397F", "Steel Arrow", 30]]},

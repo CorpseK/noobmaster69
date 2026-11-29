@@ -98,7 +98,7 @@ Trang phục đã chốt (2026-11-27). Vũ khí: đề xuất theo kỹ năng, �
 | NPC | Base ID | Quan hệ / lý do | Kỹ năng nổi bật | Trang phục | Vũ khí |
 |---|---|---|---|---|---|
 | Erdi | 00013271 | Hầu gái Blue Palace (Solitude), muốn đi khỏi đó | Smithing, 2H, 1H, Light | **Girl's Travel Outfit** (125910) | Steel Dagger |
-| Aduri Sarethi | 00019BFF | Em gái Avrusa Sarethi, muốn đi khám phá | Alchemy, Destruction, Light, Sneak | **Mage's Daily Outfit** (155656, bản không SMP) | Elven Dagger |
+| Aduri Sarethi | 00019BFF | Em gái Avrusa Sarethi, muốn đi khám phá | Alchemy, Destruction, Light, Sneak | **Mage's Daily Outfit** (155656, bản không SMP), bỏ khăn choàng (phồng lên kể cả preset ngực nhỏ, 2026-11-29) | Elven Dagger |
 | Gemma Uriel | 00014040 | Chị em với Ganna Uriel | Restoration, Enchanting, 1H, Block, Heavy | **Obi's Traveler's Romper** (176951, đã cài) | Imperial Sword + Imperial Light Shield |
 | Endarie | 0001326F | Chị em với Taarie (Radiant Raiment, Solitude) | Sneak, Speech, Illusion | **Obi's Eclipse Seductress** (Top + Pants, bỏ Hood và Blindfold) + Masquerade Shoes (mod không có giày; giày bệt giống Taarie). Đổi 2026-11-28, Common Outfit chuyển cho Aranea | Elven Dagger |
 Bỏ qua (người dùng quyết): Bujold (chị em Hilund, có chồng), Bolar (chị em Yatul, wise woman).
@@ -246,6 +246,11 @@ Vũ khí theo xuất thân (2026-11-28): chỉ số gốc không quan trọng (n
   `Scripts\Source\SpouseOutfitsUtil.psc` + `SpouseOutfitsFixEffect.psc` (bản copy ở thư mục này); compile bằng
   PapyrusCompiler của Creation Kit (import: Data\Scripts\Source của SKSE, PapyrusUtil, Data\Source\Scripts) ra
   `Scripts\*.pex` trong mod MO2. Phải tắt quản lý outfit của NFF cho follower đó, không thì NFF có thể đặt lại.
+- **Follower Outfit Unlock (FOU)** đã release 39 NPC trong danh sách. Chạy lại script sửa save (fix version mới) sẽ gọi
+  `SetOutfit` cho cả họ: game phát thêm một bộ outfit có nhãn (trùng đồ, mặc bản thường thay vì bản người chơi
+  temper/đưa). Bỏ bớt món khỏi outfit thì không cần chạy lại, FOU giữ đồ họ đang mặc: build với
+  `--keep-fix-version 1189134908` (đã làm khi bỏ khăn choàng Aduri, 2026-11-29). Đổi outfit hẳn cho NPC đã release
+  thì cần cách khác (fix version theo từng NPC, bỏ qua NPC FOU đã release).
 - Tự quyết khi build: Jordis bộ COCO 02 (bạc); Hilund thêm giày+găng Steel Plate vanilla, Argis giày+găng Dwarven;
   Camilla/Bolfrida thêm Deze Crafter Boots; bỏ áo choàng SMP và mặt nạ; người dùng cung/nỏ có thêm 30 tên/bolt.
 - Texture (2026-11-29): mod MO2 `SpouseOutfits - Texture Optimized` (ưu tiên cao nhất, không đưa lên GitHub) chứa
