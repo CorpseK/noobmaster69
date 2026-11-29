@@ -16,7 +16,7 @@ trong `Data/SKSE/Plugins/`, không có ESP/ESL/ESM → thêm/xóa giữa chừng
 | [TNGPlayerOnly](TNGPlayerOnly/) | (NSFW) Add-on cho The New Gentleman: chỉ player có addon, NPC giữ skin gốc | v0.2.0, đã test in-game |
 | [DOMTalkGate](DOMTalkGate/) | (NSFW) Add-on cho Diary of Mine: thoại DOM với NPC chưa capture chỉ hiện 30s sau khi cast spell Training Info | v0.1.0, chưa test in-game |
 | [BendWillRecruit](BendWillRecruit/) | Shout Bend Will biến NPC humanoid trúng shout (kể cả bandit) thành follower, dùng được với NFF | v0.1.0, chưa test in-game |
-| [FollowerOutfitUnlock](FollowerOutfitUnlock/) | Outfit mặc định của follower thành đồ thường: trade được, mặc đúng bản enchant/temper bạn đưa, không bị game thay lại outfit cũ, vẫn mặc đồ sau khi cho nghỉ việc | v1.0.2, đã test in-game (1.6.1170) |
+| [FollowerOutfitUnlock](FollowerOutfitUnlock/) | Outfit mặc định của follower thành đồ thường: trade được, mặc đúng bản enchant/temper bạn đưa, không bị game thay lại outfit cũ, vẫn mặc đồ sau khi cho nghỉ việc | v1.0.3, đã test in-game (1.6.1170) |
 
 ## Tải file DLL đã build sẵn
 

@@ -19,6 +19,7 @@
 #undef GetObject
 
 #include <algorithm>
+#include <cctype>
 #include <chrono>
 #include <format>
 #include <functional>
@@ -88,6 +89,30 @@ namespace
 	};
 	std::unordered_map<RE::FormID, PendingRedress> g_pendingRedress;  // main thread only
 	constexpr auto                                 kRedressSettle = std::chrono::milliseconds(250);
+	// Crowded cells: dress a few actors per frame instead of everyone in one frame.
+	constexpr std::size_t kRedressPerFrame = 2;
+
+	// After a re-dress, check a moment later that it actually took (the game can drop a queued
+	// equip, or keep the item flagged as worn without showing it).
+	struct PendingVerify
+	{
+		std::chrono::steady_clock::time_point due;
+		int                                   attempt{ 0 };
+	};
+	std::unordered_map<RE::FormID, PendingVerify> g_pendingVerify;  // main thread only
+	constexpr auto                                kVerifyDelay = std::chrono::milliseconds(2000);
+	constexpr int                                 kMaxVerifyRetries = 3;
+
+	void ScheduleVerify(RE::FormID a_actorID, int a_attempt)
+	{
+		g_pendingVerify[a_actorID] = { std::chrono::steady_clock::now() + kVerifyDelay, a_attempt };
+	}
+
+	// Other outfit managers (SPID 7's outfit manager) can undress an NPC without any equip event.
+	// A slow round-robin sweep checks one loaded released non-follower every half second.
+	constexpr auto          kSweepInterval = std::chrono::milliseconds(500);
+	std::vector<RE::FormID> g_sweepList;  // main thread only
+	std::size_t             g_sweepIndex = 0;
 
 	// a_unequipped: base form the game took off, or 0 for "3D loaded".
 	void MarkRedressPending(RE::FormID a_actorID, RE::FormID a_unequipped)
@@ -257,17 +282,136 @@ namespace
 		}
 	}
 
-	// Re-equip the remembered armor set on a released actor that is no longer following.
-	void EquipRemembered(RE::Actor* a_actor, std::string_view a_reason)
+	std::vector<RE::FormID> GetRemembered(RE::FormID a_actorID)
 	{
-		std::vector<RE::FormID> bases;
-		{
-			std::scoped_lock lock(g_lock);
-			const auto       it = g_worn.find(a_actor->GetFormID());
-			if (it == g_worn.end()) {
-				return;
+		std::scoped_lock lock(g_lock);
+		const auto       it = g_worn.find(a_actorID);
+		return it != g_worn.end() ? it->second : std::vector<RE::FormID>{};
+	}
+
+	bool IsWornByInventory(RE::Actor* a_actor, RE::TESBoundObject* a_object)
+	{
+		const auto entry = FindEntry(a_actor, a_object);
+		if (!entry || !entry->extraLists) {
+			return false;
+		}
+		for (const auto xList : *entry->extraLists) {
+			if (IsWornList(xList)) {
+				return true;
 			}
-			bases = it->second;
+		}
+		return false;
+	}
+
+	// ---- Mods that undress NPCs on purpose -------------------------------------------------
+	// e.g. the Skystone Castle pool: a trigger casts LA_NakedSpell, whose effect LA_SS_NakedEffect
+	// takes the clothes off and puts them back when the NPC leaves. While such an effect is active
+	// we leave the NPC alone; when it ends we check they got dressed again.
+
+	RE::FormID g_skystoneNakedEffect = 0;  // set on kDataLoaded, 0 if Skystone Castle is not loaded
+
+	bool IsUndressEffect(const RE::EffectSetting* a_effect)
+	{
+		if (!a_effect) {
+			return false;
+		}
+		if (g_skystoneNakedEffect != 0 && a_effect->GetFormID() == g_skystoneNakedEffect) {
+			return true;
+		}
+		// Generic: other mods' undress / bathing effects usually say so in their name.
+		const char* name = a_effect->GetName();
+		if (!name || !*name) {
+			return false;
+		}
+		std::string lower(name);
+		std::ranges::transform(lower, lower.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
+		return lower.find("naked") != std::string::npos || lower.find("undress") != std::string::npos;
+	}
+
+	const RE::EffectSetting* FindUndressEffect(RE::Actor* a_actor)
+	{
+		const auto magicTarget = a_actor->AsMagicTarget();
+		const auto effects = magicTarget ? magicTarget->GetActiveEffectList() : nullptr;
+		if (!effects) {
+			return nullptr;
+		}
+		for (const auto active : *effects) {
+			if (!active || !active->effect ||
+				active->flags.any(RE::ActiveEffect::Flag::kInactive, RE::ActiveEffect::Flag::kDispelled)) {
+				continue;
+			}
+			if (IsUndressEffect(active->effect->baseEffect)) {
+				return active->effect->baseEffect;
+			}
+		}
+		return nullptr;
+	}
+
+	// SexLab strips actors for an animation and dresses them again afterwards; they are in
+	// SexLabAnimatingFaction meanwhile. Diary of Mine manages its slaves' clothes itself.
+	RE::TESFaction* g_sexlabAnimating = nullptr;  // SexLab.esm 00E50F
+	RE::TESFaction* g_domSlave = nullptr;         // DiaryOfMine.esm 56C505
+
+	void LookupUndressMods()
+	{
+		const auto dataHandler = RE::TESDataHandler::GetSingleton();
+		if (!dataHandler) {
+			return;
+		}
+		g_skystoneNakedEffect = dataHandler->LookupFormID(0x6EC94F, "SkystoneCastle.esp");  // LA_SS_NakedEffect
+		g_sexlabAnimating = dataHandler->LookupForm<RE::TESFaction>(0x00E50F, "SexLab.esm");
+		g_domSlave = dataHandler->LookupForm<RE::TESFaction>(0x56C505, "DiaryOfMine.esm");
+		logger::info("Leaving NPCs alone while: Skystone pool effect {}, SexLab animation {}, Diary of Mine slave {}",
+			g_skystoneNakedEffect ? "found" : "not loaded", g_sexlabAnimating ? "found" : "not loaded",
+			g_domSlave ? "found" : "not loaded");
+	}
+
+	// Why another mod has this actor undressed on purpose, or empty if it does not.
+	std::string UndressReason(RE::Actor* a_actor)
+	{
+		if (g_sexlabAnimating && a_actor->IsInFaction(g_sexlabAnimating)) {
+			return "SexLab animation";
+		}
+		if (g_domSlave && a_actor->IsInFaction(g_domSlave)) {
+			return "Diary of Mine slave (DOM handles their clothes)";
+		}
+		if (const auto effect = FindUndressEffect(a_actor)) {
+			return std::format("undress effect \"{}\" [{:08X}]", effect->GetName(), effect->GetFormID());
+		}
+		return {};
+	}
+
+	std::unordered_map<RE::FormID, std::string> g_undressedByMod;  // main thread only; actor -> reason
+
+	// True while another mod is undressing this actor on purpose (logs on change).
+	bool LeftUndressed(RE::Actor* a_actor)
+	{
+		const auto reason = UndressReason(a_actor);
+		const auto id = a_actor->GetFormID();
+		const auto it = g_undressedByMod.find(id);
+		if (!reason.empty()) {
+			if (it == g_undressedByMod.end() || it->second != reason) {
+				logger::info("{}: {}, not re-dressing for now", Describe(a_actor), reason);
+			}
+			g_undressedByMod[id] = reason;
+			return true;
+		}
+		if (it != g_undressedByMod.end()) {
+			logger::info("{}: {} ended", Describe(a_actor), it->second);
+			g_undressedByMod.erase(it);
+		}
+		return false;
+	}
+
+	// Re-equip the remembered armor set on a released actor that is no longer following.
+	// Equips right away by default: we are on the main thread, and the game's equip queue
+	// often dropped queued equips right after a 3D load (seen in the 1.0.3 test log).
+	// Returns how many pieces were equipped.
+	std::size_t EquipRemembered(RE::Actor* a_actor, std::string_view a_reason, bool a_immediate = true)
+	{
+		const auto bases = GetRemembered(a_actor->GetFormID());
+		if (bases.empty() || LeftUndressed(a_actor)) {
+			return 0;
 		}
 
 		// Simple loop guard: at most 6 re-equip passes per actor per 10 seconds.
@@ -283,7 +427,7 @@ namespace
 				logger::warn("Re-dress limit reached for {} ({}): the game keeps undressing them, giving up for 10s",
 					Describe(a_actor), a_reason);
 			}
-			return;
+			return 0;
 		}
 
 		auto                    inventory = a_actor->GetInventory();
@@ -324,7 +468,7 @@ namespace
 			if (alreadyWorn) {
 				continue;
 			}
-			equipManager->EquipObject(a_actor, object, best, 1, nullptr, true, false, false, false);
+			equipManager->EquipObject(a_actor, object, best, 1, nullptr, !a_immediate, false, false, false);
 			equipped.push_back(baseID);
 		}
 		if (!equipped.empty()) {
@@ -332,6 +476,68 @@ namespace
 		}
 		if (!missing.empty()) {
 			logger::info("  {} no longer has: {}", Describe(a_actor), DescribeList(missing));
+		}
+		return equipped.size();
+	}
+
+	// Did the last re-dress stick? Fix it if not, then check again (a few times at most).
+	void VerifyDressed(RE::Actor* a_actor, int a_attempt)
+	{
+		if (LeftUndressed(a_actor)) {
+			return;
+		}
+		std::vector<RE::FormID> notWorn;
+		std::size_t             worn = 0;
+		std::size_t             shown = 0;
+		RE::BipedAnim*          biped = a_actor->Is3DLoaded() ? a_actor->GetBiped(false).get() : nullptr;
+		for (const auto baseID : GetRemembered(a_actor->GetFormID())) {
+			const auto object = RE::TESForm::LookupByID<RE::TESBoundObject>(baseID);
+			if (!object) {
+				continue;
+			}
+			if (!IsWornByInventory(a_actor, object)) {
+				notWorn.push_back(baseID);
+				continue;
+			}
+			++worn;
+			if (biped) {
+				for (const auto& slot : biped->objects) {
+					if (slot.item == object) {
+						++shown;
+						break;
+					}
+				}
+			}
+		}
+
+		if (!notWorn.empty()) {
+			// Only pieces the actor still owns count (the player may have taken some). Built lazily:
+			// the inventory map is the expensive part and most checks never get here.
+			auto inventory = a_actor->GetInventory();
+			std::erase_if(notWorn, [&](RE::FormID a_id) {
+				const auto object = RE::TESForm::LookupByID<RE::TESBoundObject>(a_id);
+				const auto invIt = object ? inventory.find(object) : inventory.end();
+				return invIt == inventory.end() || invIt->second.first <= 0;
+			});
+		}
+
+		const bool retry = a_attempt < kMaxVerifyRetries;
+		if (!notWorn.empty()) {
+			logger::info("Check: {} is not wearing {} (attempt {}/{})", Describe(a_actor), DescribeList(notWorn),
+				a_attempt + 1, kMaxVerifyRetries);
+			if (retry && EquipRemembered(a_actor, "check failed, equipping right away", true) > 0) {
+				ScheduleVerify(a_actor->GetFormID(), a_attempt + 1);
+			}
+		} else if (biped && worn > 0 && shown == 0) {
+			// Flagged as worn but nothing on the body: rebuild the 3D.
+			logger::info("Check: {} wears {} piece(s) but none are shown, refreshing 3D (attempt {}/{})",
+				Describe(a_actor), worn, a_attempt + 1, kMaxVerifyRetries);
+			if (retry) {
+				a_actor->Update3DModel();
+				ScheduleVerify(a_actor->GetFormID(), a_attempt + 1);
+			}
+		} else if (a_attempt > 0) {
+			logger::info("Check: {} is dressed now", Describe(a_actor));
 		}
 	}
 
@@ -383,13 +589,13 @@ namespace
 		SnapshotWorn(a_actor);
 	}
 
-	// Dress every loaded released actor that is not currently following.
+	// Dress every loaded released actor that is not currently following (spread over frames).
 	void RedressLoadedNonTeammates()
 	{
 		if (const auto processLists = RE::ProcessLists::GetSingleton()) {
 			processLists->ForEachHighActor([](RE::Actor* a_actor) {
 				if (a_actor && !a_actor->IsPlayerTeammate() && IsReleased(a_actor->GetFormID())) {
-					EquipRemembered(a_actor, "save loaded");
+					MarkRedressPending(a_actor->GetFormID(), 0);
 				}
 				return RE::BSContainer::ForEachResult::kContinue;
 			});
@@ -629,7 +835,9 @@ namespace
 					continue;
 				}
 				const auto actor = RE::TESForm::LookupByID<RE::Actor>(it->first);
-				if (actor && actor->IsPlayerTeammate()) {
+				// Not while stripped for a scene / the pool: that would remember a half-empty set.
+				// Dressing again afterwards fires equip events, which snapshot then.
+				if (actor && actor->IsPlayerTeammate() && !LeftUndressed(actor)) {
 					SnapshotWorn(actor);
 				}
 				it = g_pendingSnapshots.erase(it);
@@ -637,14 +845,16 @@ namespace
 		}
 
 		if (!g_pendingRedress.empty()) {
-			const auto now = std::chrono::steady_clock::now();
-			for (auto it = g_pendingRedress.begin(); it != g_pendingRedress.end();) {
+			const auto  now = std::chrono::steady_clock::now();
+			std::size_t done = 0;
+			for (auto it = g_pendingRedress.begin(); it != g_pendingRedress.end() && done < kRedressPerFrame;) {
 				if (now - it->second.last < kRedressSettle) {
 					++it;
 					continue;
 				}
+				++done;
 				const auto actor = RE::TESForm::LookupByID<RE::Actor>(it->first);
-				if (actor && !actor->IsPlayerTeammate()) {
+				if (actor && !actor->IsPlayerTeammate() && !actor->IsDead()) {
 					std::string reason;
 					if (it->second.loaded) {
 						reason = "3D loaded";
@@ -653,9 +863,80 @@ namespace
 						reason += reason.empty() ? "" : " + ";
 						reason += "game unequipped " + DescribeList(it->second.unequipped);
 					}
-					EquipRemembered(actor, reason + " while not following");
+					if (EquipRemembered(actor, reason + " while not following") > 0) {
+						ScheduleVerify(it->first, 0);
+					}
 				}
 				it = g_pendingRedress.erase(it);
+			}
+		}
+
+		if (!g_pendingVerify.empty()) {
+			const auto  now = std::chrono::steady_clock::now();
+			std::size_t done = 0;
+			for (auto it = g_pendingVerify.begin(); it != g_pendingVerify.end() && done < kRedressPerFrame;) {
+				if (now < it->second.due || g_pendingRedress.contains(it->first)) {
+					++it;  // not yet, or a new re-dress is coming anyway
+					continue;
+				}
+				++done;
+				const auto id = it->first;
+				const auto attempt = it->second.attempt;
+				it = g_pendingVerify.erase(it);
+				const auto actor = RE::TESForm::LookupByID<RE::Actor>(id);
+				if (actor && !actor->IsPlayerTeammate() && !actor->IsDead()) {
+					VerifyDressed(actor, attempt);  // may re-add itself to g_pendingVerify
+					break;                          // iterator may be invalid after a re-add
+				}
+			}
+		}
+
+		// Actors another mod had undressed (pool, SexLab, ...): once a second, see whether that
+		// is over; then give the other mod 2s to dress them and fill in whatever is missing.
+		static auto nextWatch = std::chrono::steady_clock::now();
+		if (const auto now = std::chrono::steady_clock::now(); now >= nextWatch && !g_undressedByMod.empty()) {
+			nextWatch = now + std::chrono::seconds(1);
+			std::vector<RE::FormID> ids;
+			for (const auto& [id, reason] : g_undressedByMod) {
+				ids.push_back(id);
+			}
+			for (const auto id : ids) {
+				const auto actor = RE::TESForm::LookupByID<RE::Actor>(id);
+				if (!actor || !actor->Is3DLoaded() || actor->IsDead()) {
+					g_undressedByMod.erase(id);  // out of sight: the 3D-load path takes over
+					continue;
+				}
+				// Followers stay watched too (else every snapshot attempt logs them again); for them
+				// the dressing-again equip events update the remembered set, no check needed.
+				if (!LeftUndressed(actor) && !actor->IsPlayerTeammate()) {
+					ScheduleVerify(id, 0);
+				}
+			}
+		}
+
+		static auto nextSweep = std::chrono::steady_clock::now();
+		if (const auto now = std::chrono::steady_clock::now(); now >= nextSweep) {
+			nextSweep = now + kSweepInterval;
+			if (g_sweepIndex >= g_sweepList.size()) {
+				g_sweepIndex = 0;
+				g_sweepList.clear();
+				std::scoped_lock lock(g_lock);
+				for (const auto& [actorID, bases] : g_worn) {
+					g_sweepList.push_back(actorID);
+				}
+			}
+			// Skip unloaded / following / busy actors without spending the turn on them.
+			while (g_sweepIndex < g_sweepList.size()) {
+				const auto id = g_sweepList[g_sweepIndex++];
+				if (!IsReleased(id) || g_pendingRedress.contains(id) || g_pendingVerify.contains(id)) {
+					continue;
+				}
+				const auto actor = RE::TESForm::LookupByID<RE::Actor>(id);
+				if (!actor || !actor->Is3DLoaded() || actor->IsPlayerTeammate() || actor->IsDead() || actor->IsDisabled()) {
+					continue;
+				}
+				VerifyDressed(actor, 0);
+				break;
 			}
 		}
 	}
@@ -761,6 +1042,7 @@ namespace
 		g_released.clear();
 		g_worn.clear();
 		g_wasTeammate.clear();
+		g_undressedByMod.clear();
 	}
 
 	void OnMessage(SKSE::MessagingInterface::Message* a_msg)
@@ -770,6 +1052,7 @@ namespace
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESContainerChangedEvent>(ContainerSink::GetSingleton());
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESEquipEvent>(EquipSink::GetSingleton());
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESObjectLoadedEvent>(LoadedSink::GetSingleton());
+			LookupUndressMods();
 			RE::UI::GetSingleton()->AddEventSink<RE::MenuOpenCloseEvent>(MenuSink::GetSingleton());
 			logger::info("Event sinks registered");
 			break;
@@ -785,7 +1068,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 0, 2, 0 },
+	.Version = REL::Version{ 1, 0, 3, 0 },
 	.Name = "FollowerOutfitUnlock"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)

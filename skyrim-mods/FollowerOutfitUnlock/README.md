@@ -13,6 +13,13 @@ what you give them, even after you part ways.
 - **Dressed after dismissal**: the armor a follower wears while following you is remembered. Non-followers normally
   only wear outfit items, so the game undresses dismissed followers; this plugin puts the remembered set back on.
   Pieces you took away are skipped, nothing is duplicated.
+- **Checked, not just ordered**: a re-dress is checked again 2 seconds later, and loaded dismissed followers are
+  checked one at a time in the background (one NPC every half second), so an NPC another mod undressed silently gets
+  dressed again. In crowded cells at most two NPCs are dressed per frame, which keeps the load hitch small.
+- **Leaves intended undressing alone**: NPCs in the Skystone Castle pool (`LA_SS_NakedEffect`, or any active effect
+  named "naked"/"undress"), in a SexLab animation (`SexLabAnimatingFaction`) or enslaved in Diary of Mine
+  (`DOMPlayerSlaveFaction`) are not re-dressed and their remembered set is not changed. When it is over, the other
+  mod gets 2 seconds to dress them, then anything still missing is put back.
 
 ## How it works
 
@@ -32,6 +39,8 @@ what you give them, even after you part ways.
 
 - Once released, a follower stays released (also after dismissal) and will not change into sleep clothes.
 - Other outfit managers (NFF/EFF outfit features, SPID outfit distribution) may fight with this plugin on the same NPC.
+  The background check puts the remembered set back, but for NPCs that SPID already dresses the way you want,
+  not releasing them is the cleaner setup.
 
 ## Log
 
