@@ -41,10 +41,18 @@ Viết theo **DOM 8.5.6f SE** (`DiaryOfMine.esm`).
 ## Cài
 Copy `SKSE/Plugins/DOMTalkGate.dll` và `SKSE/Plugins/DOMTalkGate.ini` vào `Data/`.
 
+### Thoại không hiện dù đã cast spell?
+Mod chỉ **thêm** điều kiện Training Info, mọi điều kiện của DOM vẫn giữ. Nhánh hỏi thăm có câu cho mọi mức rank nên
+luôn hiện; còn nhánh **[Abuse]** (có câu bảo tắm, cho uống...) và **[Orders]** cần relationship đạt mức đặt trong MCM
+của DOM (`DOM_RelationShipClosenessValue` / `DOM_RelationShipIntimacyValue`, mặc định 2 / 3). [Orders] còn cần chỉ số
+training `DOMTrainSubmission` ≥ 30. Hạ hai slider relationship trong MCM của DOM là đủ để mọi nhánh hiện.
+
 ## Gỡ lỗi
-Đặt `bVerboseLog=1` trong INI. Log ở `Documents/My Games/Skyrim Special Edition/SKSE/DOMTalkGate.log`, cần có:
-- `Info effect now lasts 30 s on 2 spell effect(s)`
-- `Gated 37 DOM opening line(s)` (số khác 37 → có thể bản DOM khác 8.5.6f).
+Đã test in-game (11/2026, AE 1.6.1170, `DiaryOfMine.esm` của bản cài 8.5.1b: FormID giống 8.5.6f).
+Đặt `bVerboseLog=1` trong INI. Log nằm ở `Documents/My Games/Skyrim Special Edition/SKSE/DOMTalkGate.log`:
+- `Info effect now lasts 30 s on 2 spell effect(s)` → spell + power đã kéo dài.
+- 4 dòng `Branch ...: gated N opening line(s)` (26 / 3 / 4 / 4) và `Gated 37 DOM opening line(s)`. Số khác 37 có thể
+  là bản DOM khác.
 
 Thoại DOM lạ thì thử `bGateNPCDialogue=0` để so với DOM gốc.
 
