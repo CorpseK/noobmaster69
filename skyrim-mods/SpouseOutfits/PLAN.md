@@ -248,3 +248,8 @@ Vũ khí theo xuất thân (2026-11-28): chỉ số gốc không quan trọng (n
   `Scripts\*.pex` trong mod MO2. Phải tắt quản lý outfit của NFF cho follower đó, không thì NFF có thể đặt lại.
 - Tự quyết khi build: Jordis bộ COCO 02 (bạc); Hilund thêm giày+găng Steel Plate vanilla, Argis giày+găng Dwarven;
   Camilla/Bolfrida thêm Deze Crafter Boots; bỏ áo choàng SMP và mặt nạ; người dùng cung/nỏ có thêm 30 tên/bolt.
+- Texture (2026-11-29): mod MO2 `SpouseOutfits - Texture Optimized` (ưu tiên cao nhất, không đưa lên GitHub) chứa
+  texture của các mod outfit thu nhỏ bằng `texconv.exe` (thư mục Edit Scripts của SSEEdit): đồ chính tối đa 1K, trang sức
+  (necklace, ring, bracelet, amulet, circlet, jewel, nails, emblem, metalbuckle) 512. Giữ định dạng nén gốc, sinh lại
+  đủ mipmap. Bỏ qua Immersive Weapons và texture mà mod khác thắng. 976 file, 13,2 GB còn 1,3 GB (GPU RTX 2060 6 GB).
+  Thêm mod outfit mới thì phải chạy lại. texconv bản này lỗi `-m 0` với file đã có mip: truyền số mip cụ thể.
