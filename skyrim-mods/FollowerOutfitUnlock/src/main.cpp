@@ -77,6 +77,38 @@ namespace
 		g_pendingSnapshots[a_actorID] = std::chrono::steady_clock::now();
 	}
 
+	// Dismissed followers: the engine often strips several pieces in one go (each one fires an
+	// unequip event) right around a 3D load. Collect those triggers per actor and re-dress once,
+	// after they have been quiet for a moment.
+	struct PendingRedress
+	{
+		std::chrono::steady_clock::time_point last;
+		bool                                  loaded{ false };
+		std::vector<RE::FormID>               unequipped;
+	};
+	std::unordered_map<RE::FormID, PendingRedress> g_pendingRedress;  // main thread only
+	constexpr auto                                 kRedressSettle = std::chrono::milliseconds(250);
+
+	// a_unequipped: base form the game took off, or 0 for "3D loaded".
+	void MarkRedressPending(RE::FormID a_actorID, RE::FormID a_unequipped)
+	{
+		auto& pending = g_pendingRedress[a_actorID];
+		pending.last = std::chrono::steady_clock::now();
+		if (a_unequipped == 0) {
+			pending.loaded = true;
+		} else if (std::ranges::find(pending.unequipped, a_unequipped) == pending.unequipped.end()) {
+			pending.unequipped.push_back(a_unequipped);
+		}
+	}
+
+	// Only pieces of the remembered set matter; weapons, rings etc. the game swaps are ignored.
+	bool IsRemembered(RE::FormID a_actorID, RE::FormID a_baseID)
+	{
+		std::scoped_lock lock(g_lock);
+		const auto       it = g_worn.find(a_actorID);
+		return it != g_worn.end() && std::ranges::find(it->second, a_baseID) != it->second.end();
+	}
+
 	void SnapshotWorn(RE::Actor* a_actor);
 
 	// ---- Log helpers ------------------------------------------------------------------------
@@ -532,9 +564,8 @@ namespace
 				NoteTeammateState(actor, equipped ? "equip" : "unequip");
 				if (actor->IsPlayerTeammate()) {
 					MarkSnapshotPending(actorID);  // wait for equip changes to settle
-				} else if (!equipped) {
-					const auto reason = std::format("game unequipped {} while not following", Describe(RE::TESForm::LookupByID(objectID)));
-					EquipRemembered(actor, reason);
+				} else if (!equipped && IsRemembered(actorID, objectID)) {
+					MarkRedressPending(actorID, objectID);  // re-dress once after the burst
 				}
 			});
 			return RE::BSEventNotifyControl::kContinue;
@@ -564,7 +595,7 @@ namespace
 				}
 				NoteTeammateState(actor, "3D load");
 				if (!actor->IsPlayerTeammate()) {
-					EquipRemembered(actor, "3D loaded while not following");
+					MarkRedressPending(actorID, 0);
 				}
 			});
 			return RE::BSEventNotifyControl::kContinue;
@@ -602,6 +633,29 @@ namespace
 					SnapshotWorn(actor);
 				}
 				it = g_pendingSnapshots.erase(it);
+			}
+		}
+
+		if (!g_pendingRedress.empty()) {
+			const auto now = std::chrono::steady_clock::now();
+			for (auto it = g_pendingRedress.begin(); it != g_pendingRedress.end();) {
+				if (now - it->second.last < kRedressSettle) {
+					++it;
+					continue;
+				}
+				const auto actor = RE::TESForm::LookupByID<RE::Actor>(it->first);
+				if (actor && !actor->IsPlayerTeammate()) {
+					std::string reason;
+					if (it->second.loaded) {
+						reason = "3D loaded";
+					}
+					if (!it->second.unequipped.empty()) {
+						reason += reason.empty() ? "" : " + ";
+						reason += "game unequipped " + DescribeList(it->second.unequipped);
+					}
+					EquipRemembered(actor, reason + " while not following");
+				}
+				it = g_pendingRedress.erase(it);
 			}
 		}
 	}
@@ -731,7 +785,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 0, 1, 0 },
+	.Version = REL::Version{ 1, 0, 2, 0 },
 	.Name = "FollowerOutfitUnlock"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
