@@ -1,7 +1,14 @@
 // ShopDisplays - SKSE plugin (no ESP): buy the items a merchant has on display
 // (swords on the wall, mead on the inn counter...) instead of stealing them.
 //
-// How: hook Activate / GetActivateText (vtable 0x37 / 0x4C) of the item base
+// Menu mode (default, bMenuMode=1): when the player activates a merchant, the
+// displayed items of that shop are added to the merchant's chest, so they show up
+// in the normal barter menu with normal prices (perks apply). When the conversation
+// / barter menu ends, bought items are hidden (disabled) in the world and the
+// unsold copies are taken out of the chest again. The game cannot save while a
+// dialogue or barter menu is open, so the extra copies never reach a save.
+//
+// Direct mode (optional, bDirectBuy=1): hook Activate / GetActivateText (vtable 0x37 / 0x4C) of the item base
 // types. When the player activates an item whose pickup would be a crime and
 // whose owner is a merchant (an NPC in a vendor faction, or the vendor faction
 // itself) who is present, alive and not hostile:
@@ -19,7 +26,11 @@
 
 #include <spdlog/sinks/basic_file_sink.h>
 
+#include <chrono>
 #include <format>
+#include <map>
+#include <thread>
+#include <vector>
 #include <unordered_map>
 
 // Windows API headers must come after CommonLib.
@@ -52,6 +63,8 @@ namespace
 		bool useSpeech = true;
 		bool confirm = true;
 		bool requireMerchantPresent = true;
+		bool menuMode = true;
+		bool directBuy = false;
 		bool verbose = false;
 
 		void Load()
@@ -72,6 +85,8 @@ namespace
 			useSpeech = readBool("bUseSpeech", useSpeech);
 			confirm = readBool("bConfirm", confirm);
 			requireMerchantPresent = readBool("bRequireMerchantPresent", requireMerchantPresent);
+			menuMode = readBool("bMenuMode", menuMode);
+			directBuy = readBool("bDirectBuy", directBuy);
 			verbose = readBool("bVerboseLog", verbose);
 		}
 	};
@@ -130,6 +145,270 @@ namespace
 		return found;
 	}
 
+	// --- Display items shared by both modes ------------------------------------
+	bool IsItemType(RE::FormType a_type)
+	{
+		switch (a_type) {
+		case RE::FormType::Weapon:
+		case RE::FormType::Armor:
+		case RE::FormType::Ammo:
+		case RE::FormType::Misc:
+		case RE::FormType::SoulGem:
+		case RE::FormType::KeyMaster:
+		case RE::FormType::AlchemyItem:
+		case RE::FormType::Ingredient:
+		case RE::FormType::Book:
+		case RE::FormType::Scroll:
+			return true;
+		default:
+			return false;
+		}
+	}
+
+	// Owner of a_ref is this merchant (its base NPC) or one of its vendor factions.
+	bool OwnedByMerchant(RE::TESObjectREFR* a_ref, RE::Actor* a_merchant, RE::TESFaction* a_vendor)
+	{
+		auto* owner = a_ref->GetOwner();
+		if (!owner) {
+			return false;
+		}
+		if (owner == a_merchant->GetActorBase() || owner == a_vendor) {
+			return true;
+		}
+		auto* faction = owner->As<RE::TESFaction>();
+		return faction && faction->IsVendor() && a_merchant->IsInFaction(faction);
+	}
+
+	bool IsDisplayCandidate(RE::TESObjectREFR* a_ref)
+	{
+		if (!a_ref || a_ref->IsDisabled() || a_ref->IsDeleted()) {
+			return false;
+		}
+		auto* base = a_ref->GetBaseObject();
+		if (!base || base == g_gold || !IsItemType(base->GetFormType())) {
+			return false;
+		}
+		if (base->GetName() == nullptr || base->GetName()[0] == '\0') {
+			return false;  // unnamed clutter
+		}
+		return a_ref->IsCrimeToActivate() && !a_ref->extraList.HasQuestObjectAlias();
+	}
+
+	// --- Menu mode -------------------------------------------------------------
+	namespace MenuMode
+	{
+		struct Display
+		{
+			RE::ObjectRefHandle ref;
+			std::int32_t count;
+		};
+
+		struct Session
+		{
+			bool active = false;
+			bool sawMenu = false;
+			std::uint32_t id = 0;
+			RE::ObjectRefHandle chest;
+			RE::FormID merchantID = 0;
+			std::map<RE::TESBoundObject*, std::vector<Display>> displays;
+			std::map<RE::TESBoundObject*, std::int32_t> before;  // chest count before adding
+			std::map<RE::TESBoundObject*, std::int32_t> added;
+		};
+
+		Session g_session;
+		std::uint32_t g_nextID = 1;
+
+		std::int32_t CountIn(RE::TESObjectREFR* a_container, RE::TESBoundObject* a_item)
+		{
+			const auto counts = a_container->GetInventoryCounts(
+				[a_item](RE::TESBoundObject& a_obj) { return &a_obj == a_item; });
+			const auto it = counts.find(a_item);
+			return it != counts.end() ? it->second : 0;
+		}
+
+		void Cleanup(std::string_view a_reason)
+		{
+			if (!g_session.active) {
+				return;
+			}
+			auto chestPtr = g_session.chest.get();
+			auto* chest = chestPtr.get();
+			std::int32_t hiddenTotal = 0;
+			for (auto& [item, list] : g_session.displays) {
+				const auto added = g_session.added[item];
+				const auto after = chest ? CountIn(chest, item) : 0;
+				std::int32_t bought = g_session.before[item] + added - after;
+
+				// Each bought copy takes one displayed item out of the world.
+				std::int32_t hidden = 0;
+				for (auto& display : list) {
+					if (bought <= 0) {
+						break;
+					}
+					if (auto ref = display.ref.get(); ref && !ref->IsDisabled()) {
+						ref->Disable();
+						hidden += display.count;
+						bought -= display.count;
+						if (g_config.verbose) {
+							SKSE::log::info("  bought: hide display {:08X} '{}' x{}", ref->GetFormID(),
+								item->GetName(), display.count);
+						}
+					}
+				}
+				hiddenTotal += hidden;
+
+				// Take back the copies that were not bought.
+				const auto toRemove = std::min(std::max(0, added - hidden), after);
+				if (chest && toRemove > 0) {
+					chest->RemoveItem(item, toRemove, RE::ITEM_REMOVE_REASON::kRemove, nullptr, nullptr);
+				}
+			}
+			SKSE::log::info("Session {} ended ({}): {} displayed item(s) bought", g_session.id, a_reason, hiddenTotal);
+			g_session = Session{};
+		}
+
+		void Start(RE::Actor* a_merchant)
+		{
+			auto* player = RE::PlayerCharacter::GetSingleton();
+			if (!a_merchant || !player || a_merchant == player || a_merchant->IsDead() ||
+				a_merchant->IsHostileToActor(player)) {
+				return;
+			}
+			auto* vendor = VendorFactionOf(a_merchant->GetActorBase());
+			auto* chest = vendor ? vendor->vendorData.merchantContainer : nullptr;
+			auto* cell = a_merchant->GetParentCell();
+			if (!vendor || !chest || !cell) {
+				return;
+			}
+			Cleanup("new merchant");
+
+			Session session;
+			session.active = true;
+			session.id = g_nextID++;
+			session.chest = chest->GetHandle();
+			session.merchantID = a_merchant->GetFormID();
+
+			cell->ForEachReference([&](RE::TESObjectREFR* a_ref) {
+				if (IsDisplayCandidate(a_ref) && OwnedByMerchant(a_ref, a_merchant, vendor)) {
+					session.displays[a_ref->GetBaseObject()].push_back(
+						{ a_ref->GetHandle(), std::max(1, a_ref->extraList.GetCount()) });
+				}
+				return RE::BSContainer::ForEachResult::kContinue;
+			});
+			if (session.displays.empty()) {
+				if (g_config.verbose) {
+					SKSE::log::info("Merchant {:08X} '{}': no displayed items", a_merchant->GetFormID(), a_merchant->GetName());
+				}
+				return;
+			}
+
+			std::int32_t total = 0;
+			for (auto& [item, list] : session.displays) {
+				std::int32_t count = 0;
+				for (auto& display : list) {
+					count += display.count;
+				}
+				session.before[item] = CountIn(chest, item);
+				session.added[item] = count;
+				chest->AddObjectToContainer(item, nullptr, count, nullptr);
+				total += count;
+				if (g_config.verbose) {
+					SKSE::log::info("  display '{}' x{} (merchant stock {})", item->GetName(), count, session.before[item]);
+				}
+			}
+			SKSE::log::info("Session {}: merchant {:08X} '{}', added {} displayed item(s) ({} kinds) to chest {:08X}",
+				session.id, a_merchant->GetFormID(), a_merchant->GetName(), total, session.displays.size(),
+				chest->GetFormID());
+			g_session = std::move(session);
+
+			// Safety net: if no dialogue/barter menu opens (merchant busy...), undo soon.
+			const auto id = g_session.id;
+			std::thread([id]() {
+				std::this_thread::sleep_for(std::chrono::seconds(5));
+				SKSE::GetTaskInterface()->AddTask([id]() {
+					if (g_session.active && g_session.id == id && !g_session.sawMenu) {
+						Cleanup("no menu opened");
+					}
+				});
+			}).detach();
+		}
+
+		bool AnyShopMenuOpen()
+		{
+			auto* ui = RE::UI::GetSingleton();
+			return ui && (ui->IsMenuOpen(RE::DialogueMenu::MENU_NAME) || ui->IsMenuOpen(RE::BarterMenu::MENU_NAME));
+		}
+
+		class ActivateSink : public RE::BSTEventSink<RE::TESActivateEvent>
+		{
+		public:
+			static ActivateSink* GetSingleton()
+			{
+				static ActivateSink singleton;
+				return &singleton;
+			}
+
+			RE::BSEventNotifyControl ProcessEvent(const RE::TESActivateEvent* a_event,
+				RE::BSTEventSource<RE::TESActivateEvent>*) override
+			{
+				auto* player = RE::PlayerCharacter::GetSingleton();
+				if (a_event && a_event->actionRef.get() == player && a_event->objectActivated) {
+					if (auto* actor = a_event->objectActivated->As<RE::Actor>()) {
+						if (!(g_session.active && g_session.merchantID == actor->GetFormID())) {
+							Start(actor);
+						}
+					}
+				}
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		};
+
+		class MenuSink : public RE::BSTEventSink<RE::MenuOpenCloseEvent>
+		{
+		public:
+			static MenuSink* GetSingleton()
+			{
+				static MenuSink singleton;
+				return &singleton;
+			}
+
+			RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* a_event,
+				RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override
+			{
+				if (!a_event || !g_session.active) {
+					return RE::BSEventNotifyControl::kContinue;
+				}
+				const bool shopMenu = a_event->menuName == RE::DialogueMenu::MENU_NAME ||
+				                      a_event->menuName == RE::BarterMenu::MENU_NAME;
+				if (!shopMenu) {
+					return RE::BSEventNotifyControl::kContinue;
+				}
+				if (a_event->opening) {
+					g_session.sawMenu = true;
+				} else {
+					// Barter -> Dialogue switches close one menu while the other is open; check next frame.
+					SKSE::GetTaskInterface()->AddTask([]() {
+						if (g_session.active && !AnyShopMenuOpen()) {
+							Cleanup("menus closed");
+						}
+					});
+				}
+				return RE::BSEventNotifyControl::kContinue;
+			}
+		};
+
+		void Install()
+		{
+			if (auto* events = RE::ScriptEventSourceHolder::GetSingleton()) {
+				events->AddEventSink<RE::TESActivateEvent>(ActivateSink::GetSingleton());
+			}
+			if (auto* ui = RE::UI::GetSingleton()) {
+				ui->AddEventSink<RE::MenuOpenCloseEvent>(MenuSink::GetSingleton());
+			}
+			SKSE::log::info("Menu mode on: displayed items are added to the merchant's barter menu");
+		}
+	}
+
 	std::int32_t ComputePrice(RE::TESBoundObject* a_item, std::int32_t a_count)
 	{
 		float mult = 1.0f;
@@ -157,7 +436,7 @@ namespace
 	bool GetSale(RE::TESObjectREFR* a_ref, Sale& a_sale)
 	{
 		auto* player = RE::PlayerCharacter::GetSingleton();
-		if (!a_ref || !player || !g_gold) {
+		if (!g_config.directBuy || !a_ref || !player || !g_gold) {
 			return false;
 		}
 		auto* base = a_ref->GetBaseObject();
@@ -379,23 +658,33 @@ namespace
 
 	void OnMessage(SKSE::MessagingInterface::Message* a_msg)
 	{
+		if (a_msg->type == SKSE::MessagingInterface::kPreLoadGame || a_msg->type == SKSE::MessagingInterface::kNewGame) {
+			MenuMode::g_session = MenuMode::Session{};  // handles from the old game are meaningless
+			return;
+		}
 		if (a_msg->type != SKSE::MessagingInterface::kDataLoaded) {
 			return;
 		}
 		g_gold = RE::TESForm::LookupByID<RE::TESObjectMISC>(kGold);
 		g_config.Load();
-		SKSE::log::info("Config: priceMult={} useSpeech={} confirm={} requireMerchantPresent={}", g_config.priceMult,
-			g_config.useSpeech, g_config.confirm, g_config.requireMerchantPresent);
+		SKSE::log::info("Config: menuMode={} directBuy={} priceMult={} useSpeech={} confirm={} requireMerchantPresent={}",
+			g_config.menuMode, g_config.directBuy, g_config.priceMult, g_config.useSpeech, g_config.confirm,
+			g_config.requireMerchantPresent);
 		if (!g_gold) {
 			SKSE::log::error("Gold (Skyrim.esm 0000000F) not found - mod disabled");
 			return;
 		}
-		InstallHooks();
+		if (g_config.menuMode) {
+			MenuMode::Install();
+		}
+		if (g_config.directBuy) {
+			InstallHooks();
+		}
 	}
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 1, 0, 0 },
+	.Version = REL::Version{ 0, 2, 0, 0 },
 	.Name = "ShopDisplays"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -404,7 +693,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	SKSE::log::info("ShopDisplays v0.1.0 loading (game {})", a_skse->RuntimeVersion().string());
+	SKSE::log::info("ShopDisplays v0.2.0 loading (game {})", a_skse->RuntimeVersion().string());
 
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;
