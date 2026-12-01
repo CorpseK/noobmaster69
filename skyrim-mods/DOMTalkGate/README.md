@@ -41,18 +41,12 @@ Viết theo **DOM 8.5.6f SE** (`DiaryOfMine.esm`).
 ## Cài
 Copy `SKSE/Plugins/DOMTalkGate.dll` và `SKSE/Plugins/DOMTalkGate.ini` vào `Data/`.
 
-## Cần test in-game
-Log nằm ở `Documents/My Games/Skyrim Special Edition/SKSE/DOMTalkGate.log`.
+## Gỡ lỗi
+Đặt `bVerboseLog=1` trong INI. Log ở `Documents/My Games/Skyrim Special Edition/SKSE/DOMTalkGate.log`, cần có:
+- `Info effect now lasts 30 s on 2 spell effect(s)`
+- `Gated 37 DOM opening line(s)` (số khác 37 → có thể bản DOM khác 8.5.6f).
 
-- [ ] Log có `Info effect now lasts 30 s on 2 spell effect(s)` (`DOMInfoSpell` + `DOMInfoPower`).
-- [ ] Log có 4 dòng `Branch ...: gated N opening line(s)` và `Gated 37 DOM opening line(s)`.
-      Số khác 37 thì gửi log (có thể khác bản DOM).
-- [ ] Nói chuyện với NPC thường (chưa capture) **không** cast spell → không có thoại DOM.
-- [ ] Cast Training Info lên NPC → vẫn hiện thông tin như cũ. Nói chuyện trong 30 giây → có thoại DOM.
-- [ ] Chờ hơn 30 giây rồi nói chuyện lại → thoại DOM biến mất.
-- [ ] Nô lệ đã capture: thoại DOM vẫn hiện bình thường, không cần cast.
-- [ ] Thoại quest của DOM (Kimli, Agnis...) vẫn hiện đúng lúc.
-- [ ] `bGateNPCDialogue=0` → thoại như DOM gốc.
+Thoại DOM lạ thì thử `bGateNPCDialogue=0` để so với DOM gốc.
 
 ## Lịch sử
 - 0.1.0: bản đầu.
