@@ -17,6 +17,7 @@ trong `Data/SKSE/Plugins/`, không có ESP/ESL/ESM → thêm/xóa giữa chừng
 | [DOMTalkGate](DOMTalkGate/) | (NSFW) Add-on cho Diary of Mine: thoại DOM với NPC chưa capture chỉ hiện 30s sau khi cast spell Training Info | v0.1.0, đã test in-game |
 | [BendWillRecruit](BendWillRecruit/) | Shout Bend Will biến NPC humanoid trúng shout (kể cả bandit) thành follower, dùng được với NFF | v0.1.0, chưa test in-game |
 | [ShopDisplays](ShopDisplays/) | Đồ đang bày trong cửa hàng (kiếm treo tường, mead trên quầy) hiện trong menu mua của vendor, mua xong món bày biến mất; tùy chọn mua trực tiếp bằng E | v0.2.0, chưa test in-game |
+| [StoneSignNPCs](StoneSignNPCs/) | Add-on Andromeda: NPC nhận 1 ability standing stone thụ động hợp class (warrior/mage/thief), giống SPID nhưng tự tìm ability, không ghi vào save | v0.1.0, chưa test in-game |
 | [FollowerOutfitUnlock](FollowerOutfitUnlock/) | Outfit mặc định của follower thành đồ thường: trade được, mặc đúng bản enchant/temper bạn đưa, không bị game thay lại outfit cũ, vẫn mặc đồ sau khi cho nghỉ việc | v1.0.3, đã test in-game (1.6.1170) |
 
 ## Tải file DLL đã build sẵn
