@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(StoneSignNPCs VERSION 0.1.0 LANGUAGES CXX)
+project(StoneSignNPCs VERSION 0.2.0 LANGUAGES CXX)
 
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -17,8 +17,10 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(CommonLibSSE)
 
+find_package(ZLIB REQUIRED)
+
 add_library(${PROJECT_NAME} SHARED src/main.cpp)
 
-target_link_libraries(${PROJECT_NAME} PRIVATE CommonLibSSE::CommonLibSSE)
+target_link_libraries(${PROJECT_NAME} PRIVATE CommonLibSSE::CommonLibSSE ZLIB::ZLIB)
 target_compile_options(${PROJECT_NAME} PRIVATE /utf-8 /permissive- /Zc:preprocessor)
 target_compile_definitions(${PROJECT_NAME} PRIVATE NOMINMAX WIN32_LEAN_AND_MEAN)

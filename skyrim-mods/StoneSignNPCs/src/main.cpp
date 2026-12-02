@@ -5,7 +5,10 @@
 // How (at kDataLoaded, in memory only, nothing is written to the save):
 //  1. Collect the Andromeda abilities that are pure passive stat effects (every
 //     effect is a Value Modifier / Peak Value Modifier / Dual Value Modifier).
-//     Scripted, summon or other special effects are skipped. Each ability is
+//     Scripted, summon or other special effects are skipped. The plugin file is
+//     also read from Data/ to find magic effects that carry Papyrus scripts
+//     (VMAD): abilities using any of them are skipped too, so NPCs never run
+//     the mod's scripts. Each ability is
 //     put in a group from the actor values it changes: warrior, mage, thief, or
 //     general.
 //  2. For every humanoid NPC base record that passes the filters (level, not
@@ -26,7 +29,10 @@
 #include <map>
 #include <unordered_map>
 #include <unordered_set>
+#include <fstream>
 #include <vector>
+
+#include <zlib.h>
 
 // Windows API headers must come after CommonLib.
 #include <Windows.h>
@@ -86,6 +92,7 @@ namespace
 		bool skipUnique = true;
 		bool skipEssential = true;
 		bool skipFollowers = true;
+		bool requireScriptCheck = true;
 		bool verbose = false;
 		std::unordered_set<RE::FormID> excludeLocal;              // local IDs inside the plugin
 		std::unordered_map<RE::FormID, Group> groupOverrideLocal;  // local ID -> group
@@ -139,6 +146,7 @@ namespace
 			skipUnique = readBool("bSkipUnique", skipUnique);
 			skipEssential = readBool("bSkipEssential", skipEssential);
 			skipFollowers = readBool("bSkipFollowers", skipFollowers);
+			requireScriptCheck = readBool("bRequireScriptCheck", requireScriptCheck);
 			verbose = readBool("bVerboseLog", verbose);
 
 			// [ExcludeAbility]  AnyName=0x00ABCD   (form ID inside the Andromeda plugin)
@@ -236,6 +244,133 @@ namespace
 		}
 	}
 
+	// --- Read the plugin file: which MGEF records carry scripts (VMAD)? --------
+	namespace PluginScan
+	{
+		struct Reader
+		{
+			const std::vector<char>& data;
+
+			template <class T>
+			T Get(std::size_t a_pos) const
+			{
+				T v{};
+				if (a_pos + sizeof(T) <= data.size()) {
+					std::memcpy(&v, data.data() + a_pos, sizeof(T));
+				}
+				return v;
+			}
+			bool Is(std::size_t a_pos, const char* a_tag) const
+			{
+				return a_pos + 4 <= data.size() && std::memcmp(data.data() + a_pos, a_tag, 4) == 0;
+			}
+		};
+
+		// True if the subrecord block has a VMAD with at least one script.
+		bool HasScripts(const char* a_body, std::size_t a_size)
+		{
+			std::size_t p = 0;
+			std::uint32_t bigSize = 0;
+			while (p + 6 <= a_size) {
+				const char* tag = a_body + p;
+				std::uint16_t size16 = 0;
+				std::memcpy(&size16, a_body + p + 4, 2);
+				p += 6;
+				std::size_t size = size16;
+				if (std::memcmp(tag, "XXXX", 4) == 0) {
+					std::memcpy(&bigSize, a_body + p, 4);
+					p += size;
+					continue;
+				}
+				if (bigSize) {
+					size = bigSize;
+					bigSize = 0;
+				}
+				if (std::memcmp(tag, "VMAD", 4) == 0 && size >= 6 && p + 6 <= a_size) {
+					std::uint16_t scriptCount = 0;
+					std::memcpy(&scriptCount, a_body + p + 4, 2);
+					return scriptCount > 0;
+				}
+				p += size;
+			}
+			return false;
+		}
+
+		// Returns the local form IDs (inside the plugin itself) of scripted MGEF records.
+		// nullopt if the file could not be read.
+		std::optional<std::unordered_set<RE::FormID>> ScriptedEffects(const std::string& a_plugin)
+		{
+			const auto path = std::filesystem::current_path() / "Data" / a_plugin;
+			std::ifstream file(path, std::ios::binary);
+			if (!file) {
+				SKSE::log::warn("Cannot open {} to check scripts", path.string());
+				return std::nullopt;
+			}
+			std::vector<char> data((std::istreambuf_iterator<char>(file)), std::istreambuf_iterator<char>());
+			Reader r{ data };
+			if (!r.Is(0, "TES4")) {
+				SKSE::log::warn("{} is not a plugin file", path.string());
+				return std::nullopt;
+			}
+
+			// Masters: records whose top byte == master count belong to this plugin.
+			const auto headerSize = r.Get<std::uint32_t>(4);
+			std::uint32_t masters = 0;
+			{
+				std::size_t p = 24;
+				const std::size_t end = 24 + headerSize;
+				while (p + 6 <= end && p + 6 <= data.size()) {
+					const auto size = r.Get<std::uint16_t>(p + 4);
+					if (r.Is(p, "MAST")) {
+						++masters;
+					}
+					p += 6 + size;
+				}
+			}
+
+			std::unordered_set<RE::FormID> scripted;
+			std::size_t mgefCount = 0;
+			// Walk records; GRUPs are entered (their 24-byte header skipped).
+			std::size_t p = 24 + headerSize;
+			while (p + 24 <= data.size()) {
+				const auto size = r.Get<std::uint32_t>(p + 4);
+				if (r.Is(p, "GRUP")) {
+					p += 24;  // descend
+					continue;
+				}
+				const auto flags = r.Get<std::uint32_t>(p + 8);
+				const auto formID = r.Get<std::uint32_t>(p + 12);
+				const std::size_t bodyPos = p + 24;
+				if (bodyPos + size > data.size()) {
+					break;
+				}
+				if (r.Is(p, "MGEF")) {
+					++mgefCount;
+					bool hasScripts = false;
+					if (flags & 0x00040000) {  // compressed
+						const auto rawSize = r.Get<std::uint32_t>(bodyPos);
+						std::vector<char> raw(rawSize);
+						uLongf outLen = rawSize;
+						if (size >= 4 && uncompress(reinterpret_cast<Bytef*>(raw.data()), &outLen,
+											 reinterpret_cast<const Bytef*>(data.data() + bodyPos + 4), size - 4) == Z_OK) {
+							hasScripts = HasScripts(raw.data(), outLen);
+						} else {
+							hasScripts = true;  // cannot tell: treat as scripted
+						}
+					} else {
+						hasScripts = HasScripts(data.data() + bodyPos, size);
+					}
+					if (hasScripts && (formID >> 24) == masters) {
+						scripted.insert(formID & 0x00FFFFFF);
+					}
+				}
+				p = bodyPos + size;
+			}
+			SKSE::log::info("Read {}: {} magic effects, {} with scripts", a_plugin, mgefCount, scripted.size());
+			return scripted;
+		}
+	}
+
 	struct Ability
 	{
 		RE::SpellItem* spell;
@@ -252,6 +387,11 @@ namespace
 	std::size_t CollectAbilities()
 	{
 		std::size_t total = 0;
+		const auto scripted = PluginScan::ScriptedEffects(g_config.plugin);
+		if (!scripted && g_config.requireScriptCheck) {
+			SKSE::log::error("Could not check the plugin for scripts - no ability is given (bRequireScriptCheck=1)");
+			return 0;
+		}
 		for (auto* spell : RE::TESDataHandler::GetSingleton()->GetFormArray<RE::SpellItem>()) {
 			if (!spell || !FromPlugin(spell, g_config.plugin)) {
 				continue;
@@ -274,6 +414,11 @@ namespace
 			std::string effects;
 			for (auto* effect : spell->effects) {
 				auto* mgef = effect ? effect->baseEffect : nullptr;
+				if (mgef && scripted && FromPlugin(mgef, g_config.plugin) && scripted->contains(mgef->GetLocalFormID())) {
+					passive = false;
+					effects += std::format(" [{} has scripts]", mgef->GetName());
+					continue;
+				}
 				if (!mgef || !IsPassiveStatEffect(mgef)) {
 					passive = false;
 					if (mgef) {
@@ -292,7 +437,7 @@ namespace
 				}
 			}
 			if (!passive) {
-				SKSE::log::info("  skip {:06X} '{}': not a pure stat ability{}", localID, name, effects);
+				SKSE::log::info("  skip {:06X} '{}': not a pure stat ability or uses scripts{}", localID, name, effects);
 				continue;
 			}
 
@@ -472,7 +617,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 1, 0, 0 },
+	.Version = REL::Version{ 0, 2, 0, 0 },
 	.Name = "StoneSignNPCs"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -481,7 +626,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	SKSE::log::info("StoneSignNPCs v0.1.0 loading (game {})", a_skse->RuntimeVersion().string());
+	SKSE::log::info("StoneSignNPCs v0.2.0 loading (game {})", a_skse->RuntimeVersion().string());
 
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;

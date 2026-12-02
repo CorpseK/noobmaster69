@@ -8,6 +8,10 @@ NPC cũng có sức mạnh standing stone như player. Mỗi NPC được tối 
 - Lúc game load, mod đọc mọi ability trong plugin Andromeda và **chỉ giữ ability thụ động thuần cộng/trừ chỉ số**
   (mọi effect là Value Modifier / Peak Value Modifier / Dual Value Modifier). Ability có script, summon, power chủ
   động... bị bỏ. Log ghi rõ ability nào được dùng, ability nào bị bỏ và vì sao.
+- **Không chạy script nào của Andromeda trên NPC:** mod đọc thẳng file `.esp` trong `Data`, tìm magic effect có
+  Papyrus script gắn vào (VMAD) và loại mọi ability dùng effect đó, kể cả khi effect thuộc loại cộng chỉ số. Phần
+  ability nhiều script của mod gốc chính là thứ dễ crash khi đánh trận đông người. Không đọc được file thì mặc định
+  không phát ability nào (`bRequireScriptCheck=1`).
 - Mỗi ability được xếp nhóm theo chỉ số nó tăng: **warrior** (vũ khí cận chiến, block, heavy armor, smithing,
   stamina), **mage** (5 trường phép, enchanting, magicka), **thief** (archery, light armor, sneak, lockpicking,
   pickpocket, alchemy, speech, tốc độ), hoặc **general** (máu, kháng...). Sửa nhóm bằng `[AbilityGroup]`.
@@ -25,6 +29,8 @@ Copy `SKSE/Plugins/StoneSignNPCs.dll` và `SKSE/Plugins/StoneSignNPCs.ini` vào 
 
 ## Cần test in-game
 Log ở `Documents/My Games/Skyrim Special Edition/SKSE/StoneSignNPCs.log`.
+- [ ] Log có dòng `Read Andromeda...: N magic effects, M with scripts` (M > 0 là đúng, mod gốc nhiều script).
+- [ ] Ability bị loại vì script có ghi `has scripts` trong log.
 - [ ] Log có danh sách `use ... -> warrior/mage/thief/general` và `skip ...`. **Gửi lại log này** để xem cách xếp nhóm
       có hợp lý không và có ability nào lẽ ra phải bỏ (vd. ability chỉ có ý nghĩa với player).
 - [ ] Dòng `NPCs: N checked, M eligible, K got an ability` + số NPC cho từng ability. K khoảng 25% của M.
@@ -37,4 +43,5 @@ Log ở `Documents/My Games/Skyrim Special Edition/SKSE/StoneSignNPCs.log`.
 - [ ] Gỡ DLL, load save → NPC hết ability, save không lỗi.
 
 ## Lịch sử
+- 0.2.0: đọc file plugin, loại ability có effect gắn script (VMAD).
 - 0.1.0: bản đầu.
