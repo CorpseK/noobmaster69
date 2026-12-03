@@ -19,6 +19,7 @@ trong `Data/SKSE/Plugins/`, không có ESP/ESL/ESM → thêm/xóa giữa chừng
 | [ShopDisplays](ShopDisplays/) | Đồ đang bày trong cửa hàng (kiếm treo tường, mead trên quầy) hiện trong menu mua của vendor, mua xong món bày biến mất; tùy chọn mua trực tiếp bằng E | v0.2.0, chưa test in-game |
 | [StoneSignNPCs](StoneSignNPCs/) | Add-on Andromeda: NPC nhận 1 ability standing stone thụ động hợp class (warrior/mage/thief), bỏ mọi ability có script, giống SPID nhưng tự tìm ability, không ghi vào save | v0.2.0, chưa test in-game |
 | [ThunderchildNPCs](ThunderchildNPCs/) | Add-on Thunderchild: một số bandit/lính cấp cao và draugr/dragon priest học 1 shout Thunderchild, bỏ mọi shout có script, không ghi vào save | v0.1.0, chưa test in-game |
+| [AdamantNPCs](AdamantNPCs/) | Add-on Adamant: NPC nhận perk trong cây skill theo skill thật của họ (đủ skill + có perk cha), bỏ perk có script và perk chỉ dành cho player, không ghi vào save | v0.1.0, chưa test in-game |
 | [FollowerOutfitUnlock](FollowerOutfitUnlock/) | Outfit mặc định của follower thành đồ thường: trade được, mặc đúng bản enchant/temper bạn đưa, không bị game thay lại outfit cũ, vẫn mặc đồ sau khi cho nghỉ việc | v1.0.3, đã test in-game (1.6.1170) |
 
 ## Tải file DLL đã build sẵn
