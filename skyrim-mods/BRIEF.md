@@ -72,6 +72,8 @@ Lưu ý: GenderShift và RelicHunter cùng hook `CalculateCurrentFormList`. Deto
 
 ## Việc còn lại / ý tưởng
 - Diary of Mine: delay lúc capture có clone (`DOM_SlaveManager.Capture` → `DOM_Core.CloneAndCopyActor`). Workaround: capture khi NPC hết hostile (Harmony/Calm) thì đỡ hẳn → tạm không sửa.
+- SexLabFastStart (NSFW, ý tưởng): tăng tốc lúc bắt đầu scene SexLab 1.66 bằng native C++ + `sslActorAlias` đã sửa
+  (không dùng P+). Điều tra + kế hoạch ở `SexLabFastStart/LOCAL_BRIEF.md`, làm trên máy nhà.
 - Test RelicHunter, LightPockets, GMSTTweaks, KillRestore.
 - SpellBuffs: mở khóa móc đồ đang mặc/cầm khi NPC bị paralyze (vanilla cần perk Misdirection / Perfect Touch,
   perk entry `kCanPickpocketEquippedItem`).
