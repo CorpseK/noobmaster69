@@ -14,7 +14,7 @@ cd skyrim-mods/tools
 ```
 
 ```bash
-py -I build_shahvee_voice.py ..\ShahveeVoice\dialogue.json --out "E:\Skyrim Modding\MO2\mods\ShahveeVoice"
+py -I build_shahvee_voice.py ..\ShahveeVoice\dialogue.json --out "E:\Skyrim Modding\MO2\mods\ShahveeVoice" --voice-root "E:\Skyrim Modding\MO2\mods\ShahveeVoice"
 ```
 
 Ra: `ShahveeVoice.esp`, `xvasynth_batch.csv` (mỗi dòng một câu, cột `out_path` là file .wav game cần),
@@ -24,8 +24,11 @@ Sau đó mở `ShahveeVoice.esp` trong SSEEdit → chuột phải → **Other �
 dialogue cần file SEQ, thiếu thì thoại có thể không hiện).
 
 ## Giọng
-1. xVASynth v3 → Batch synthesis → nạp `xvasynth_batch.csv` (kiểm tra `voice_id` khớp tên model FemaleArgonian trong app,
-   sai thì build lại với `--xva-voice <id>`). Xuất .wav vào `Sound\Voice\ShahveeVoice.esp\FemaleArgonian\`.
+1. xVASynth v3 (`Tools\xVASynth v3.0.0 ...\v3.0.0\xVASynth.exe`): chọn game Skyrim, model **FemaleArgonian**
+   (`sk_femaleargonian`, đã kiểm trên máy). Settings → Audio: định dạng **wav**, **44100 Hz**, mono (thoại vanilla).
+   Batch synthesis → kéo `xvasynth_batch.csv` vào. Cột `out_path` là đường dẫn tuyệt đối (do `--voice-root`), file .wav
+   ra thẳng `Sound\Voice\ShahveeVoice.esp\FemaleArgonian\` trong mod MO2. Bỏ `--voice-root` thì đường dẫn bắt đầu bằng
+   `./` = thư mục batch output trong Settings của xVASynth.
 2. LIP: `Tools\LipGen\LipGenerator\LipGenerator.exe` (hoặc Creation Kit) cho từng .wav.
 3. FUZ: `Tools\LipGen\LipFuzer\LIPFuzer.exe` gộp .wav (xWMA) + .lip thành .fuz.
 

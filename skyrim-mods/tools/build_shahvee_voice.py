@@ -48,7 +48,8 @@ def ctda(func, p1, p2, op, value, orflag=False):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("json"); ap.add_argument("--out", required=True)
-    ap.add_argument("--xva-voice", default="sk_femaleargonian", help="xVASynth voice id (check in the app)")
+    ap.add_argument("--xva-voice", default="sk_femaleargonian", help="xVASynth voice id (models/skyrim/<id>.json)")
+    ap.add_argument("--voice-root", default=".", help="folder that will hold Sound\\Voice; '.' = xVASynth batch output folder")
     a = ap.parse_args()
     cfg = json.load(open(a.json, encoding="utf-8")); os.makedirs(a.out, exist_ok=True)
     plugin, vtype = cfg["plugin"], cfg["voice_type"]
@@ -106,7 +107,7 @@ def main():
     data = rec("TES4", 0, head, flags=0x200) + groups  # 0x200 = ESL (light)
     open(os.path.join(a.out, plugin), "wb").write(data)
 
-    vdir = "Sound\\Voice\\{}\\{}\\".format(plugin, vtype)
+    vdir = "{}/Sound/Voice/{}/{}/".format(a.voice_root.replace("\\", "/").rstrip("/"), plugin, vtype)
     with open(os.path.join(a.out, "xvasynth_batch.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f); w.writerow(["game_id", "voice_id", "text", "out_path"])
         for fid, wav, line in rows: w.writerow(["skyrim", a.xva_voice, line, vdir + wav])
