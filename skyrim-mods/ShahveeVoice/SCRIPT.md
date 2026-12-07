@@ -61,6 +61,6 @@ Vanilla thiếu thoại về con khi vợ là Shahvee (UESP). Phần này thêm 
 - I4 (SP, HOME): This house needs more plants. Wet ones.
 
 ## Ghi chú cho bản sau
-- Chưa có phần follower: chờ người dùng quyết.
+- Follower: có, làm ở giai đoạn 1 (xem PLAN.md).
 - Mỗi dòng ≤ ~12 từ để xVASynth đọc tự nhiên; câu dài thì tách thành 2 INFO.
 - Câu ngân nga (I3) xVASynth đọc không tốt: có thể bỏ hoặc thu riêng.

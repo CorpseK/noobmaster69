@@ -34,8 +34,10 @@ LIP/FUZ (LipGenerator + LIPFuzer) → test in-game. Chưa thêm tính năng gì.
 ## Giai đoạn 4: ngủ chung giường (~30 dòng)
 - Sau khi cưới, ngủ trong giường cạnh Shahvee → bonus riêng thay cho Lover's Comfort mặc định (chỉ với Shahvee).
 - Thoại chúc ngủ ngon / chào buổi sáng, vài câu tuỳ chỗ ngủ (nhà, quán trọ, ngoài trời).
-- Viết theo kiểu có điểm móc (ModEvent khi bắt đầu/kết thúc ngủ chung) để mod khác tự gắn vào nếu muốn.
-  ShahveeVoice không gắn kèm cảnh hay thoại 18+ nào.
+- Phát ModEvent khi bắt đầu/kết thúc ngủ chung, để patch khác móc vào.
+- Patch tuỳ chọn riêng (`ShahveeVoice - SexLab Bed`, đăng LoversLab, không nằm trong bản Nexus): khi ngủ chung giường
+  sau cưới hiện hộp chọn "có kích hoạt SexLab không". Không có thoại nào: không dùng giọng xVASynth của Shahvee
+  trong cảnh (SexLab dùng voice pack của nó).
 
 ## Giai đoạn 5: bình luận quest (~200 dòng)
 - Main quest: các mốc lớn (Helgen, Greybeards, Alduin, Sovngarde...).
