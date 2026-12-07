@@ -47,10 +47,16 @@ Không bao giờ phát gift Devotee.
   kiểu "× (1 + AV × hệ số)" trên VoiceRate; vẫn hiểu điều kiện `VoicePoints`/`VoiceRate == N` như trước.
   Player là `PlayerCharacter` (vtable khác) nên không bị ảnh hưởng. Tác dụng phụ: `VoiceRate` cũng là hệ số hồi
   shout, NPC có gift biết shout (hiếm) sẽ hồi shout chậm hơn.
-- Gift được thêm vào spell list/perk của **base NPC trong RAM**, giống SPID. Không ghi gì vào save: gỡ mod là NPC
-  hết gift từ lần load sau.
+- Gift được thêm vào spell list/perk của **base NPC trong RAM**, giống SPID. Gỡ mod là NPC có bản ghi riêng hết
+  gift từ lần load sau.
+- **NPC leveled** (lấy spell/perk từ template: phần lớn lính Stormcloak/Legion, Vigilant, Dawnguard, Thalmor,
+  necromancer...): template của chúng không thuộc phe nên không xét lúc load data được. Với `bLeveledNPCs=1` (mặc
+  định), lúc NPC đó được load trong game, mod xét faction/race/level **của chính NPC** và roll theo ID của NPC
+  (cố định cho NPC đặt sẵn, ngẫu nhiên cho NPC spawn), rồi thêm gift vào base riêng (`FF......`) mà engine tạo cho
+  từng NPC leveled. Base riêng này có thể được lưu trong save: gỡ mod thì NPC leveled đã gặp có thể giữ gift tới
+  khi cell reset.
 - Bộ lọc: humanoid, không phải trẻ em, bỏ essential và follower. Mặc định **giữ** NPC unique (tu sĩ, Vigilant có
-  tên). NPC lấy spell từ template thì bỏ qua (template của nó sẽ được xét). Faction lấy từ template thì tự lần theo.
+  tên). Faction lấy từ template thì tự lần theo.
 
 **Cần:** Wintersun. Không có Wintersun thì mod chỉ ghi log rồi không làm gì.
 
@@ -83,6 +89,10 @@ Log ở `Documents/My Games/Skyrim Special Edition/SKSE/WintersunNPCs.log`.
       (khác thì sửa `fFavorRateMax`).
 - [ ] Có `WARNING: has player-only conditions` không (gift đó có thể không có tác dụng trên NPC → tắt luật).
 - [ ] `NPCs: N checked, M eligible, K matched a rule, G got a gift` + số NPC từng luật.
+- [ ] `Leveled NPCs: gifts are given when they load (bLeveledNPCs=1)` và sau mỗi lần load save:
+      `Leveled NPCs: X got a gift on this load`. Với `bVerboseLog=1` có dòng `leveled ... -> Talos (Stormcloaks)`.
+- [ ] Test nhanh: console `bat wsn_friendly` / `bat wsn_hostile` (file trong thư mục game, tạo bằng
+      `tools/wintersun_testbat.py`). Mỗi NPC leveled spawn ra chỉ có `Chance`% nhận gift nên bat spawn vài con.
 - [ ] Bật `bVerboseLog=1`: thấy NPC nào theo thần nào.
 - [ ] Trong game: click một Vigilant/Stormcloak có trong log ở console, xem tab Spells/Perks bằng More
       Informative Console → có perk `WSN_..._Boon1_Perk`. `getav voicerate` trên NPC đó → 3.
@@ -97,3 +107,5 @@ Log ở `Documents/My Games/Skyrim Special Edition/SKSE/WintersunNPCs.log`.
 - 0.2.0: kiểm với file Wintersun thật. INI dùng EditorID perk `WSN_..._Boon1_Perk` (ability đều có script / chỉ
   player); tắt Molag Bal, Sithis, Hircine. Favor giả qua `VoiceRate` cho perk "× (1 + VoiceRate × N)", thêm
   `fFavorRateMax`. Cảnh báo "player-only" không còn báo nhầm điều kiện `GetIsID(Player) == 0`.
+- 0.3.0: NPC leveled (lính phe thường) nhận gift lúc được load (`bLeveledNPCs`). Trước đó chúng bị bỏ qua hết,
+  vd Stormcloak/Dawnguard có 0 NPC nhận gift.

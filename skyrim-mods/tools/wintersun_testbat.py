@@ -47,6 +47,7 @@ def main():
                                                   "WintersunNPCs.ini"))
     ap.add_argument("--extra", action="append", default=[], help="plugin override (vd USSEP)")
     ap.add_argument("--per-rule", type=int, default=2)
+    ap.add_argument("--leveled", type=int, default=4, help="so NPC leveled spawn moi luat phe (moi con Chance%% nhan gift)")
     args = ap.parse_args()
 
     load_index = {n.lower(): i for i, n in enumerate(MASTERS)}
@@ -121,17 +122,22 @@ def main():
                                  if x.strip() and edid_to_fid.get(x.strip().lower(), ("",))[0] == kind}
         rules.append({"name": sec[5:], "deity": s.get("Deity", ""), "factions": ids("Factions", "FACT"),
                       "races": ids("Races", "RACE"), "chance": int(s.get("Chance", "30")),
-                      "min": int(s.get("MinLevel", "1")), "hits": []})
+                      "min": int(s.get("MinLevel", "1")), "hits": [], "leveled": []})
 
     for rid in sorted(npcs):
         n = npcs[rid]
         race = races.get(n["race"])
         if not race or not race["npc"] or race["child"]:
             continue
-        if n["tplt"] and n["tflags"] & 0x8:
-            continue  # spells from template
         f = n["flags"]
         facs = factions_of(rid)
+        if n["tplt"] and n["tflags"] & 0x8:
+            # NPC leveled: plugin xet luc load (bLeveledNPCs), theo faction; race thi phu thuoc template nen bo
+            if not (f & 0x22) and not facs & {POTENTIAL_FOLLOWER, CURRENT_FOLLOWER}:
+                r = next((r for r in rules if facs & r["factions"]), None)
+                if r:
+                    r["leveled"].append(rid)
+            continue
         if (skip_unique and f & 0x20) or (skip_essential and f & 0x2) or (skip_protected and f & 0x800):
             continue
         if skip_followers and facs & {POTENTIAL_FOLLOWER, CURRENT_FOLLOWER}:
@@ -161,6 +167,11 @@ def main():
             n = npcs[rid]
             listing.append(f"  {rid:08X}  {n['edid']}  '{n['full']}'{'  [unique]' if n['flags'] & 0x20 else ''}")
             (hostile if hostile_rule else friendly).append(f"player.placeatme {rid:08X} 1")
+        if r["leveled"] and args.leveled > 0:
+            lv = sorted(r["leveled"], key=lambda x: npcs[x]["edid"])[0]
+            listing.append(f"  leveled: {len(r['leveled'])} base, spawn {args.leveled} x {lv:08X} {npcs[lv]['edid']}"
+                           f" (moi con {r['chance']}% nhan gift)")
+            (hostile if hostile_rule else friendly).append(f"player.placeatme {lv:08X} {args.leveled}")
     for fname, lines in (("wsn_friendly.txt", friendly), ("wsn_hostile.txt", hostile)):
         with open(os.path.join(args.out, fname), "w", encoding="ascii", newline="\r\n") as fh:
             fh.write("\n".join(lines) + "\n")

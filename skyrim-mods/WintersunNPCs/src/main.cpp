@@ -16,6 +16,11 @@
 //     the rules in INI order; the first rule whose faction/race matches decides
 //     (one deity per NPC). A deterministic roll (same every launch) of the rule's
 //     chance gives the gift: ability -> base NPC spell list, perk -> base NPC perks.
+//     Leveled NPCs (spells/perks from a template, e.g. most Stormcloak soldiers
+//     and Vigilants) are skipped here: their template is not in the faction.
+//     When such an actor loads, the engine has built a per-reference base NPC
+//     (FF......) from its templates; the same rules (actor's own factions, race,
+//     level, a roll on the reference ID) put the gift on that base (bLeveledNPCs).
 //  4. Wintersun scales gifts with favor stored in the unused actor values
 //     VoicePoints/VoiceRate. NPCs have 0 there, so a small hook on
 //     Character::GetActorValue returns a configured favor for NPCs that hold a
@@ -150,6 +155,7 @@ namespace
 		float favorValue = -1.0f;  // < 0: derive from the gift's conditions
 		float favorRateMax = 10.0f;  // VoiceRate at 100% favor (Wintersun: VoiceRate = favor * 0.1)
 		bool verbose = false;
+		bool leveledNPCs = true;
 		std::vector<RuleConfig> rules;
 
 		static std::string Path()
@@ -192,6 +198,7 @@ namespace
 				favorRateMax = 10.0f;
 			}
 			verbose = readBool("bVerboseLog", verbose);
+			leveledNPCs = readBool("bLeveledNPCs", leveledNPCs);
 
 			// Rules: every [Rule.<Name>] section, in file order.
 			std::vector<char> names(64 * 1024);
@@ -624,6 +631,7 @@ namespace
 		RE::BGSPerk* perk = nullptr;
 		std::vector<RE::TESFaction*> factions;
 		std::unordered_set<RE::TESRace*> races;
+		std::size_t givenLeveled = 0;       // leveled actors given the gift at load
 		float favorPoints = 0.0f;           // returned for VoicePoints (0 = no override)
 		std::optional<float> favorRate;     // returned for VoiceRate
 		std::size_t given = 0;
@@ -946,7 +954,7 @@ namespace
 		}
 		auto* actor = static_cast<RE::Actor*>(a_owner);
 		for (auto& rule : g_rules) {
-			if (rule.given == 0) {
+			if (!rule.spell && !rule.perk) {
 				continue;
 			}
 			const bool has = rule.spell ? actor->HasSpell(rule.spell) : actor->HasPerk(rule.perk);
@@ -986,7 +994,7 @@ namespace
 	void InstallFavorHook()
 	{
 		const bool needed = std::ranges::any_of(g_rules, [](const Rule& r) {
-			return r.given > 0 && (r.favorPoints > 0.0f || r.favorRate);
+			return (r.given > 0 || g_config.leveledNPCs) && (r.favorPoints > 0.0f || r.favorRate);
 		});
 		if (!needed) {
 			SKSE::log::info("Favor hook not needed (no gift with favor scaling, or iFavorPercent=0)");
@@ -998,8 +1006,112 @@ namespace
 		SKSE::log::info("Favor hook installed (VoicePoints/VoiceRate of NPCs holding a gift)");
 	}
 
+	// --- Leveled NPCs, at load -----------------------------------------------------------
+	bool g_leveledActive = false;
+
+	void ProcessLeveled(RE::Actor* a_actor)
+	{
+		if (!a_actor || a_actor->IsPlayerRef() || a_actor->IsDeleted()) {
+			return;
+		}
+		auto* base = a_actor->GetActorBase();
+		if (!base || !base->IsDynamicForm()) {
+			return;  // not a per-reference leveled base: handled (or skipped) at data load
+		}
+		auto* lev = a_actor->extraList.GetByType<RE::ExtraLeveledCreature>();
+		auto* orig = lev && lev->originalBase ? lev->originalBase->As<RE::TESNPC>() : nullptr;
+		if (!orig || !orig->UsesTemplate() ||
+			!orig->actorData.templateUseFlags.all(RE::ACTOR_BASE_DATA::TEMPLATE_USE_FLAG::kSpells)) {
+			return;  // its base record already went through Distribute()
+		}
+		auto* race = a_actor->GetRace();
+		if (!race || !g_actorTypeNPC || !race->HasKeyword(g_actorTypeNPC) || race->IsChildRace() || a_actor->IsChild()) {
+			return;
+		}
+		if ((g_config.skipUnique && (orig->IsUnique() || base->IsUnique())) ||
+			(g_config.skipEssential && (a_actor->IsEssential() || orig->IsEssential())) ||
+			(g_config.skipProtected && (a_actor->IsProtected() || orig->IsProtected())) ||
+			(g_config.skipFollowers && (a_actor->IsPlayerTeammate() || a_actor->IsInFaction(g_potentialFollower) ||
+											a_actor->IsInFaction(g_currentFollower)))) {
+			return;
+		}
+		for (auto& rule : g_rules) {
+			const bool match = rule.races.contains(race) ||
+			                   std::ranges::any_of(rule.factions, [&](auto* f) { return a_actor->IsInFaction(f); });
+			if (!match) {
+				continue;
+			}
+			// First matching rule decides: one deity per NPC.
+			if (a_actor->GetLevel() < rule.cfg->minLevel) {
+				return;
+			}
+			const auto roll = Mix(a_actor->GetFormID() ^ HashText(rule.cfg->name));
+			if (static_cast<int>(roll % 100) >= rule.cfg->chancePercent) {
+				return;
+			}
+			bool added = false;
+			if (rule.perk && !a_actor->HasPerk(rule.perk)) {
+				added = base->AddPerk(rule.perk, 1);
+				if (added) {
+					a_actor->ApplyPerksFromBase();
+				}
+			} else if (rule.spell && !a_actor->HasSpell(rule.spell)) {
+				auto* spells = base->GetSpellList();
+				added = spells && spells->AddSpell(rule.spell);
+				if (added) {
+					a_actor->AddSpell(rule.spell);
+				}
+			}
+			if (added) {
+				++rule.givenLeveled;
+				if (g_config.verbose) {
+					SKSE::log::info("  leveled {:08X} '{}' (base {:08X} {}) -> {} ({})", a_actor->GetFormID(),
+						a_actor->GetName(), orig->GetFormID(), EdidOf(orig), rule.cfg->deity, rule.cfg->name);
+				}
+			}
+			return;
+		}
+	}
+
+	struct LoadSink : RE::BSTEventSink<RE::TESObjectLoadedEvent>
+	{
+		RE::BSEventNotifyControl ProcessEvent(const RE::TESObjectLoadedEvent* a_event,
+			RE::BSTEventSource<RE::TESObjectLoadedEvent>*) override
+		{
+			if (a_event && a_event->loaded) {
+				if (auto* form = RE::TESForm::LookupByID(a_event->formID)) {
+					ProcessLeveled(form->As<RE::Actor>());
+				}
+			}
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
+	LoadSink g_loadSink;
+
+	void SweepLoadedActors()
+	{
+		auto* lists = RE::ProcessLists::GetSingleton();
+		if (!lists) {
+			return;
+		}
+		const auto before = std::ranges::fold_left(g_rules, std::size_t{ 0 }, [](auto n, const Rule& r) { return n + r.givenLeveled; });
+		for (auto& handle : lists->highActorHandles) {
+			if (auto actor = handle.get()) {
+				ProcessLeveled(actor.get());
+			}
+		}
+		const auto after = std::ranges::fold_left(g_rules, std::size_t{ 0 }, [](auto n, const Rule& r) { return n + r.givenLeveled; });
+		SKSE::log::info("Leveled NPCs: {} got a gift on this load ({} since start)", after - before, after);
+	}
+
 	void OnMessage(SKSE::MessagingInterface::Message* a_msg)
 	{
+		if (a_msg->type == SKSE::MessagingInterface::kPostLoadGame || a_msg->type == SKSE::MessagingInterface::kNewGame) {
+			if (g_leveledActive) {
+				SweepLoadedActors();
+			}
+			return;
+		}
 		if (a_msg->type != SKSE::MessagingInterface::kDataLoaded) {
 			return;
 		}
@@ -1034,12 +1146,19 @@ namespace
 			return;
 		}
 		Distribute();
+		if (g_config.leveledNPCs) {
+			if (auto* events = RE::ScriptEventSourceHolder::GetSingleton()) {
+				events->AddEventSink<RE::TESObjectLoadedEvent>(&g_loadSink);
+				g_leveledActive = true;
+				SKSE::log::info("Leveled NPCs: gifts are given when they load (bLeveledNPCs=1)");
+			}
+		}
 		InstallFavorHook();
 	}
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 2, 0, 0 },
+	.Version = REL::Version{ 0, 3, 0, 0 },
 	.Name = "WintersunNPCs"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -1048,7 +1167,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	SKSE::log::info("WintersunNPCs v0.2.0 loading (game {})", a_skse->RuntimeVersion().string());
+	SKSE::log::info("WintersunNPCs v0.3.0 loading (game {})", a_skse->RuntimeVersion().string());
 
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;
