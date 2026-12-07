@@ -41,6 +41,8 @@ FUNCS = {14: "GetActorValue", 277: "GetBaseActorValue", 494: "GetPermanentActorV
          72: "GetIsID", 136: "GetIsReference", 74: "GetGlobalValue", 47: "GetIsRace", 71: "GetInFaction",
          448: "HasPerk", 264: "HasMagicEffect", 182: "GetEquipped", 560: "HasKeyword", 69: "GetIsPlayableRace"}
 AV_FUNCS = (14, 277, 494, 640)
+# Ham entry point dung actor value: 5 Add AV Mult, 12 Set to AV Mult, 13 Multiply AV Mult, 14 Multiply 1 + AV Mult
+AV_MULT_FUNCS = {5: "Add AV*", 12: "Set AV*", 13: "x AV*", 14: "x (1 + AV*"}
 
 
 def subrecords(data):
@@ -196,15 +198,22 @@ class Mod:
             rec["conds"] = []      # dieu kien cua perk
             rec["entry_conds"] = []
             rec["abilities"] = []  # spell cua entry Ability
+            rec["av_mult"] = []    # (entry point, function, actor value) cua entry "... Actor Value Mult"
             in_entry = False
             entry_type = None
+            ep_func = None
             for t, d in rec["subs"]:
                 if t == "PRKE":
-                    in_entry, entry_type = True, d[0]
+                    in_entry, entry_type, ep_func = True, d[0], None
                 elif t == "PRKF":
                     in_entry, entry_type = False, None
                 elif t == "DATA" and in_entry and entry_type == 1 and len(d) >= 4:
                     rec["abilities"].append(struct.unpack_from("<I", d, 0)[0])
+                elif t == "DATA" and in_entry and entry_type == 2 and len(d) >= 2:
+                    ep_func = (d[0], d[1])
+                elif t == "EPFD" and in_entry and ep_func and ep_func[1] in AV_MULT_FUNCS and len(d) == 8:
+                    av, mult = struct.unpack("<ff", d)
+                    rec["av_mult"].append((ep_func[0], ep_func[1], int(av), mult))
                 elif t == "CTDA" and len(d) >= 32:
                     (rec["entry_conds"] if in_entry else rec["conds"]).append(Cond(d))
 
@@ -278,6 +287,16 @@ def norm(s):
     return s.replace("’", "'").replace("‘", "'").replace("ʼ", "'").strip().lower()
 
 
+def perk_av_lines(rec):
+    lines = []
+    for ep, fn, av, mult in rec["av_mult"]:
+        name = AV_NAMES.get(av, f"AV#{av}")
+        lines.append(f"  - entry point {ep}: {AV_MULT_FUNCS[fn]}{name} {mult:g}" + (")" if fn == 14 else ""))
+    if any(av == 38 for _e, _f, av, _m in rec["av_mult"]):
+        lines.append("  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)")
+    return lines
+
+
 # --- Bao cao --------------------------------------------------------------------------------
 
 def load_ini(path):
@@ -290,7 +309,9 @@ def load_ini(path):
 def favor_summary(conds, names):
     vp = [c for c in conds if c.func in AV_FUNCS and c.p1 == 37]
     vr = [c for c in conds if c.func in AV_FUNCS and c.p1 == 38]
-    player = [c for c in conds if c.func in (72, 136) and c.p1 in (0x7, 0x14)]
+    # "== 1" la chi player; "== 0" (vd. muc tieu khong phai player) thi khong
+    player = [c for c in conds if c.func in (72, 136) and c.p1 in (0x7, 0x14) and not c.is_global and
+              ((c.op == 0 and c.value_f != 0) or (c.op == 1 and c.value_f == 0))]
     other = [c for c in conds if c not in vp + vr + player]
     lines = []
     for label, group in (("VoicePoints", vp), ("VoiceRate", vr), ("chi player", player), ("khac", other)):
@@ -366,9 +387,21 @@ def main():
             why = mod.perk_scripted(rec)
             out.append(f"- PERK {rec['fid'] & 0xFFFFFF:06X} `{rec['edid']}` '{rec['full']}'" +
                        (f" - **script**: {'; '.join(why)}" if why else " - khong script"))
+            out += perk_av_lines(rec)
             out += favor_summary(mod.all_conds(rec, "PERK"), mod.name)
             if not why and chosen is None and not any(not mod.spell_scripted(r) for r in spells):
                 chosen = rec
+        if chosen is None:
+            # Ability Follower (Boon1) co script: thu perk cung bac (WSN_X_Boon1_Spell_Ab -> WSN_X_Boon1_Perk)
+            for rec in spells:
+                m = re.fullmatch(r"(WSN_.+_Boon\d)_Spell_Ab", rec["edid"])
+                perk = next((r for r in mod.perk.values() if r["own"] and m and r["edid"] == m.group(1) + "_Perk"), None)
+                if perk and not mod.perk_scripted(perk):
+                    out.append(f"- Goi y: perk cung bac `{perk['edid']}` khong script:")
+                    out += perk_av_lines(perk)
+                    out += favor_summary(mod.all_conds(perk, "PERK"), mod.name)
+                    chosen = perk
+                    break
         if chosen:
             out.append(f"- => plugin se dung `{chosen['edid']}`")
             if chosen["edid"] and norm(chosen["edid"]) != norm(ability):
@@ -403,6 +436,7 @@ def main():
         if rec["own"]:
             why = mod.perk_scripted(rec)
             vp = [c for c in mod.all_conds(rec, "PERK") if c.func in AV_FUNCS and c.p1 in (37, 38)]
+            vp += [x for x in rec["av_mult"] if x[2] in (37, 38)]
             out.append(f"- {rec['fid'] & 0xFFFFFF:06X} `{rec['edid']}` '{rec['full']}'" + (" [script]" if why else "") +
                        (" [favor]" if vp else ""))
 

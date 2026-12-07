@@ -5,25 +5,30 @@ SKSE plugin, không có ESP. Add-on cho
 Mỗi NPC theo tối đa **1 vị thần** hợp với phe/race của họ và nhận gift **Follower** (bậc 1) của vị thần đó.
 Không bao giờ phát gift Devotee.
 
+Đã kiểm với file Wintersun thật (`Wintersun - Faiths of Skyrim.esp`, xem `wintersun_report.md`): ability
+"Follower of X" của Wintersun đều có Papyrus script hoặc cloak chỉ chạy trên player, nên mod phát **perk cùng bậc**
+(`WSN_..._Boon1_Perk`): không script, là phần cộng sát thương / giảm chi phí thật của gift.
+
 ## Tính năng
 - Luật trong INI, mặc định:
 
-  | Phe / race | Thần | Gift | Tỉ lệ / level tối thiểu |
+  | Phe / race | Thần | Gift (perk) | Tỉ lệ / level tối thiểu |
   |---|---|---|---|
   | Vigilant of Stendarr | Stendarr | Sacred Resolve (ít sát thương từ daedra/undead) | 70% / 1 |
   | Dawnguard | Meridia | Purification (mạnh hơn với undead) | 40% / 10 |
-  | Vampire (thường + Volkihar) | Molag Bal | Eye of the Storm (hút Magicka/Stamina địch gần) | 30% / 15 |
-  | Dark Brotherhood | Sithis | Primal Darkness (khó bị phát hiện) | 50% / 1 |
   | Thalmor | Trinimac | Tears of Man (mạnh hơn với con người) | 40% / 10 |
   | Stormcloak | Talos | Stormlord (mạnh hơn với elf) | 35% / 5 |
   | Imperial Legion | Akatosh | Father of Dragons (mạnh hơn với rồng) | 35% / 5 |
-  | Forsworn | Hircine | Bitter Mercy (x2 sát thương lên mục tiêu sắp chết) | 35% / 10 |
   | College of Winterhold | Julianos | Divine Student (phép tốn ít magicka) | 50% / 1 |
   | Necromancer | Mannimarco | Dark Moon (undead triệu hồi ban đêm lâu hơn) | 40% / 10 |
   | Skaal | All-Maker | Wellspring of Life (phép hồi máu mạnh hơn) | 60% / 1 |
   | Orc (race) | Malacath | Deathbringer (power attack mạnh hơn) | 30% / 10 |
   | Redguard (race) | Leki | Spirit Sword (power attack xuyên giáp) | 25% / 10 |
-  | Khajiit (race) | Riddle'Thar | Path to Llesw'er (mọi skill tăng) | 25% / 10 |
+  | Khajiit (race) | Riddle'Thar | Path to Llesw'er (nhiều chỉ số tăng chút ít) | 25% / 10 |
+
+  Tắt sẵn (`Enabled=0`, lý do ghi trong INI): Vampire/Molag Bal (ability có script + chỉ player, perk chỉ tăng
+  phép riêng của Wintersun), Dark Brotherhood/Sithis (ability là script, perk tính khoảng cách tới player),
+  Forsworn/Hircine (ability chỉ player, perk dùng favor Hircine của **player**), tu sĩ Arkay.
 
   Luật xét theo thứ tự trong file. Luật đầu tiên khớp phe/race sẽ quyết định, nên phe đứng trước race: Orc là
   Stormcloak thì theo Talos. Roll trượt thì NPC không theo ai. Gift chỉ có tác dụng khi cầu nguyện, nhặt đồ, mua
@@ -35,11 +40,13 @@ Không bao giờ phát gift Devotee.
   hoặc perk gắn Papyrus script (VMAD) bị bỏ, kèm lý do trong log.
 - **Faction/race ghi bằng EditorID:** mod đọc nhóm FACT/RACE của Skyrim.esm, Update, Dawnguard, HearthFires,
   Dragonborn (chỉ nhảy qua header nên rất nhanh). Ghi kiểu `File.esp|0x123456` cũng được.
-- **Favor giả cho NPC:** theo description, Wintersun tính độ mạnh gift theo favor lưu trong actor value
-  `VoicePoints`/`VoiceRate`. NPC không có favor, nên mod hook `GetActorValue` của Character (chỉ 2 actor value đó,
-  chỉ NPC đang giữ gift) và trả về `iFavorPercent` (30%) của mức cao nhất. Mức cao nhất được đoán từ điều kiện
-  của gift. Không đoán được thì log ghi `no favor scaling found` và phải điền `fFavorValue` (xem checklist).
-  Player là `PlayerCharacter` (vtable khác) nên không bị ảnh hưởng.
+- **Favor giả cho NPC:** Wintersun đặt `VoiceRate` của player = favor × 0.1 (0–10), perk Follower nhân theo
+  `1 + VoiceRate × 0.01…0.03`. NPC có `VoiceRate` = 1 (gần như không có favor), nên mod hook `GetActorValue`
+  của Character (chỉ `VoicePoints`/`VoiceRate`, chỉ NPC đang giữ gift) và trả về `fFavorRateMax` (10) ×
+  `iFavorPercent` (30%) = **3**. Ví dụ Talos: +6% sát thương lên elf (100% favor là +20%). Mod tự nhận perk entry
+  kiểu "× (1 + AV × hệ số)" trên VoiceRate; vẫn hiểu điều kiện `VoicePoints`/`VoiceRate == N` như trước.
+  Player là `PlayerCharacter` (vtable khác) nên không bị ảnh hưởng. Tác dụng phụ: `VoiceRate` cũng là hệ số hồi
+  shout, NPC có gift biết shout (hiếm) sẽ hồi shout chậm hơn.
 - Gift được thêm vào spell list/perk của **base NPC trong RAM**, giống SPID. Không ghi gì vào save: gỡ mod là NPC
   hết gift từ lần load sau.
 - Bộ lọc: humanoid, không phải trẻ em, bỏ essential và follower. Mặc định **giữ** NPC unique (tu sĩ, Vigilant có
@@ -67,21 +74,19 @@ Log ở `Documents/My Games/Skyrim Special Edition/SKSE/WintersunNPCs.log`.
 - [ ] Log có `Read Wintersun - Faiths of Skyrim.esp: N SPEL/PERK/MGEF records, M with scripts` (M > 0).
       Tên file khác thì sửa `sPlugin`.
 - [ ] `Read Skyrim.esm: N faction/race EditorIDs` (N cỡ vài nghìn) và các DLC.
-- [ ] Không có dòng `faction '...' not found` / `race '...' not found`. Có thì EditorID mình đoán sai: tra đúng
-      tên trong xEdit rồi sửa INI (nghi nhất: `CollegeofWinterholdFaction`, `NecromancerFaction`,
-      `DLC2SkaalVillageCitizenFaction`).
+- [ ] Không có dòng `faction '...' not found` / `race '...' not found` (tool đã kiểm đủ trên Skyrim.esm/DLC).
 - [ ] Mỗi luật có dòng `[Tên] Thần -> ability/perk XXXXXX 'Tên' (EditorID) - ...`. Luật bị bỏ ghi
       `not found` hoặc `uses scripts`. **Gửi lại phần log từ `Abilities in` tới hết danh sách luật** để chỉnh
       tên gift, xem gift nào bị loại vì script và cách tính favor có đúng không.
-- [ ] Dòng favor: `VoicePoints=...` hay `no favor scaling found`. Nếu là `no favor scaling found` mà gift ghi
-      "based on favor": theo một vị thần, lên 100% favor, gõ console `player.getav voicepoints`, điền số đó vào
-      `fFavorValue`.
+- [ ] Dòng favor của mỗi luật: `VoiceRate=3.00 (perk scales with VoiceRate)`. Thấy `no favor scaling found` thì
+      báo lại. Muốn kiểm mức tối đa: theo một vị thần, lên 100% favor, `player.getav voicerate` → phải ra 10
+      (khác thì sửa `fFavorRateMax`).
 - [ ] Có `WARNING: has player-only conditions` không (gift đó có thể không có tác dụng trên NPC → tắt luật).
 - [ ] `NPCs: N checked, M eligible, K matched a rule, G got a gift` + số NPC từng luật.
 - [ ] Bật `bVerboseLog=1`: thấy NPC nào theo thần nào.
 - [ ] Trong game: click một Vigilant/Stormcloak có trong log ở console, xem tab Spells/Perks bằng More
-      Informative Console → có gift. `getav voicepoints` trên NPC đó → ra số favor của mod.
-- [ ] Player: `player.getav voicepoints` vẫn như trước khi cài mod (hook không đụng player).
+      Informative Console → có perk `WSN_..._Boon1_Perk`. `getav voicerate` trên NPC đó → 3.
+- [ ] Player: `player.getav voicerate` vẫn như trước khi cài mod (hook không đụng player).
 - [ ] Đánh với Vigilant (vs daedra/undead), Stormcloak/Thalmor, vampire... → không quá mạnh. Mạnh quá thì giảm
       `Chance` của luật hoặc `iFavorPercent`.
 - [ ] Follower, trẻ em, NPC essential → không có gift.
@@ -89,3 +94,6 @@ Log ở `Documents/My Games/Skyrim Special Edition/SKSE/WintersunNPCs.log`.
 
 ## Lịch sử
 - 0.1.0: bản đầu.
+- 0.2.0: kiểm với file Wintersun thật. INI dùng EditorID perk `WSN_..._Boon1_Perk` (ability đều có script / chỉ
+  player); tắt Molag Bal, Sithis, Hircine. Favor giả qua `VoiceRate` cho perk "× (1 + VoiceRate × N)", thêm
+  `fFavorRateMax`. Cảnh báo "player-only" không còn báo nhầm điều kiện `GetIsID(Player) == 0`.

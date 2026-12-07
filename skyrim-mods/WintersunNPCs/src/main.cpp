@@ -148,6 +148,7 @@ namespace
 		bool requireScriptCheck = true;
 		int favorPercent = 30;
 		float favorValue = -1.0f;  // < 0: derive from the gift's conditions
+		float favorRateMax = 10.0f;  // VoiceRate at 100% favor (Wintersun: VoiceRate = favor * 0.1)
 		bool verbose = false;
 		std::vector<RuleConfig> rules;
 
@@ -184,6 +185,11 @@ namespace
 				favorValue = std::stof(ReadString("Favor", "fFavorValue", "-1"));
 			} catch (...) {
 				favorValue = -1.0f;
+			}
+			try {
+				favorRateMax = std::max(0.0f, std::stof(ReadString("Favor", "fFavorRateMax", "10")));
+			} catch (...) {
+				favorRateMax = 10.0f;
 			}
 			verbose = readBool("bVerboseLog", verbose);
 
@@ -529,7 +535,9 @@ namespace
 	{
 		float pointsMax = 0.0f;           // highest VoicePoints compared against
 		std::set<float> rateEquals;       // VoiceRate == N
-		bool playerOnly = false;          // GetIsID/GetIsReference player
+		bool playerOnly = false;          // GetIsID/GetIsReference player == 1
+		bool rateMult = false;            // perk entry "x (1 + VoiceRate * N)" and similar
+		bool pointsMult = false;          // same with VoicePoints
 	};
 
 	void ScanConditions(RE::TESConditionItem* a_head, FavorInfo& a_info)
@@ -548,7 +556,11 @@ namespace
 				}
 			} else if (fn == F::kGetIsID || fn == F::kGetIsReference) {
 				const auto* form = static_cast<RE::TESForm*>(d.functionData.params[0]);
-				if (form && (form->GetFormID() == 0x7 || form->GetFormID() == 0x14)) {
+				using Op = RE::CONDITION_ITEM_DATA::OpCode;
+				// "== 1" / "!= 0" means "only the player"; "== 0" (e.g. "target is not the player") does not.
+				const bool positive = (d.flags.opCode == Op::kEqualTo && value != 0.0f) ||
+				                      (d.flags.opCode == Op::kNotEqualTo && value == 0.0f);
+				if (positive && form && (form->GetFormID() == 0x7 || form->GetFormID() == 0x14)) {
 					a_info.playerOnly = true;
 				}
 			}
@@ -576,8 +588,25 @@ namespace
 				continue;
 			}
 			if (entry->GetType() == RE::PERK_ENTRY_TYPE::kEntryPoint) {
-				for (auto& cond : static_cast<RE::BGSEntryPointPerkEntry*>(entry)->conditions) {
+				auto* ep = static_cast<RE::BGSEntryPointPerkEntry*>(entry);
+				for (auto& cond : ep->conditions) {
 					ScanConditions(cond.head, a_info);
+				}
+				// Wintersun scales its perks with "Multiply 1 + Actor Value Mult" on VoiceRate.
+				using Fn = RE::BGSEntryPointPerkEntry::Function;
+				const auto fn = ep->entryData.function.get();
+				const bool avMult = fn == Fn::kAddActorValueMult || fn == Fn::kSetToActorValueMult ||
+				                    fn == Fn::kMultiplyActorValueMult || fn == Fn::kMultiplyOnePlusActorValueMult;
+				if (avMult && ep->functionData &&
+					ep->functionData->GetType() == RE::BGSEntryPointFunctionData::ENTRY_POINT_FUNCTION_DATA::kTwoValue) {
+					// BGSEntryPointFunctionDataTwoValue: float data1 (actor value) at 0x08, float data2 at 0x0C
+					const float avf = *reinterpret_cast<const float*>(reinterpret_cast<const std::byte*>(ep->functionData) + 0x08);
+					const auto av = static_cast<RE::ActorValue>(static_cast<std::int32_t>(avf));
+					if (av == RE::ActorValue::kVoiceRate) {
+						a_info.rateMult = true;
+					} else if (av == RE::ActorValue::kVoicePoints) {
+						a_info.pointsMult = true;
+					}
 				}
 			} else if (entry->GetType() == RE::PERK_ENTRY_TYPE::kAbility) {
 				if (auto* ability = static_cast<RE::BGSAbilityPerkEntry*>(entry)->ability) {
@@ -691,16 +720,23 @@ namespace
 		}
 		if (info.rateEquals.size() == 1) {
 			a_rule.favorRate = *info.rateEquals.begin();
+		} else if (info.rateMult && g_config.favorPercent > 0) {
+			a_rule.favorRate = g_config.favorRateMax * static_cast<float>(g_config.favorPercent) / 100.0f;
 		}
 		std::string favor = a_rule.favorPoints > 0.0f ? std::format("VoicePoints={:.2f}", a_rule.favorPoints)
-		                                               : "no favor scaling found"s;
+		                    : a_rule.favorRate     ? ""s
+		                                           : "no favor scaling found"s;
 		if (info.pointsMax > 0.0f) {
 			favor += std::format(" (conditions go up to {:.2f})", info.pointsMax);
 		}
 		if (a_rule.favorRate) {
-			favor += std::format(", VoiceRate={:.0f}", *a_rule.favorRate);
+			favor += std::format("{}VoiceRate={:.2f}{}", favor.empty() ? "" : ", ", *a_rule.favorRate,
+				info.rateMult ? " (perk scales with VoiceRate)" : "");
 		} else if (info.rateEquals.size() > 1) {
 			favor += std::format(", {} different VoiceRate values (not overridden)", info.rateEquals.size());
+		}
+		if (info.pointsMult && a_rule.favorPoints <= 0.0f) {
+			favor += ", perk scales with VoicePoints (set fFavorValue)";
 		}
 		if (info.playerOnly) {
 			favor += ", WARNING: has player-only conditions (may do nothing on NPCs)";
@@ -968,9 +1004,9 @@ namespace
 			return;
 		}
 		g_config.Load();
-		SKSE::log::info("Config: plugin='{}' rules={} skipUnique={} skipEssential={} skipProtected={} skipFollowers={} favor={}% fFavorValue={}",
+		SKSE::log::info("Config: plugin='{}' rules={} skipUnique={} skipEssential={} skipProtected={} skipFollowers={} favor={}% fFavorValue={} fFavorRateMax={}",
 			g_config.plugin, g_config.rules.size(), g_config.skipUnique, g_config.skipEssential, g_config.skipProtected,
-			g_config.skipFollowers, g_config.favorPercent, g_config.favorValue);
+			g_config.skipFollowers, g_config.favorPercent, g_config.favorValue, g_config.favorRateMax);
 
 		if (!FindPlugin()) {
 			SKSE::log::warn("'{}' is not loaded - nothing to do", g_config.plugin);
@@ -1003,7 +1039,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 1, 0, 0 },
+	.Version = REL::Version{ 0, 2, 0, 0 },
 	.Name = "WintersunNPCs"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -1012,7 +1048,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	SKSE::log::info("WintersunNPCs v0.1.0 loading (game {})", a_skse->RuntimeVersion().string());
+	SKSE::log::info("WintersunNPCs v0.2.0 loading (game {})", a_skse->RuntimeVersion().string());
 
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;

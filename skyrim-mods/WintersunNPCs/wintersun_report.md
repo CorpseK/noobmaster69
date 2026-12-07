@@ -1,0 +1,486 @@
+# Bao cao Wintersun cho WintersunNPCs
+
+Plugin: `Wintersun - Faiths of Skyrim.esp` (masters: Skyrim.esm, Update.esm, Dawnguard.esm, Dragonborn.esm; localized: False, strings doc duoc: 0)
+
+SPEL 447, PERK 149, MGEF 732 (record cua chinh Wintersun)
+
+## Luat trong INI
+
+### [Rule.Vigilants] Stendarr
+- PERK 102E6B `WSN_Divine_Stendarr_Boon1_Perk` 'Stendarr' - khong script
+  - entry point 36: x (1 + AV*VoiceRate -0.02)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: Func#715() == 1; HasKeyword(00013796) == 1; HasKeyword(00013797) == 1
+- => plugin se dung `WSN_Divine_Stendarr_Boon1_Perk`
+- FACT `VigilantOfStendarrFaction` OK (Skyrim.esm 0B3292)
+
+### [Rule.Dawnguard] Meridia
+- PERK 060AE4 `WSN_Daedra_Meridia_Boon1_Perk` 'Meridia' - khong script
+  - entry point 35: x (1 + AV*VoiceRate 0.02)
+  - entry point 2: x (1 + AV*VoiceRate 0.02)
+  - entry point 29: x (1 + AV*VoiceRate 0.02)
+  - entry point 30: x (1 + AV*VoiceRate 0.02)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: Func#696(00000012) == 1; Func#696(00000013) == 1; Func#696(00000015) == 1; Func#696(00000016) == 1; Func#696(PlayerRef) == 1; Func#715() == 1; GetIsID(Player) == 0; HasKeyword(00013796) == 1
+- => plugin se dung `WSN_Daedra_Meridia_Boon1_Perk`
+- FACT `DLC1DawnguardFaction` OK (Dawnguard.esm 014217)
+
+### [Rule.Vampires] Molag Bal (Enabled=0)
+- PERK 0517A2 `WSN_Daedra_MolagBal_Boon1_Perk` 'Molag Bal' - khong script
+  - entry point 29: x AV*VoiceRate 0.01
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: HasKeyword(040DF62B) == 1
+- => plugin se dung `WSN_Daedra_MolagBal_Boon1_Perk`
+- FACT `VampireFaction` OK (Skyrim.esm 027242)
+- FACT `DLC1VampireFaction` OK (Dawnguard.esm 003376)
+
+### [Rule.DarkBrotherhood] Sithis (Enabled=0)
+- PERK 107FD8 `WSN_Misc_Sithis_Boon1_Perk` 'Sithis' - khong script
+  - khac: Func#1(PlayerRef) <= 160; Func#1(PlayerRef) <= 320; Func#1(PlayerRef) <= 480; Func#1(PlayerRef) <= 640; Func#1(PlayerRef) > 160; Func#1(PlayerRef) > 320; Func#1(PlayerRef) > 480; Func#237() == 0; Func#715() == 0; HasKeyword(00013794) == 1; HasKeyword(00013796) == 0
+- => plugin se dung `WSN_Misc_Sithis_Boon1_Perk`
+- FACT `DarkBrotherhoodFaction` OK (Skyrim.esm 01BDB3)
+
+### [Rule.Thalmor] Trinimac
+- PERK 1266DB `WSN_Misc_Trinimac_Boon1_Perk` 'Trinimac' - khong script
+  - entry point 35: x (1 + AV*VoiceRate 0.02)
+  - entry point 2: x (1 + AV*VoiceRate 0.02)
+  - entry point 29: x (1 + AV*VoiceRate 0)
+  - entry point 30: x (1 + AV*VoiceRate 0)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: Func#696(00000012) == 1; Func#696(00000013) == 1; Func#696(00000015) == 1; Func#696(00000016) == 1; Func#696(PlayerRef) == 1; GetIsID(Player) == 0; GetIsPlayableRace(00013740) == 0; GetIsPlayableRace(00013742) == 0; GetIsPlayableRace(00013743) == 0; GetIsPlayableRace(00013745) == 0; GetIsPlayableRace(00013749) == 0; GetIsPlayableRace(0008883A) == 0 ...
+- => plugin se dung `WSN_Misc_Trinimac_Boon1_Perk`
+- FACT `ThalmorFaction` OK (Skyrim.esm 039F26)
+
+### [Rule.Stormcloaks] Talos
+- PERK 047571 `WSN_Divine_Talos_Boon1_Perk` 'Talos' - khong script
+  - entry point 29: x (1 + AV*VoiceRate 0.02)
+  - entry point 35: x (1 + AV*VoiceRate 0.02)
+  - entry point 2: x (1 + AV*VoiceRate 0.02)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: GetIsID(Player) == 0; GetIsPlayableRace(00013742) == 1; GetIsPlayableRace(00013743) == 1; GetIsPlayableRace(00013749) == 1; GetIsPlayableRace(0008883D) == 1; GetIsPlayableRace(00088840) == 1; GetIsPlayableRace(00088884) == 1; HasKeyword(00046B99) == 1
+- => plugin se dung `WSN_Divine_Talos_Boon1_Perk`
+- FACT `CWSonsFaction` OK (Skyrim.esm 02BF9B)
+
+### [Rule.Legion] Akatosh
+- PERK 08E48F `WSN_Divine_Akatosh_Boon1_Perk` 'Akatosh' - khong script
+  - entry point 35: x (1 + AV*VoiceRate 0.03)
+  - entry point 2: x (1 + AV*VoiceRate 0.03)
+  - entry point 29: x (1 + AV*VoiceRate 0.03)
+  - entry point 30: x (1 + AV*VoiceRate 0.03)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: Func#696(00000012) == 1; Func#696(00000013) == 1; Func#696(00000015) == 1; Func#696(00000016) == 1; Func#696(PlayerRef) == 1; GetIsID(03017F7D) == 1; GetIsID(Player) == 0; HasKeyword(00035D59) == 1
+- => plugin se dung `WSN_Divine_Akatosh_Boon1_Perk`
+- FACT `CWImperialFaction` OK (Skyrim.esm 02BF9A)
+
+### [Rule.Forsworn] Hircine (Enabled=0)
+- PERK 17C920 `WSN_Daedra_Hircine_Boon1_Perk` 'Hircine' - khong script
+  - khac: Func#214(WSN_Daedra_Hircine_Boon2_Effect_ProcAoe) == 1; Func#715() == 0; GetActorValuePercent(Health) <= global WSN_Favor_Global_FractionalHircine; GetIsID(Player) == 0; HasKeyword(00013796) == 0; HasKeyword(0001397A) == 0
+- => plugin se dung `WSN_Daedra_Hircine_Boon1_Perk`
+- FACT `ForswornFaction` OK (Skyrim.esm 043599)
+
+### [Rule.College] Julianos
+- PERK 019B75 `WSN_Divine_Julianos_Boon1_Perk` 'Julianos' - khong script
+  - entry point 38: x (1 + AV*VoiceRate -0.01)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: Func#432(0000000F) == 1
+- => plugin se dung `WSN_Divine_Julianos_Boon1_Perk`
+- FACT `CollegeofWinterholdFaction` OK (Skyrim.esm 01F259)
+
+### [Rule.Necromancers] Mannimarco
+- PERK 3CD720 `WSN_Misc_Mannimarco_Boon1_Perk` 'Mannimarco' - khong script
+  - entry point 30: x (1 + AV*VoiceRate 0.1)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: GetGlobalValue(00000038) < 5; GetGlobalValue(00000038) >= 19; HasKeyword(0002482B) == 1
+- => plugin se dung `WSN_Misc_Mannimarco_Boon1_Perk`
+- FACT `NecromancerFaction` OK (Skyrim.esm 034B74)
+
+### [Rule.Skaal] The All-Maker
+- PERK 3F0E99 `WSN_Misc_TheAllMaker_Boon1_Perk` 'The All-Maker' - khong script
+  - entry point 29: x (1 + AV*VoiceRate 0.02)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: HasKeyword(0001CEB0) == 1
+- => plugin se dung `WSN_Misc_TheAllMaker_Boon1_Perk`
+- FACT `DLC2SkaalVillageCitizenFaction` OK (Dragonborn.esm 018F9A)
+
+### [Rule.Orcs] Malacath
+- PERK 0CB1D6 `WSN_Daedra_Malacath_Boon1_Perk` 'Malacath' - khong script
+  - entry point 28: x (1 + AV*VoiceRate 0.02)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+- => plugin se dung `WSN_Daedra_Malacath_Boon1_Perk`
+- RACE `OrcRace` OK (Skyrim.esm 013747)
+
+### [Rule.Redguards] Leki
+- PERK 26FD41 `WSN_Redguard_Leki_Boon1_Perk` 'Leki' - khong script
+  - entry point 37: x (1 + AV*VoiceRate -0.02)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: Func#673() == 1; GetActorValue(AV#39) > 0; HasKeyword(0001E715) == 0
+- => plugin se dung `WSN_Redguard_Leki_Boon1_Perk`
+- RACE `RedguardRace` OK (Skyrim.esm 013748)
+
+### [Rule.Khajiit] Riddle'Thar
+- PERK 1EC191 `WSN_Khajiit_RiddleThar_Boon1_Perk` 'Riddle'Thar' - khong script
+  - entry point 66: x (1 + AV*VoiceRate 0.01)
+  - entry point 30: x (1 + AV*VoiceRate 0.01)
+  - entry point 35: x (1 + AV*VoiceRate 0.01)
+  - entry point 39: x (1 + AV*VoiceRate 0.01)
+  - entry point 29: x (1 + AV*VoiceRate 0.01)
+  - entry point 85: x (1 + AV*VoiceRate 0.01)
+  - entry point 59: x (1 + AV*VoiceRate 0.01)
+  - entry point 56: x (1 + AV*VoiceRate 0.01)
+  - entry point 57: x (1 + AV*VoiceRate 0.01)
+  - entry point 8: x (1 + AV*VoiceRate -0.01)
+  - entry point 60: x (1 + AV*VoiceRate 0.01)
+  - entry point 76: x (1 + AV*VoiceRate 0.01)
+  - => scale theo favor qua VoiceRate (Wintersun: VoiceRate = favor x 0.1, toi da 10)
+  - khac: Func#696(00000012) == 1; Func#696(00000013) == 1; Func#696(00000015) == 1; Func#696(00000016) == 1; Func#696(PlayerRef) == 1
+- => plugin se dung `WSN_Khajiit_RiddleThar_Boon1_Perk`
+- RACE `KhajiitRace` OK (Skyrim.esm 013745)
+
+### [Rule.ArkayPriests] Arkay (Enabled=0)
+- PERK 0A2942 `WSN_Divine_Arkay_Boon1_Perk` 'Arkay' - khong script
+  - khac: Func#214(WSN_Divine_Arkay_Boon1_Effect_ArkaysLaw_ProcOnSelf) == 1; Func#289() == 0; Func#353() == 1; Func#46() == 1; Func#699(040A7A5B) == 0; GetIsID(040A2947) == 1; HasKeyword(00013794) == 1
+- => plugin se dung `WSN_Divine_Arkay_Boon1_Perk`
+
+## Moi ability cua Wintersun
+
+- 07F15D `WSN_Daedra_Azura_Boon1_Spell_Ab` 'Follower of Azura'
+- 07F15F `WSN_Daedra_Azura_Boon2_Spell_Ab` 'Devotee of Azura' [script]
+- 1A00F0 `WSN_Daedra_Azura_Tenets_Spell_Ab` 'Follower of Azura' [script]
+- 04C691 `WSN_Daedra_Boethiah_Boon1_Spell_Ab` 'Follower of Boethiah' [script]
+- 038225 `WSN_Daedra_Boethiah_Boon2_Spell_Ab` 'Devotee of Boethiah' [script]
+- 14EF9B `WSN_Daedra_Boethiah_Tenets_Spell_Ab` 'Follower of Boethiah' [script]
+- 0E4762 `WSN_Daedra_Clavicus_Boon1_Spell_Ab` 'Follower of Clavicus Vile' [script]
+- 0E4764 `WSN_Daedra_Clavicus_Boon2_Spell_Ab` 'Devotee of Clavicus Vile' [script]
+- 14EFAA `WSN_Daedra_Clavicus_Tenets_Spell_Ab` 'Follower of Clavicus Vile' [script]
+- 102E91 `WSN_Daedra_Herma_Boon1_Spell_Ab` 'Follower of Hermaeus Mora' [script]
+- 24238E `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook0` 'Eldritch Tome' [script]
+- 19AF9C `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook1` 'Eldritch Tome' [script]
+- 19AF9E `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook2` 'Eldritch Tome' [script]
+- 19AFA0 `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook3` 'Eldritch Tome' [script]
+- 19AFA2 `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook4` 'Eldritch Tome' [script]
+- 19AFA4 `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook5` 'Eldritch Tome' [script]
+- 19AFA6 `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook6` 'Eldritch Tome' [script]
+- 19AFB1 `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook7` 'Eldritch Tome' [script]
+- 19AFB5 `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook8` 'Eldritch Tome' [script]
+- 19AFB8 `WSN_Daedra_Herma_Boon1_Spell_Ab_BlackBook9` 'Eldritch Tome' [script]
+- 102E93 `WSN_Daedra_Herma_Boon2_Spell_Ab` 'Devotee of Hermaeus Mora' [script]
+- 19AFBF `WSN_Daedra_Herma_Tenets_Spell_Ab` 'Follower of Hermaeus Mora' [script]
+- 102E87 `WSN_Daedra_Hircine_Boon1_Spell_Ab` 'Follower of Hircine'
+- 1633BF `WSN_Daedra_Hircine_Boon1_Spell_Ab_Actor` 'Hunter of Hircine' [script]
+- 102E89 `WSN_Daedra_Hircine_Boon2_Spell_Ab` 'Devotee of Hircine' [script]
+- 181A35 `WSN_Daedra_Hircine_Tenets_Spell_Ab` 'Follower of Hircine' [script]
+- 102E99 `WSN_Daedra_Jyggalag_Boon1_Spell_Ab` 'Follower of Jyggalag' [script]
+- 102E9B `WSN_Daedra_Jyggalag_Boon2_Spell_Ab` 'Devotee of Jyggalag' [script]
+- 177819 `WSN_Daedra_Jyggalag_Tenets_Spell_Ab` 'Follower of Jyggalag' [script]
+- 0C60C0 `WSN_Daedra_Malacath_Boon1_Spell_Ab` 'Follower of Malacath'
+- 0C60C2 `WSN_Daedra_Malacath_Boon2_Spell_Ab` 'Devotee of Malacath'
+- 14EFA6 `WSN_Daedra_Malacath_Tenets_Spell_Ab` 'Follower of Malacath' [script]
+- 060AD5 `WSN_Daedra_Mehrunes_Boon1_Spell_Ab` 'Follower of Mehrunes Dagon' [script]
+- 0986C0 `WSN_Daedra_Mehrunes_Boon2_Spell_Ab` 'Devotee of Mehrunes Dagon'
+- 190D84 `WSN_Daedra_Mehrunes_Tenets_Spell_Ab` 'Follower of Mehrunes Dagon' [script]
+- 0A2926 `WSN_Daedra_Mephala_Boon1_Spell_Ab` 'Follower of Mephala' [script]
+- 03D34B `WSN_Daedra_Mephala_Boon2_Spell_Ab` 'Devotee of Mephala' [script]
+- 03D348 `WSN_Daedra_Mephala_Boon2_Spell_Cloak_Ab` 'Discord'
+- 14EF98 `WSN_Daedra_Mephala_Tenets_Spell_Ab` 'Follower of Mephala' [script]
+- 060AE6 `WSN_Daedra_Meridia_Boon1_Spell_Ab` 'Follower of Meridia' [script]
+- 042466 `WSN_Daedra_Meridia_Boon2_Spell_Ab` 'Devotee of Meridia' [script]
+- 14EFA0 `WSN_Daedra_Meridia_Tenets_Spell_Ab` 'Follower of Meridia' [script]
+- 0517A4 `WSN_Daedra_MolagBal_Boon1_Spell_Ab` 'Follower of Molag Bal' [script]
+- 038223 `WSN_Daedra_MolagBal_Boon2_Spell_Ab` 'Devotee of Molag Bal' [script]
+- 16D5ED `WSN_Daedra_MolagBal_Tenets_Spell_Ab` 'Follower of Molag Bal' [script]
+- 102E95 `WSN_Daedra_Namira_Boon1_Spell_Ab` 'Follower of Namira'
+- 102E97 `WSN_Daedra_Namira_Boon2_Spell_Ab` 'Devotee of Namira'
+- 18BC68 `WSN_Daedra_Namira_Tenets_Spell_Ab` 'Follower of Namira' [script]
+- 0A2911 `WSN_Daedra_Nocturnal_Boon1_Spell_Ab` 'Follower of Nocturnal' [script]
+- 060AE1 `WSN_Daedra_Nocturnal_Boon2_Spell_Ab` 'Devotee of Nocturnal' [script]
+- 190D71 `WSN_Daedra_Nocturnal_Tenets_Spell_Ab` 'Follower of Nocturnal' [script]
+- 0F8BE5 `WSN_Daedra_Peryite_Boon1_Spell_Ab` 'Follower of Peryite' [script]
+- 0FDD34 `WSN_Daedra_Peryite_Boon2_Spell_Ab` 'Devotee of Peryite' [script]
+- 1540B1 `WSN_Daedra_Peryite_Tenets_Spell_Ab` 'Follower of Peryite' [script]
+- 0A2928 `WSN_Daedra_Sanguine_Boon1_Spell_Ab` 'Follower of Sanguine' [script]
+- 0A292A `WSN_Daedra_Sanguine_Boon2_Spell_Ab` 'Devotee of Sanguine' [script]
+- 16D5EA `WSN_Daedra_Sanguine_Tenets_Spell_Ab` 'Follower of Sanguine' [script]
+- 102E9D `WSN_Daedra_Sheogorath_Boon1_Spell_Ab` 'Follower of Sheogorath' [script]
+- 102E9F `WSN_Daedra_Sheogorath_Boon2_Spell_Ab` 'Devotee of Sheogorath' [script]
+- 25B90C `WSN_Daedra_Sheogorath_Tenets_Spell_Ab` 'Follower of Sheogorath' [script]
+- 0517C2 `WSN_Daedra_Vaermina_Boon1_Spell_Ab` 'Follower of Vaermina' [script]
+- 060ADF `WSN_Daedra_Vaermina_Boon2_Spell_Ab` 'Devotee of Vaermina' [script]
+- 0517C7 `WSN_Daedra_Vaermina_Boon2_Spell_Actor_Ab` 'Phantasmagoria Visuals and Effects' [script]
+- 14EFA3 `WSN_Daedra_Vaermina_Tenets_Spell_Ab` 'Follower of Vaermina' [script]
+- 0517A8 `WSN_Divine_Akatosh_Boon1_Spell_Ab` 'Follower of Akatosh' [script]
+- 08E48D `WSN_Divine_Akatosh_Boon2_Spell_Ab` 'Devotee of Akatosh' [script]
+- 1A5201 `WSN_Divine_Akatosh_Tenets_Spell_Ab` 'Follower of Akatosh' [script]
+- 0517AC `WSN_Divine_Arkay_Boon1_Spell_Ab` 'Follower of Arkay' [script]
+- 0A292C `WSN_Divine_Arkay_Boon2_Spell_Ab` 'Devotee of Arkay' [script]
+- 0517B3 `WSN_Divine_Arkay_Boon2_Spell_Debuff` 'Arkayn Cycle' [script]
+- 1A51F7 `WSN_Divine_Arkay_Tenets_Spell_Ab` 'Follower of Arkay' [script]
+- 08E495 `WSN_Divine_Dibella_Boon1_Spell_Ab` 'Follower of Dibella' [script]
+- 038219 `WSN_Divine_Dibella_Boon2_Spell_Ab` 'Devotee of Dibella' [script]
+- 1A51FD `WSN_Divine_Dibella_Tenets_Spell_Ab` 'Follower of Dibella' [script]
+- 00F942 `WSN_Divine_Julianos_Boon1_Spell_Ab` 'Follower of Julianos' [script]
+- 014A54 `WSN_Divine_Julianos_Boon2_Spell_Ab` 'Devotee of Julianos' [script]
+- 1A00DC `WSN_Divine_Julianos_Tenets_Spell_Ab` 'Follower of Julianos' [script]
+- 038235 `WSN_Divine_Kynareth_Boon1_Spell_Ab` 'Follower of Kynareth' [script]
+- 038230 `WSN_Divine_Kynareth_Boon2_Spell_Ab` 'Devotee of Kynareth' [script]
+- 0BBE89 `WSN_Divine_Kynareth_Boon2_Spell_Ab_Leap` 'HELP' [script]
+- 0BBE85 `WSN_Divine_Kynareth_Boon2_Spell_Actor_Ab` 'Kynareth's Emissary Visuals and Effects' [script]
+- 1A00ED `WSN_Divine_Kynareth_Tenets_Spell_Ab` 'Follower of Kynareth' [script]
+- 03D355 `WSN_Divine_Mara_Boon1_Spell_Ab` 'Follower of Mara' [script]
+- 03D346 `WSN_Divine_Mara_Boon2_Spell_Ab` 'Devotee of Mara'
+- 1A5207 `WSN_Divine_Mara_Tenets_Spell_Ab` 'Follower of Mara' [script]
+- 102E81 `WSN_Divine_Shor_Boon1_Spell_Ab` 'Follower of Shor'
+- 102E8F `WSN_Divine_Shor_Boon2_Spell_Ab` 'Devotee of Shor'
+- 19AFC5 `WSN_Divine_Shor_Boon2_Spell_Ab_Actor` 'Avatar Ability' [script]
+- 19AFCB `WSN_Divine_Shor_Tenets_Spell_Ab` 'Follower of Shor' [script]
+- 102E70 `WSN_Divine_Stendarr_Boon1_Spell_Ab` 'Follower of Stendarr' [script]
+- 102E73 `WSN_Divine_Stendarr_Boon2_Spell_Ab` 'Devotee of Stendarr' [script]
+- 1A51F4 `WSN_Divine_Stendarr_Tenets_Spell_Ab` 'Follower of Stendarr' [script]
+- 07F161 `WSN_Divine_Talos_Boon1_Spell_Ab` 'Follower of Talos' [script]
+- 04246A `WSN_Divine_Talos_Boon2_Spell_Ab` 'Devotee of Talos'
+- 1A5204 `WSN_Divine_Talos_Tenets_Spell_Ab` 'Follower of Talos' [script]
+- 09D7D8 `WSN_Divine_Zenithar_Boon1_Spell_Ab` 'Follower of Zenithar' [script]
+- 038237 `WSN_Divine_Zenithar_Boon2_Spell_Ab` 'Devotee of Zenithar' [script]
+- 1A51FA `WSN_Divine_Zenithar_Tenets_Spell_Ab` 'Follower of Zenithar' [script]
+- 1C89BE `WSN_Khajiit_Rajhin_Boon1_Spell_Ab` 'Follower of Rajhin' [script]
+- 1C89C0 `WSN_Khajiit_Rajhin_Boon2_Spell_Ab` 'Devotee of Rajhin' [script]
+- 1CDB00 `WSN_Khajiit_Rajhin_Tenets_Spell_Ab` 'Follower of Rajhin' [script]
+- 1CDAD9 `WSN_Khajiit_RiddleThar_Boon1_Spell_Ab` 'Follower of the Riddle'Thar' [script]
+- 1CDADB `WSN_Khajiit_RiddleThar_Boon2_Spell_Ab` 'Devotee of the Riddle'Thar' [script]
+- 1CDAF5 `WSN_Khajiit_RiddleThar_Tenets_Spell_Ab` 'Follower of the Riddle'Thar' [script]
+- 102E83 `WSN_Misc_Auriel_Boon1_Spell_Ab` 'Follower of Auriel' [script]
+- 1308FE `WSN_Misc_Auriel_Boon1_Spell_Ab_old` 'Follower of Auriel' [script]
+- 102E85 `WSN_Misc_Auriel_Boon2_Spell_Ab` 'Devotee of Auriel' [script]
+- 1A00EB `WSN_Misc_Auriel_Tenets_Spell_Ab` 'Follower of Auriel' [script]
+- 1C89B6 `WSN_Misc_BaanDar_Boon1_Spell_Ab` 'Follower of Baan Dar' [script]
+- 1C89B8 `WSN_Misc_BaanDar_Boon2_Spell_Ab` 'Devotee of Baan Dar' [script]
+- 1E705A `WSN_Misc_BaanDar_Tenets_Spell_Ab` 'Follower of Baan Dar' [script]
+- 1C389C `WSN_Misc_Ebonarm_Boon1_Spell_Ab` 'Follower of Ebonarm'
+- 1C389F `WSN_Misc_Ebonarm_Boon2_Spell_Ab` 'Devotee of Ebonarm'
+- 1E7052 `WSN_Misc_Ebonarm_Tenets_Spell_Ab` 'Follower of Ebonarm' [script]
+- 01ECB7 `WSN_Misc_Jephre_Boon1_Spell_Ab` 'Follower of Jephre' [script]
+- 01ECB9 `WSN_Misc_Jephre_Boon2_Spell_Ab` 'Devotee of Jephre' [script]
+- 02DFEE `WSN_Misc_Jephre_Boon2_Spell_Actor_Ab` 'Call of the Wild Visuals and Effects'
+- 1A00DF `WSN_Misc_Jephre_Tenets_Spell_Ab` 'Follower of Jephre' [script]
+- 01ECB2 `WSN_Misc_Magnus_Boon1_Spell_Ab` 'Follower of Magnus' [script]
+- 01ECB5 `WSN_Misc_Magnus_Boon2_Spell_Ab` 'Devotee of Magnus' [script]
+- 1A520B `WSN_Misc_Magnus_Tenets_Spell_Ab` 'Follower of Magnus' [script]
+- 2005DC `WSN_Misc_Mannimarco_Boon1_Spell_Ab` 'Follower of Mannimarco' [script]
+- 2005DE `WSN_Misc_Mannimarco_Boon2_Spell_Ab` 'Devotee of Mannimarco'
+- 2005EA `WSN_Misc_Mannimarco_Tenets_Spell_Ab` 'Follower of Mannimarco' [script]
+- 0935A6 `WSN_Misc_Phynaster_Boon1_Spell_Ab` 'Follower of Phynaster' [script]
+- 033106 `WSN_Misc_Phynaster_Boon2_Spell_Ab` 'Devotee of Phynaster' [script]
+- 0330FC `WSN_Misc_Phynaster_Boon2_Spell_Actor_Ab_old` 'Sacred Stag Visuals and Effects' [script]
+- 1A00E2 `WSN_Misc_Phynaster_Tenets_Spell_Ab` 'Follower of Phynaster' [script]
+- 1CDAEB `WSN_Misc_Sai_Boon1_Spell_Ab` 'Follower of Sai' [script]
+- 1CDAED `WSN_Misc_Sai_Boon2_Spell_Ab` 'Devotee of Sai' [script]
+- 1CDB0C `WSN_Misc_Sai_Tenets_Spell_Ab` 'Follower of Sai' [script]
+- 102EA1 `WSN_Misc_Sithis_Boon1_Spell_Ab` 'Follower of Sithis' [script]
+- 0FDD56 `WSN_Misc_Sithis_Boon2_Spell_Ab` 'Devotee of Sithis' [script]
+- 1A00E8 `WSN_Misc_Sithis_Tenets_Spell_Ab` 'Follower of Sithis' [script]
+- 2005D8 `WSN_Misc_StAlessia_Boon1_Spell_Ab` 'Follower of St. Alessia'
+- 2005DA `WSN_Misc_StAlessia_Boon2_Spell_Ab` 'Devotee of St. Alessia' [script]
+- 2005E8 `WSN_Misc_StAlessia_Tenets_Spell_Ab` 'Follower of St. Alessia' [script]
+- 019B67 `WSN_Misc_Syrabane_Boon1_Spell_Ab` 'Follower of Syrabane' [script]
+- 019B69 `WSN_Misc_Syrabane_Boon2_Spell_Ab` 'Devotee of Syrabane' [script]
+- 1A00D8 `WSN_Misc_Syrabane_Tenets_Spell_Ab` 'Follower of Syrabane' [script]
+- 3EBD73 `WSN_Misc_TheAllMaker_Boon1_Spell_Ab` 'Follower of the All-Maker' [script]
+- 3EBD7B `WSN_Misc_TheAllMaker_Boon2_Spell_Ab` 'Devotee of the All-Maker' [script]
+- 3EBD7D `WSN_Misc_TheAllMaker_Tenets_Spell_Ab` 'Follower of the All-Maker' [script]
+- 2005D4 `WSN_Misc_TheHist_Boon1_Spell_Ab` 'Follower of the Hist' [script]
+- 2005D6 `WSN_Misc_TheHist_Boon2_Spell_Ab` 'Devotee of the Hist'
+- 2005E6 `WSN_Misc_TheHist_Tenets_Spell_Ab` 'Follower of the Hist' [script]
+- 3EBD79 `WSN_Misc_TheMagnaGe_Boon1_Spell_Ab` 'Follower of the Magna-Ge'
+- 3EBD81 `WSN_Misc_TheMagnaGe_Boon2_Spell_Ab` 'Devotee of the Magna-Ge' [script]
+- 3EBD7F `WSN_Misc_TheMagnaGe_Tenets_Spell_Ab` 'Follower of the Magna-Ge' [script]
+- 1CDAD5 `WSN_Misc_Totems_Boon1_Spell_Ab` 'Follower of the Old Ways' [script]
+- 1F12AD `WSN_Misc_Totems_Boon1_Spell_Ab_Bear` 'Aspect of the Bear' [script]
+- 3868F0 `WSN_Misc_Totems_Boon1_Spell_Ab_Dragon` 'Aspect of the Dragon' [script]
+- 1F12AF `WSN_Misc_Totems_Boon1_Spell_Ab_Fox` 'Aspect of the Fox' [script]
+- 3868F2 `WSN_Misc_Totems_Boon1_Spell_Ab_Hawk` 'Aspect of the Hawk' [script]
+- 3868FC `WSN_Misc_Totems_Boon1_Spell_Ab_Moth` 'Aspect of the Moth' [script]
+- 3868F4 `WSN_Misc_Totems_Boon1_Spell_Ab_Owl` 'Aspect of the Owl' [script]
+- 3868F6 `WSN_Misc_Totems_Boon1_Spell_Ab_Snake` 'Aspect of the Snake' [script]
+- 3868F8 `WSN_Misc_Totems_Boon1_Spell_Ab_Whale` 'Aspect of the Whale' [script]
+- 3868FA `WSN_Misc_Totems_Boon1_Spell_Ab_Wolf` 'Aspect of the Wolf' [script]
+- 1CDAD7 `WSN_Misc_Totems_Boon2_Spell_Ab` 'Devotee of the Old Ways' [script]
+- 3868DB `WSN_Misc_Totems_Tenets_Spell_Ab` 'Follower of the Old Ways' [script]
+- 0F8C0B `WSN_Misc_Trinimac_Boon1_Spell_Ab` 'Follower of Trinimac' [script]
+- 102EA7 `WSN_Misc_Trinimac_Boon2_Spell_Ab` 'Devotee of Trinimac' [script]
+- 19AFCE `WSN_Misc_Trinimac_Tenets_Spell_Ab` 'Follower of Trinimac' [script]
+- 102E8B `WSN_Misc_Xarxes_Boon1_Spell_Ab` 'Follower of Xarxes' [script]
+- 102E8D `WSN_Misc_Xarxes_Boon2_Spell_Ab` 'Devotee of Xarxes' [script]
+- 19AFD1 `WSN_Misc_Xarxes_Tenets_Spell_Ab` 'Follower of Xarxes' [script]
+- 102EA3 `WSN_Misc_Zen_Boon1_Spell_Ab` 'Follower of Z'en' [script]
+- 102EA5 `WSN_Misc_Zen_Boon2_Spell_Ab` 'Devotee of Z'en' [script]
+- 1A00D5 `WSN_Misc_Zen_Tenets_Spell_Ab` 'Follower of Zen' [script]
+- 05B9CF `WSN_Prayer_Spell_Sit_Mehrunes_Ab` 'Self-Immolation' [script]
+- 1C388F `WSN_Redguard_HoonDing_Boon1_Spell_Ab` 'Follower of the HoonDing'
+- 1C3891 `WSN_Redguard_HoonDing_Boon2_Spell_Ab` 'Devotee of the HoonDing' [script]
+- 1E1F30 `WSN_Redguard_HoonDing_Tenets_Spell_Ab` 'Follower of the HoonDing' [script]
+- 2005D0 `WSN_Redguard_Leki_Boon1_Spell_Ab` 'Follower of Leki' [script]
+- 2005D2 `WSN_Redguard_Leki_Boon2_Spell_Ab` 'Devotee of Leki' [script]
+- 2005E4 `WSN_Redguard_Leki_Tenets_Spell_Ab` 'Follower of Leki' [script]
+- 1C89CE `WSN_Redguard_Morwha_Boon1_Spell_Ab` 'Follower of Morwha' [script]
+- 1C89D0 `WSN_Redguard_Morwha_Boon2_Spell_Ab` 'Devotee of Morwha' [script]
+- 20A7FA `WSN_Redguard_Morwha_Boon2old_Spell_Ab` 'Devotee of Morwha' [script]
+- 1CDAE2 `WSN_Redguard_Morwha_Tenets_Spell_Ab` 'Follower of Morwha' [script]
+- 1CDAE7 `WSN_Redguard_Satakal_Boon1_Spell_Ab` 'Follower of Satakal' [script]
+- 1CDAE9 `WSN_Redguard_Satakal_Boon2_Spell_Ab` 'Devotee of Satakal' [script]
+- 1E1F28 `WSN_Redguard_Satakal_Tenets_Spell_Ab` 'Follower of Satakal' [script]
+- 17C925 `WSN_Redguard_TallPapa_Boon1_Spell_Ab` 'Follower of Tall Papa' [script]
+- 223D6B `WSN_Redguard_TallPapa_Boon1_Spell_Ab_old` 'Follower of Tall Papa old' [script]
+- 1C388D `WSN_Redguard_TallPapa_Boon2_Spell_Ab` 'Devotee of Tall Papa' [script]
+- 223D6E `WSN_Redguard_TallPapa_Boon2_Spell_Debuff` 'Glimpse the Shores' [script]
+- 1E1F3A `WSN_Redguard_TallPapa_Tenets_Spell_Ab` 'Follower of Tall Papa' [script]
+
+## Moi perk cua Wintersun
+
+- 09D7DA `WSN_AltarBlessing_Daedra_Boethiah_Perk` 'Boethiah' [favor]
+- 0E4766 `WSN_AltarBlessing_Daedra_Clavicus_Perk` 'Malacath' [favor]
+- 102EA9 `WSN_AltarBlessing_Daedra_Herma_Perk` 'Hermaeus Mora' [favor]
+- 0FDD45 `WSN_AltarBlessing_Daedra_Jyggalag_Perk` 'Jyggalag' [favor]
+- 0C60CA `WSN_AltarBlessing_Daedra_Malacath_Perk` 'Malacath' [favor]
+- 0986D1 `WSN_AltarBlessing_Daedra_Mehrunes_Perk` 'Mehrunes Dagon' [favor]
+- 0C60A8 `WSN_AltarBlessing_Daedra_Mephala_Perk` 'Mephala' [favor]
+- 065BEB `WSN_AltarBlessing_Daedra_Meridia_Perk` 'Meridia'
+- 0C609A `WSN_AltarBlessing_Daedra_MolagBal_Perk` 'Molag Bal' [favor]
+- 0C60BA `WSN_AltarBlessing_Daedra_Sanguine_Perk` 'Sanguine' [favor]
+- 09D7F6 `WSN_AltarBlessing_Daedra_Vaermina_Perk` 'Vaermina' [favor]
+- 0517A6 `WSN_AltarBlessing_Divine_Akatosh_Perk` 'Akatosh' [favor]
+- 1B9626 `WSN_AltarBlessing_Divine_Shor_Perk` 'Shor' [favor]
+- 302DBC `WSN_AltarBlessing_Misc_Ebonarm_Perk` 'Ebonarm' [favor]
+- 019B76 `WSN_AltarBlessing_Misc_Magnus_Perk` 'Magnus'
+- 1B9634 `WSN_AltarBlessing_Misc_Sai_Perk` 'Sai' [favor]
+- 0FDD59 `WSN_AltarBlessing_Misc_Sithis_Perk` 'Sithis' [favor]
+- 1B9633 `WSN_AltarBlessing_Misc_StAlessia_Perk` 'St. Alessia' [favor]
+- 3EBD8E `WSN_AltarBlessing_Misc_TheAllMaker_Perk` 'The All-Maker' [favor]
+- 1B9647 `WSN_AltarBlessing_Misc_Totems_Perk` 'Totems' [favor]
+- 0F8C1D `WSN_AltarBlessing_Misc_Xarxes_Perk` 'Xarxes' [favor]
+- 1B963B `WSN_AltarBlessing_Redguard_HoonDing_Perk` 'HoonDing' [favor]
+- 1C89C3 `WSN_AltarBlessing_Redguard_Morwha_Perk` 'Morwha' [favor]
+- 2C5EAB `WSN_Auto_Perk` 'Auto Perk' [favor]
+- 23307E `WSN_Daedra_Azura_Boon1_Perk` 'Azura' [favor]
+- 04C67D `WSN_Daedra_Azura_Boon2_Perk` 'Azura'
+- 04C68F `WSN_Daedra_Boethiah_Boon1_Perk` 'Boethiah' [favor]
+- 023DCC `WSN_Daedra_Boethiah_Boon2_Perk_BuffOnSelf` 'Vaermina'
+- 023DCD `WSN_Daedra_Boethiah_Boon2_Perk_BuffOnSelf_Scripted` 'Vaermina'
+- 0E4760 `WSN_Daedra_Clavicus_Boon1_Perk` 'Clavicus Vile'
+- 17C92B `WSN_Daedra_Herma_Boon1_Perk` 'Hermaeus Mora'
+- 24238C `WSN_Daedra_Herma_Boon1_Perk_BlackBook0` 'Hermaeus Mora'
+- 19AF91 `WSN_Daedra_Herma_Boon1_Perk_BlackBook1` 'Hermaeus Mora'
+- 19AF90 `WSN_Daedra_Herma_Boon1_Perk_BlackBook2` 'Hermaeus Mora'
+- 19AF93 `WSN_Daedra_Herma_Boon1_Perk_BlackBook3` 'Hermaeus Mora'
+- 19AF95 `WSN_Daedra_Herma_Boon1_Perk_BlackBook4` 'Hermaeus Mora'
+- 19AF97 `WSN_Daedra_Herma_Boon1_Perk_BlackBook5` 'Hermaeus Mora'
+- 19AF99 `WSN_Daedra_Herma_Boon1_Perk_BlackBook5_old` 'Hermaeus Mora'
+- 19AF9A `WSN_Daedra_Herma_Boon1_Perk_BlackBook6` 'Hermaeus Mora'
+- 19AFAF `WSN_Daedra_Herma_Boon1_Perk_BlackBook7` 'Hermaeus Mora'
+- 19AFB3 `WSN_Daedra_Herma_Boon1_Perk_BlackBook8` 'Hermaeus Mora'
+- 19AFB7 `WSN_Daedra_Herma_Boon1_Perk_BlackBook9` 'Hermaeus Mora'
+- 3E6C66 `WSN_Daedra_Herma_Boon1_Perk_BlackBook9_old` 'Hermaeus Mora'
+- 2474CC `WSN_Daedra_Herma_Boon2_Perk` 'Hermaeus Mora'
+- 17C920 `WSN_Daedra_Hircine_Boon1_Perk` 'Hircine'
+- 1633CE `WSN_Daedra_Hircine_Boon2_Perk` 'Hircine' [favor]
+- 177805 `WSN_Daedra_Jyggalag_Boon2_Perk` 'Jyggalag'
+- 0CB1D6 `WSN_Daedra_Malacath_Boon1_Perk` 'Malacath' [favor]
+- 0986C7 `WSN_Daedra_Mehrunes_Boon1_Perk_Defile` 'Mehrunes Dagon' [script]
+- 0986C2 `WSN_Daedra_Mehrunes_Boon2_Perk` 'Mehrunes Dagon' [favor]
+- 04C693 `WSN_Daedra_Mephala_Boon1_Perk` 'Mephala' [favor]
+- 0DA528 `WSN_Daedra_Mephala_Boon1_Perk_old` 'Mephala'
+- 03D343 `WSN_Daedra_Mephala_Boon2_Perk` 'Mephala' [favor]
+- 060AE4 `WSN_Daedra_Meridia_Boon1_Perk` 'Meridia' [favor]
+- 042464 `WSN_Daedra_Meridia_Boon2_Perk` 'Meridia' [favor]
+- 0517A2 `WSN_Daedra_MolagBal_Boon1_Perk` 'Molag Bal' [favor]
+- 038221 `WSN_Daedra_MolagBal_Boon2_Perk` 'Molag Bal'
+- 130908 `WSN_Daedra_Namira_Boon1_Perk` 'Namira' [favor]
+- 18BC66 `WSN_Daedra_Namira_Boon1_Perk_old` 'Namira' [favor]
+- 135A14 `WSN_Daedra_Namira_Boon2_Perk` 'Namira'
+- 0D02F8 `WSN_Daedra_Nocturnal_Boon2_Perk` 'Nocturnal'
+- 0FDD33 `WSN_Daedra_Peryite_Boon1_Perk` 'Peryite' [favor]
+- 0FDD31 `WSN_Daedra_Peryite_Boon2_Perk` 'Peryite'
+- 0517BB `WSN_Daedra_Sanguine_Boon1_Perk` 'Sanguine'
+- 107FB9 `WSN_Daedra_Sheogorath_Boon1_Perk` 'Sheogorath' [favor]
+- 3D285C `WSN_Daedra_Sheogorath_Boon1_Perk_AntiHeal` 'Sheogorath'
+- 44C15A `WSN_Daedra_Sheogorath_Boon1_Perk_BlastOff` 'Sheogorath'
+- 447057 `WSN_Daedra_Sheogorath_Boon1_Perk_CrypticBoon` 'Sheogorath'
+- 44C159 `WSN_Daedra_Sheogorath_Boon1_Perk_DepowerAttacks` 'Sheogorath'
+- 25B901 `WSN_Daedra_Sheogorath_Boon1_Perk_EmpowerSpells` 'Sheogorath'
+- 181A48 `WSN_Daedra_Sheogorath_Boon1_Perk_EmpowerWeapons` 'Sheogorath'
+- 447051 `WSN_Daedra_Sheogorath_Boon1_Perk_EnemyOfTheGods` 'Sheogorath'
+- 181A5B `WSN_Daedra_Sheogorath_Boon1_Perk_Experience` 'Sheogorath'
+- 20F929 `WSN_Daedra_Sheogorath_Boon1_Perk_PowerlessPower` 'Sheogorath'
+- 181A43 `WSN_Daedra_Sheogorath_Boon1_Perk_Reversal` 'Sheogorath'
+- 20F936 `WSN_Daedra_Sheogorath_Boon1_Perk_SolidGraniteSkin` 'Sheogorath'
+- 1B963F `WSN_Daedra_Sheogorath_Boon1_Perk_Specialization` 'Sheogorath'
+- 0517C0 `WSN_Daedra_Vaermina_Boon1_Perk` 'Vaermina' [script] [favor]
+- 060ADD `WSN_Daedra_Vaermina_Boon2_Perk` 'Vaermina'
+- 08E48F `WSN_Divine_Akatosh_Boon1_Perk` 'Akatosh' [favor]
+- 0A2942 `WSN_Divine_Arkay_Boon1_Perk` 'Arkay'
+- 0A7A4F `WSN_Divine_Arkay_Boon1_Perk_ArkaysLaw` 'Akatosh'
+- 0A7A52 `WSN_Divine_Arkay_Boon2_Perk` 'Arkay'
+- 0517BE `WSN_Divine_Dibella_Boon1_Perk` 'Dibella'
+- 0517BD `WSN_Divine_Dibella_Boon1_Perk_old` 'Akatosh'
+- 038217 `WSN_Divine_Dibella_Boon2_Perk` 'Dibella'
+- 019B75 `WSN_Divine_Julianos_Boon1_Perk` 'Julianos' [favor]
+- 014A5B `WSN_Divine_Julianos_Boon2_Perk` 'Julianos' [favor]
+- 03822E `WSN_Divine_Kynareth_Boon2_Perk` 'Kynareth'
+- 0BBE84 `WSN_Divine_Kynareth_Boon2_Perk_Actor` 'Kynareth'
+- 03D353 `WSN_Divine_Mara_Boon1_Perk` 'Mara'
+- 03D341 `WSN_Divine_Mara_Boon2_Perk` 'Mara' [favor]
+- 17C924 `WSN_Divine_Shor_Boon1_Perk` 'Shor' [favor]
+- 17C923 `WSN_Divine_Shor_Boon2_Perk_ProcOnSelf` 'Shor' [favor]
+- 102E6B `WSN_Divine_Stendarr_Boon1_Perk` 'Stendarr' [favor]
+- 0FDD60 `WSN_Divine_Stendarr_Boon2_Perk_ProcOnSelf` 'Stendarr' [favor]
+- 047571 `WSN_Divine_Talos_Boon1_Perk` 'Talos' [favor]
+- 09D7D6 `WSN_Divine_Zenithar_Boon1_Perk` 'Zenithar' [favor]
+- 284169 `WSN_Item_SacredStone_Perk_Ench` 'Sacred Stone' [favor]
+- 1EC191 `WSN_Khajiit_RiddleThar_Boon1_Perk` 'Riddle'Thar' [favor]
+- 1E7068 `WSN_Khajiit_RiddleThar_Boon2_Perk` 'Riddle'Thar' [favor]
+- 1EC17B `WSN_Khajiit_RiddleThar_Boon2_Perk_Blessing_07` 'Riddle'Thar' [favor]
+- 1EC17E `WSN_Khajiit_RiddleThar_Boon2_Perk_Blessing_08` 'Riddle'Thar' [favor]
+- 1308FC `WSN_Misc_Auriel_Boon1_Perk` 'Auriel' [favor]
+- 1308FA `WSN_Misc_Auriel_Boon2_Perk` 'Auriel' [favor]
+- 1308F8 `WSN_Misc_Auriel_Boon2_Perk_old` 'Auriel'
+- 1C38A1 `WSN_Misc_BaanDar_Boon1_Perk` 'Baan Dar' [favor]
+- 1C89B3 `WSN_Misc_BaanDar_Boon2_Perk` 'Baan Dar' [favor]
+- 1B9664 `WSN_Misc_Ebonarm_Boon1_Perk` 'Ebonarm' [favor]
+- 1C3895 `WSN_Misc_Ebonarm_Boon2_Perk` 'Ebonarm' [favor]
+- 074F4D `WSN_Misc_Magnus_Boon1_Perk` 'Magnus'
+- 2474CB `WSN_Misc_Magnus_Boon2_Perk` 'Magnus' [favor]
+- 028EE4 `WSN_Misc_Magnus_Boon2_Perk_old` 'Magnus' [script]
+- 3CD720 `WSN_Misc_Mannimarco_Boon1_Perk` 'Mannimarco' [favor]
+- 3D2829 `WSN_Misc_Mannimarco_Boon2_Perk` 'Mannimarco' [favor]
+- 107FD8 `WSN_Misc_Sithis_Boon1_Perk` 'Sithis'
+- 0FDD4C `WSN_Misc_Sithis_Boon2_Perk` 'Sithis' [script]
+- 302DC4 `WSN_Misc_StAlessia_Boon1_Perk` 'St. Alessia' [favor]
+- 30CFCF `WSN_Misc_StAlessia_Boon2_Perk` 'St. Alessia'
+- 019B64 `WSN_Misc_Syrabane_Boon1_Perk` 'Syrabane'
+- 019B65 `WSN_Misc_Syrabane_Boon2_Perk` 'Syrabane' [favor]
+- 3F0E99 `WSN_Misc_TheAllMaker_Boon1_Perk` 'The All-Maker' [favor]
+- 368297 `WSN_Misc_TheHist_Boon1_Perk` 'The Hist' [favor]
+- 1EC1A3 `WSN_Misc_Totems_Boon1_Perk_Bear` 'Totems' [favor]
+- 3868E0 `WSN_Misc_Totems_Boon1_Perk_Dragon` 'Totems' [favor]
+- 1EC1A7 `WSN_Misc_Totems_Boon1_Perk_Fox` 'Totems' [favor]
+- 3868EA `WSN_Misc_Totems_Boon1_Perk_Hawk` 'Totems' [favor]
+- 3868FF `WSN_Misc_Totems_Boon1_Perk_Moth` 'Totems' [favor]
+- 3868E3 `WSN_Misc_Totems_Boon1_Perk_Owl` 'Totems' [favor]
+- 3868E4 `WSN_Misc_Totems_Boon1_Perk_Snake` 'Totems' [favor]
+- 3868E2 `WSN_Misc_Totems_Boon1_Perk_Whale` 'Totems' [favor]
+- 3868E5 `WSN_Misc_Totems_Boon1_Perk_Wolf` 'Totems' [favor]
+- 1266DB `WSN_Misc_Trinimac_Boon1_Perk` 'Trinimac' [favor]
+- 1215C2 `WSN_Misc_Xarxes_Boon1_Perk` 'Xarxes'
+- 1266D6 `WSN_Misc_Zen_Boon1_Perk` 'Z'en' [favor]
+- 060AD3 `WSN_Prayer_Perk_Sit` 'Prayer'
+- 1BE770 `WSN_Redguard_HoonDing_Boon1_Perk` 'HoonDing' [favor]
+- 1C3887 `WSN_Redguard_HoonDing_Boon2_Perk` 'HoonDing'
+- 26FD41 `WSN_Redguard_Leki_Boon1_Perk` 'Leki' [favor]
+- 26FD43 `WSN_Redguard_Leki_Boon2_Perk` 'Leki' [favor]
+- 26FD45 `WSN_Redguard_Leki_Boon2_Perk_ProcOnSelf` 'Leki' [favor]
+- 1C89CA `WSN_Redguard_Morwha_Boon1_Perk` 'Morwha' [favor]
+- 20A7F9 `WSN_Redguard_Morwha_Boon2_Perk` 'Morwha' [favor]
+- 1C89CB `WSN_Redguard_Morwha_Boon2old_Perk` 'Morwha'
+- 1C89D2 `WSN_Redguard_Satakal_Boon1_Perk` 'Satakal' [favor]
+- 1726F5 `WSN_Redguard_TallPapa_Boon1_Perk` 'Tall Papa' [favor]
+- 223D7A `WSN_Redguard_TallPapa_Boon1_Perk_old` 'Tall Papa'
+- 223D73 `WSN_Redguard_TallPapa_Boon2_Perk` 'Tall Papa' [favor]
+- 00F94A `WSN_SurvivalModeIntegration_Perk` 'Survival Mode Integration' [script]
