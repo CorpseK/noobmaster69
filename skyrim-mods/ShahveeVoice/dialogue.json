@@ -1,0 +1,51 @@
+{
+  "plugin": "ShahveeVoice.esp",
+  "author": "CorpseK",
+  "voice_type": "FemaleArgonian",
+  "quest": {"edid": "ShvVoiceQ", "name": "Shahvee Voice Expansion", "priority": 50},
+  "conditions": {
+    "_comment": "Named condition sets. Each entry: [function, param1, param2, op, value, flags]. op: ==,!=,>,>=,<,<=. flags may contain OR.",
+    "SHAHVEE": [["GetIsID", "Skyrim.esm:0001411A", 0, "==", 1]],
+    "WH":      [["GetInCurrentLoc", "Skyrim.esm:00018A57", 0, "==", 1]],
+    "SP":      [["GetRelationshipRank", "PLAYER", 0, ">=", 4]],
+    "NOTSP":   [["GetRelationshipRank", "PLAYER", 0, "<", 4]],
+    "AMU":     [["GetStageDone", "Skyrim.esm:0007105B", 20, "==", 1]],
+    "RAIN":    [["IsRaining", 0, 0, "==", 1]]
+  },
+  "topics": [
+    {"edid": "ShvHello", "type": "hello", "infos": [
+      {"when": ["WH", "NOTSP"], "lines": ["Cold day. Good thing I have work to keep me warm."]},
+      {"when": ["WH", "NOTSP"], "lines": ["The docks are loud today. I like it. Means ships, means coin."]},
+      {"when": ["WH", "AMU", "NOTSP"], "emotion": "happy", "lines": ["You again! My amulet hasn't left my neck since you brought it back."]},
+      {"when": ["SP"], "emotion": "happy", "lines": ["You're home! Sit, sit. Tell me everything."]},
+      {"when": ["SP"], "emotion": "happy", "lines": ["I found a spot by the fire that's perfect for an Argonian. Don't take it."]},
+      {"when": ["SP"], "lines": ["Wherever you go, I'm glad it's back to me."]},
+      {"when": ["SP", "RAIN"], "emotion": "happy", "lines": ["Rain! Finally, weather that agrees with me."]}
+    ]},
+    {"edid": "ShvTopicMarsh", "type": "topic", "prompt": "Tell me about Black Marsh.", "infos": [
+      {"when": ["SP"], "lines": ["Warm. Wet. Everything wants to eat you, and everything is beautiful.",
+                                "I left when I was young. Some days I miss the Hist. Most days I'm too busy to.",
+                                "Maybe one day we'll go together. You'd hate the mud. I'd love watching you hate it."]},
+      {"when": ["AMU", "NOTSP"], "lines": ["Warm. Wet. Everything wants to eat you, and everything is beautiful.",
+                                           "I left when I was young. Some days I miss the Hist. Most days I'm too busy to."]}
+    ]},
+    {"edid": "ShvTopicCheer", "type": "topic", "prompt": "How do you stay so cheerful in Windhelm?", "infos": [
+      {"when": ["WH"], "lines": ["The Nords don't want us inside the walls. Fine. The docks have the best view anyway.",
+                                "Being angry is heavy. I carry enough hides all day, I don't need to carry that too."]}
+    ]},
+    {"edid": "ShvTopicThief", "type": "topic", "prompt": "You mentioned you used to be a thief.", "infos": [
+      {"when": ["AMU"], "lines": ["Used to be. Past tense. A very proud past tense.",
+                                 "I learned that anything you take, someone takes back. Better to make things than take them.",
+                                 "Still, if you ever lose a key... I might know a trick or two."]}
+    ]},
+    {"edid": "ShvTopicLife", "type": "topic", "prompt": "How is life with me?", "infos": [
+      {"when": ["SP"], "emotion": "happy", "lines": ["Warmer than the Assemblage. Quieter too. I don't miss the smell of fish. Much.",
+                                "You leave, you come back with stories. I have never been so well entertained."]}
+    ]},
+    {"edid": "ShvIdle", "type": "idle", "infos": [
+      {"when": ["WH"], "lines": ["Another hide, another septim."]},
+      {"when": ["WH"], "lines": ["Cold hands, warm heart. That's what they say, isn't it?"]},
+      {"when": ["SP"], "lines": ["This house needs more plants. Wet ones."]}
+    ]}
+  ]
+}
