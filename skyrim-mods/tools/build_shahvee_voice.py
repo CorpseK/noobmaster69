@@ -49,6 +49,7 @@ def ctda(func, p1, p2, op, value, orflag=False):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("json"); ap.add_argument("--out", required=True)
     ap.add_argument("--xva-voice", default="sk_femaleargonian", help="xVASynth voice id (models/skyrim/<id>.json)")
+    ap.add_argument("--pacing", type=float, default=1.15, help="xVASynth pace: >1 = slower (multiplies durations)")
     ap.add_argument("--voice-root", default=".", help="folder that will hold Sound\\Voice; '.' = xVASynth batch output folder")
     a = ap.parse_args()
     cfg = json.load(open(a.json, encoding="utf-8")); os.makedirs(a.out, exist_ok=True)
@@ -79,7 +80,7 @@ def main():
                                                 b"\0" * 3, 0, 1, b"\0" * 3))
                 body += sub("NAM1", zs(line)) + sub("NAM2", zs(inf.get("note", ""))) + sub("NAM3", b"\0")
                 wav = "{}_{}_{:08X}_{}.wav".format(q["edid"][:10], t["edid"][:15], iid & 0xFFFFFF, n)
-                rows.append(("%08X" % iid, wav, line))
+                rows.append(("%08X" % iid, wav, line, inf.get("pacing", cfg.get("pacing", a.pacing))))
             for c in base:
                 body += ctda(*c[:5])
             for name in inf["when"]:
@@ -109,10 +110,10 @@ def main():
 
     vdir = "{}/Sound/Voice/{}/{}/".format(a.voice_root.replace("\\", "/").rstrip("/"), plugin, vtype)
     with open(os.path.join(a.out, "xvasynth_batch.csv"), "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f); w.writerow(["game_id", "voice_id", "text", "out_path"])
-        for fid, wav, line in rows: w.writerow(["skyrim", a.xva_voice, line, vdir + wav])
+        w = csv.writer(f); w.writerow(["game_id", "voice_id", "text", "out_path", "pacing"])
+        for fid, wav, line, pace in rows: w.writerow(["skyrim", a.xva_voice, line, vdir + wav, pace])
     with open(os.path.join(a.out, "lines.tsv"), "w", encoding="utf-8") as f:
-        for r in rows: f.write("\t".join(r) + "\n")
+        for r in rows: f.write("\t".join(map(str, r)) + "\n")
     print("{}: {} records, {} voice lines -> {}".format(plugin, n_rec, len(rows), a.out))
 
 

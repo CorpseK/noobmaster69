@@ -29,6 +29,8 @@ dialogue cần file SEQ, thiếu thì thoại có thể không hiện).
    Batch synthesis → kéo `xvasynth_batch.csv` vào. Cột `out_path` là đường dẫn tuyệt đối (do `--voice-root`), file .wav
    ra thẳng `Sound\Voice\ShahveeVoice.esp\FemaleArgonian\` trong mod MO2. Bỏ `--voice-root` thì đường dẫn bắt đầu bằng
    `./` = thư mục batch output trong Settings của xVASynth.
+   Tốc độ: cột `pacing` (mặc định 1.15, lớn hơn = chậm hơn). Đổi chung bằng `--pacing 1.25`, hoặc từng câu bằng
+   `"pacing": 1.3` trong `dialogue.json`. Bật **Skip existing** trong Settings thì phải xoá .wav cũ trước khi gen lại.
 2. LIP: `Tools\LipGen\LipGenerator\LipGenerator.exe` (hoặc Creation Kit) cho từng .wav.
 3. FUZ: `Tools\LipGen\LipFuzer\LIPFuzer.exe` gộp .wav (xWMA) + .lip thành .fuz.
 
