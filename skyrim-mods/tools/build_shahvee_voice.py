@@ -49,7 +49,7 @@ def ctda(func, p1, p2, op, value, orflag=False):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("json"); ap.add_argument("--out", required=True)
     ap.add_argument("--xva-voice", default="sk_femaleargonian", help="xVASynth voice id (models/skyrim/<id>.json)")
-    ap.add_argument("--pacing", type=float, default=1.15, help="xVASynth pace: >1 = slower (multiplies durations)")
+    ap.add_argument("--pacing", type=float, default=1.5, help="xVASynth pace: >1 = slower (multiplies durations)")
     ap.add_argument("--voice-root", default=".", help="folder that will hold Sound\\Voice; '.' = xVASynth batch output folder")
     a = ap.parse_args()
     cfg = json.load(open(a.json, encoding="utf-8")); os.makedirs(a.out, exist_ok=True)
