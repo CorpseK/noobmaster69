@@ -50,6 +50,18 @@ Không bao giờ phát gift Devotee.
 ## Cài
 Copy `SKSE/Plugins/WintersunNPCs.dll` và `SKSE/Plugins/WintersunNPCs.ini` vào `Data/`.
 
+## Kiểm trước khi vào game (máy nhà)
+Đọc thẳng file mod + file game, không cần mở game:
+
+```bat
+cd skyrim-mods\tools
+py -I wintersun_dump.py --plugin "<MO2>\mods\<thư mục Wintersun>\Wintersun - Faiths of Skyrim.esp" --data "<Skyrim>\Data" --write-ini WintersunNPCs.fixed.ini
+```
+
+`wintersun_report.md` cho biết từng luật: gift tìm được hay không (kèm EditorID), có script không, điều kiện favor,
+faction/race nào sai tên (có gợi ý). `WintersunNPCs.fixed.ini` là bản INI đã đổi `Ability=` sang EditorID.
+Gửi lại report (hoặc commit nó) để chỉnh INI trước khi test.
+
 ## Cần test in-game
 Log ở `Documents/My Games/Skyrim Special Edition/SKSE/WintersunNPCs.log`.
 - [ ] Log có `Read Wintersun - Faiths of Skyrim.esp: N SPEL/PERK/MGEF records, M with scripts` (M > 0).
