@@ -8,7 +8,7 @@ trong `Data/SKSE/Plugins/`, không có ESP/ESL/ESM → thêm/xóa giữa chừng
 | [tools](tools/) | Script Python kiểm tra/sửa NIF, FaceGen của mod replacer | dùng được |
 | [SpellBuffs](SpellBuffs/) | Buff các spell vanilla. Paralyze → móc túi 100% | v0.2.0, đã test in-game. Tạm cất, để dành cho playthrough sau |
 | [LightPockets](LightPockets/) | Ingredient, potion, poison, soul gem, lockpick, key, scroll không cân nặng (chỉnh bằng INI) | v0.1.0, đã test in-game. Dừng (quá mạnh, giống cheat) |
-| [GMSTTweaks](GMSTTweaks/) | Đổi Game Setting (GMST) bằng file INI, thay cho ESP chỉ để sửa số | v0.1.0, chưa test in-game |
+| [GMSTTweaks](GMSTTweaks/) | Đổi Game Setting (GMST) bằng file INI, thay cho ESP chỉ để sửa số | v0.1.0. Dừng (trùng với Game Settings Override) |
 | [KillRestore](KillRestore/) | Player giết địch → hồi % Health/Magicka/Stamina | v0.1.0, đã test in-game. Dừng (quá mạnh, giống cheat) |
 | [ImmersiveRecruit](ImmersiveRecruit/) | NPC relationship ≥ Friend (vd. Aeri) rủ làm follower bằng thoại vanilla, không cần MCM + follower theo level player, Protected hoặc Essential (FOMOD) | v1.2.0, đã test in-game (có RDO, 1.6.1170 + 1.7.104) |
 | [GenderShift](GenderShift/) | NPC spawn từ leveled list (bandit, Forsworn...) đổi tỉ lệ nam/nữ; có chế độ cả trại toàn nam hoặc toàn nữ | v0.1.0, đã test in-game |
