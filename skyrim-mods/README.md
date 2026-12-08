@@ -6,21 +6,21 @@ trong `Data/SKSE/Plugins/`, không có ESP/ESL/ESM → thêm/xóa giữa chừng
 | Mod | Mô tả | Trạng thái |
 |---|---|---|
 | [tools](tools/) | Script Python kiểm tra/sửa NIF, FaceGen của mod replacer | dùng được |
-| [SpellBuffs](SpellBuffs/) | Buff các spell vanilla. Paralyze → móc túi 100% | v0.2.0, đã test in-game |
-| [LightPockets](LightPockets/) | Ingredient, potion, poison, soul gem, lockpick, key, scroll không cân nặng (chỉnh bằng INI) | v0.1.0, chưa test in-game |
-| [GMSTTweaks](GMSTTweaks/) | Đổi Game Setting (GMST) bằng file INI, thay cho ESP chỉ để sửa số | v0.1.0, chưa test in-game |
-| [KillRestore](KillRestore/) | Player giết địch → hồi % Health/Magicka/Stamina | v0.1.0, chưa test in-game |
+| [SpellBuffs](SpellBuffs/) | Buff các spell vanilla. Paralyze → móc túi 100% | v0.2.0, đã test in-game. Tạm cất, để dành cho playthrough sau |
+| [LightPockets](LightPockets/) | Ingredient, potion, poison, soul gem, lockpick, key, scroll không cân nặng (chỉnh bằng INI) | v0.1.0, đã test in-game. Dừng (quá mạnh, giống cheat) |
+| [GMSTTweaks](GMSTTweaks/) | Đổi Game Setting (GMST) bằng file INI, thay cho ESP chỉ để sửa số | v0.1.0. Dừng (trùng với Game Settings Override) |
+| [KillRestore](KillRestore/) | Player giết địch → hồi % Health/Magicka/Stamina | v0.1.0, đã test in-game. Dừng (quá mạnh, giống cheat) |
 | [ImmersiveRecruit](ImmersiveRecruit/) | NPC relationship ≥ Friend (vd. Aeri) rủ làm follower bằng thoại vanilla, không cần MCM + follower theo level player, Protected hoặc Essential (FOMOD) | v1.2.0, đã test in-game (có RDO, 1.6.1170 + 1.7.104) |
 | [GenderShift](GenderShift/) | NPC spawn từ leveled list (bandit, Forsworn...) đổi tỉ lệ nam/nữ; có chế độ cả trại toàn nam hoặc toàn nữ | v0.1.0, đã test in-game |
 | [RelicHunter](RelicHunter/) | Loot random (rương, xác, đồ NPC, merchant) dễ ra relic LotD mà The Curator's Companion báo là còn thiếu | v0.1.0, chưa test in-game |
 | [TNGPlayerOnly](TNGPlayerOnly/) | (NSFW) Add-on cho The New Gentleman: chỉ player có addon, NPC giữ skin gốc | v0.2.0, đã test in-game |
 | [DOMTalkGate](DOMTalkGate/) | (NSFW) Add-on cho Diary of Mine: thoại DOM với NPC chưa capture chỉ hiện 30s sau khi cast spell Training Info | v0.1.0, đã test in-game |
 | [BendWillRecruit](BendWillRecruit/) | Shout Bend Will biến NPC humanoid trúng shout (kể cả bandit) thành follower, dùng được với NFF | v0.1.0, chưa test in-game |
-| [ShopDisplays](ShopDisplays/) | Đồ đang bày trong cửa hàng (kiếm treo tường, mead trên quầy) hiện trong menu mua của vendor, mua xong món bày biến mất; tùy chọn mua trực tiếp bằng E | v0.2.0, chưa test in-game |
-| [StoneSignNPCs](StoneSignNPCs/) | Add-on Andromeda: NPC nhận 1 ability standing stone thụ động hợp class (warrior/mage/thief), bỏ mọi ability có script, giống SPID nhưng tự tìm ability, không ghi vào save | v0.2.0, chưa test in-game |
-| [ThunderchildNPCs](ThunderchildNPCs/) | Add-on Thunderchild: một số bandit/lính cấp cao và draugr/dragon priest học 1 shout Thunderchild, bỏ mọi shout có script, không ghi vào save | v0.1.0, chưa test in-game |
-| [AdamantNPCs](AdamantNPCs/) | Add-on Adamant: NPC nhận perk trong cây skill theo skill thật của họ (đủ skill + có perk cha), bỏ perk có script và perk chỉ dành cho player, không ghi vào save | v0.1.0, chưa test in-game |
-| [FollowerOutfitUnlock](FollowerOutfitUnlock/) | Outfit mặc định của follower thành đồ thường: trade được, mặc đúng bản enchant/temper bạn đưa, không bị game thay lại outfit cũ, vẫn mặc đồ sau khi cho nghỉ việc | v1.0.3, đã test in-game (1.6.1170) |
+| [ShopDisplays](ShopDisplays/) | Đồ đang bày trong cửa hàng (kiếm treo tường, mead trên quầy) hiện trong menu mua của vendor, mua xong món bày biến mất; tùy chọn mua trực tiếp bằng E | v0.2.0. Dừng (đã có mod khác làm đầy đủ hơn) |
+| [StoneSignNPCs](StoneSignNPCs/) | Add-on Andromeda: NPC nhận 1 ability standing stone thụ động hợp class (warrior/mage/thief), bỏ mọi ability có script, giống SPID nhưng tự tìm ability, không ghi vào save | v0.2.0, chưa test in-game. Tạm dừng (mod gốc không có trong modlist) |
+| [ThunderchildNPCs](ThunderchildNPCs/) | Add-on Thunderchild: một số bandit/lính cấp cao và draugr/dragon priest học 1 shout Thunderchild, bỏ mọi shout có script, không ghi vào save | v0.1.0, chưa test in-game. Tạm dừng (mod gốc không có trong modlist) |
+| [AdamantNPCs](AdamantNPCs/) | Add-on Adamant: NPC nhận perk trong cây skill theo skill thật của họ (đủ skill + có perk cha), bỏ perk có script và perk chỉ dành cho player, không ghi vào save | v0.1.0, chưa test in-game. Tạm dừng (mod gốc không có trong modlist) |
+| [FollowerOutfitUnlock](FollowerOutfitUnlock/) | Outfit mặc định của follower thành đồ thường: trade được, mặc đúng bản enchant/temper bạn đưa, không bị game thay lại outfit cũ, vẫn mặc đồ sau khi cho nghỉ việc | v1.1.0 (1.0.4 đã test in-game 1.6.1170; 1.1.0 chưa test) |
 
 ## Tải file DLL đã build sẵn
 

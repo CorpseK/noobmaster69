@@ -48,17 +48,17 @@
 
 | Mod | Bản | Trạng thái | Tóm tắt |
 |---|---|---|---|
-| SpellBuffs | 0.2.0 | đã test | Paralyze → móc túi 100% (hook `AIFormulas::ComputePickpocketSuccess` 25822/26379) + mở được menu móc túi NPC đang ragdoll khi sneak (hook `TESNPC::Activate`/`GetActivateText`, vtable 0x37/0x4C) |
+| SpellBuffs | 0.2.0 | đã test, tạm cất (playthrough sau) | Paralyze → móc túi 100% (hook `AIFormulas::ComputePickpocketSuccess` 25822/26379) + mở được menu móc túi NPC đang ragdoll khi sneak (hook `TESNPC::Activate`/`GetActivateText`, vtable 0x37/0x4C) |
 | ImmersiveRecruit (trước là EasyRecruit) | 1.0.0 | đã test (có RDO) | NPC relationship ≥ Friend được thêm vào `PotentialFollowerFaction`; follower lên level theo player (cap 80), Protected. README/INI tiếng Anh |
 | GenderShift | 0.1.0 | đã test | Hook `TESLeveledList::CalculateCurrentFormList` (14579/14751), đổi NPC bốc từ LVLN sang bản khác giới cùng list (cùng race/class, level ≤). Chế độ theo nhóm: cả trại cùng giới |
 | TNGPlayerOnly (NSFW) | 0.2.0 | đã test | Add-on cho The New Gentleman: trả race/NPC về skin gốc, chỉ player giữ addon; NPC nam dùng thân vanilla có quần lót (mesh vanilla phải tự giải nén bằng `tools/bsa.py`) |
 | RelicHunter | 0.1.0 | chưa test | LotD + The Curator's Companion: cùng hook leveled list, đổi loot thành relic còn thiếu (list `dbmNew`/`dbmFound`/`dbmDisp` trong `DBM_RelicNotifications.esp`) |
-| LightPockets | 0.1.0 | chưa test | Ingredient, potion, poison, soul gem, lockpick, key, scroll không cân nặng (INI) |
-| GMSTTweaks | 0.1.0 | chưa test | Đổi GMST bằng INI, thay ESP chỉ để sửa số |
-| KillRestore | 0.1.0 | chưa test | Player giết địch → hồi % Health/Magicka/Stamina |
+| LightPockets | 0.1.0 | đã test, dừng (quá mạnh) | Ingredient, potion, poison, soul gem, lockpick, key, scroll không cân nặng (INI) |
+| GMSTTweaks | 0.1.0 | dừng (trùng Game Settings Override) | Đổi GMST bằng INI, thay ESP chỉ để sửa số |
+| KillRestore | 0.1.0 | đã test, dừng (quá mạnh) | Player giết địch → hồi % Health/Magicka/Stamina |
 | DOMTalkGate (NSFW) | 0.1.0 | đã test | Add-on cho Diary of Mine 8.5.6f: thoại DOM với NPC chưa capture chỉ hiện `iWindowSeconds` (30s) sau khi cast Training Info (kéo dài `DOMTrainingInfoEffect` 0x5BD55A + thêm điều kiện `HasMagicEffect` vào 37 dòng mở đầu) |
 | BendWillRecruit | 0.1.0 | chưa test | Shout Bend Will trúng NPC `ActorTypeNPC` → stop combat, relationship Ally, `PotentialFollowerFaction`, gọi Papyrus `DialogueFollowerScript.SetFollower` (quest `DialogueFollower` 0750BA) để NFF nhận. Tìm shout theo tên hoặc INI `sShoutForm` |
-| ShopDisplays | 0.2.0 | chưa test | Chế độ menu (mặc định): `TESActivateEvent` lên vendor → thêm bản copy đồ bày trong cell (chủ là NPC/faction vendor, `IsCrimeToActivate`) vào `vendorData.merchantContainer`; đóng Dialogue/Barter → mua bao nhiêu thì `Disable()` bấy nhiêu ref bày, rút bản thừa. Tùy chọn `bDirectBuy`: hook vtable `Activate`/`GetActivateText` (0x37/0x4C) của 10 loại item, MessageBox mua trực tiếp |
+| ShopDisplays | 0.2.0 | dừng (có mod khác đầy đủ hơn) | Chế độ menu (mặc định): `TESActivateEvent` lên vendor → thêm bản copy đồ bày trong cell (chủ là NPC/faction vendor, `IsCrimeToActivate`) vào `vendorData.merchantContainer`; đóng Dialogue/Barter → mua bao nhiêu thì `Disable()` bấy nhiêu ref bày, rút bản thừa. Tùy chọn `bDirectBuy`: hook vtable `Activate`/`GetActivateText` (0x37/0x4C) của 10 loại item, MessageBox mua trực tiếp |
 | StoneSignNPCs | 0.2.0 | chưa test | Add-on Andromeda (ý tưởng B3 của routine): kDataLoaded → lấy SPEL Ability trong plugin Andromeda mà mọi MGEF là Value/Peak/Dual Value Modifier, xếp nhóm theo primaryAV; đọc file .esp (zlib cho record nén) để loại MGEF có VMAD; TESNPC humanoid đủ điều kiện (level, không unique/essential/follower/child/template spells), roll cố định theo FormID → `GetSpellList()->AddSpell` (base NPC, không vào save) |
 | ThunderchildNPCs | 0.1.0 | chưa test | Add-on Thunderchild (ý tưởng B1 của routine): kDataLoaded → lấy SHOU trong plugin Thunderchild, loại shout có MGEF mang VMAD (đọc file .esp như StoneSignNPCs) hoặc archetype Script; NPC humanoid (ActorTypeNPC) và undead (tên race chứa draugr/dragon priest) đủ điều kiện, roll cố định theo FormID → `GetSpellList()->AddShout` (base NPC, không vào save) |
 | AdamantNPCs | 0.1.0 | chưa test | Add-on Adamant (ý tưởng B2 của routine): kDataLoaded → đọc Adamant.esp tìm PERK/MGEF có VMAD (cả override record vanilla, resolve qua danh sách MAST); duyệt `ActorValueInfo::perkTree` các cây cho phép, perk cần GetBaseActorValue ≥ N (đọc perkConditions) và có perk cha; skill NPC = `TESNPC::playerSkills.values`; roll cố định theo NPC+perk, chance nội suy theo skill yêu cầu → `TESNPC::AddPerk(perk, 1)` (base NPC, không vào save) |
@@ -76,7 +76,7 @@ Lưu ý: GenderShift và RelicHunter cùng hook `CalculateCurrentFormList`. Deto
 - Diary of Mine: delay lúc capture có clone (`DOM_SlaveManager.Capture` → `DOM_Core.CloneAndCopyActor`). Workaround: capture khi NPC hết hostile (Harmony/Calm) thì đỡ hẳn → tạm không sửa.
 - SexLabFastStart (NSFW, ý tưởng): tăng tốc lúc bắt đầu scene SexLab 1.66 bằng native C++ + `sslActorAlias` đã sửa
   (không dùng P+). Điều tra + kế hoạch ở `SexLabFastStart/LOCAL_BRIEF.md`, làm trên máy nhà.
-- Test RelicHunter, LightPockets, GMSTTweaks, KillRestore.
+- Test RelicHunter. (GMSTTweaks, LightPockets, KillRestore, ShopDisplays đã dừng; SpellBuffs để dành cho playthrough sau.)
 - SpellBuffs: mở khóa móc đồ đang mặc/cầm khi NPC bị paralyze (vanilla cần perk Misdirection / Perfect Touch,
   perk entry `kCanPickpocketEquippedItem`).
 - Ý tưởng cũ (trade đồ default của follower) nằm trên máy ở nhà → **đã xong và chạy tốt**, không làm lại.
