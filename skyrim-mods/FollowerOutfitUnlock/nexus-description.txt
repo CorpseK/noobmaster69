@@ -1,0 +1,80 @@
+[size=5][b]Wear What I Gave You[/b][/size]
+SKSE plugin, no ESP. A follower's default outfit becomes normal gear you can trade, and they keep wearing what you give them, even after you part ways.
+
+[size=4][b]Features[/b][/size]
+[b]Tradeable default outfit[/b]
+In vanilla, the pieces of a follower's default outfit are hidden in the trade menu. Take their armor away and they just get a fresh set.
+[list]
+[*]Talk to a follower, give them something, or load a save with followers, and their outfit pieces show up in the trade menu. Take them, swap them, sell them.
+[*]Pieces you take are gone for good. The game does not hand them a new set, so nothing is duplicated.
+[*]Works with any outfit: vanilla, mod-added NPCs, and outfits given by SPID or other mods.
+[/list]
+
+[b]They wear what you give them[/b]
+[list]
+[*]Give a follower armor or clothing and they wear it. The game no longer puts the original outfit back on when you change cells or load a save.
+[*][b]Your copy, not theirs[/b]: give a follower an enchanted or tempered copy of something they are already wearing and they put on exactly that copy. Vanilla ignores it because the base item is the same.
+[/list]
+
+[b]Still dressed after you dismiss them[/b]
+In vanilla, only outfit items stay on an NPC who is not following you, so a dismissed follower drops the gear you gave them and stands around in their underwear (or puts the old outfit back on).
+[list]
+[*]The armor a follower wears while following you is remembered. After dismissal, the mod puts that set back on.
+[*]Pieces you took away are skipped. Nothing is duplicated.
+[*]Every re-dress is checked again 2 seconds later. Dismissed followers near you are also checked in the background, one NPC every half second, so a follower another mod undressed silently gets dressed again.
+[/list]
+
+[b]No load lag in crowded homes[/b]
+[list]
+[*]A dismissed follower who still wears exactly their original outfit is "parked": the game dresses them itself during the load screen, like any other NPC. No re-dress, no 3D rebuild after the load.
+[*]When they follow you again, their outfit is unlocked again.
+[*]In crowded cells at most two NPCs are dressed per frame, which keeps the load hitch small.
+[/list]
+
+[b]Leaves undressing by other mods alone[/b]
+Bath houses, pools, SexLab scenes and similar mods undress NPCs on purpose. This mod does not fight them:
+[list]
+[*][b]Recognized by name[/b]: SexLab animations, Diary of Mine slaves, the Skystone Castle pool, and any active effect whose name has a word like naked, nude, undress, strip, bath, swim, sauna, spa, onsen or hotspring.
+[*][b]Any other bath or pool script, no setup needed[/b]: an NPC who loses their body armor (or 2+ pieces at once) while standing in a cell is left alone until they move to another cell. The game's own undressing right after a load, a cell change or a dismissal is not mistaken for this.
+[*][b]No tug of war[/b]: if a re-dress keeps getting undone (more than 4 times in 10 seconds), the mod stops trying while the NPC stays in that cell, instead of rebuilding their 3D again and again.
+[*]When it is over, the other mod gets 2 seconds to dress them. Anything still missing is put back.
+[/list]
+
+[size=4][b]Requirements[/b][/size]
+[list]
+[*]SKSE64
+[*]Address Library for SKSE Plugins (the file for your game version)
+[/list]
+Supports Skyrim SE 1.5.97, AE 1.6.x and AE 1.7.x. Tested on 1.6.1170.
+SexLab, Diary of Mine and Skystone Castle are not required. They are only looked up when installed.
+
+[size=4][b]Installation[/b][/size]
+Install with your mod manager. Safe to install mid-playthrough: followers you already have are unlocked the next time you talk to them or load a save.
+
+[size=4][b]Configuration[/b][/size]
+None. There is no INI and no MCM; everything works automatically.
+
+[size=4][b]Compatibility[/b][/size]
+[list]
+[*][b]Nether's Follower Framework / EFF / AFT[/b]: compatible as follower frameworks. Turn off their outfit features for the same followers, or the two will fight over what the follower wears.
+[*][b]Follower Equip Control[/b]: its Outfit Sync does the same job. Use one of the two for outfits, not both.
+[*][b]SPID outfit distribution[/b]: works. For NPCs SPID already dresses the way you want, you can simply not recruit them.
+[*][b]SexLab, bath and pool mods[/b]: compatible, see above.
+[*]No ESP, no edited records: no conflicts in your load order.
+[/list]
+
+[size=4][b]Good to know[/b][/size]
+[list]
+[*]Once unlocked, a follower stays unlocked, also after dismissal, and will not change into sleep clothes.
+[*]Changes to outfits are made in memory only and never written to your save. Unlocked followers and their remembered gear are stored in the SKSE co-save.
+[*]The plugin file is named FollowerOutfitUnlock.dll (the mod's working title).
+[*]Everything the mod does is logged in Documents/My Games/Skyrim Special Edition/SKSE/FollowerOutfitUnlock.log (every unlock, re-dress with the reason, and NPCs left undressed on purpose). Please include it with bug reports.
+[/list]
+
+[size=4][b]Uninstalling[/b][/size]
+Remove the files. On the next load the game gives every NPC their original outfit back. The outfit pieces they already had stay in their inventory as normal items, so some followers may carry a spare set. Nothing breaks.
+
+[size=4][b]Changelog[/b][/size]
+[list]
+[*][b]1.0.0[/b]: First release.
+[/list]

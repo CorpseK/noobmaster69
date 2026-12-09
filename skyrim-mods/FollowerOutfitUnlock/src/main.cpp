@@ -170,6 +170,8 @@ namespace
 		return out.empty() ? "<nothing>" : out;
 	}
 
+	void NoteLeftParty(RE::FormID a_actorID);
+
 	// Log when a released actor joins or leaves the player's party.
 	std::unordered_map<RE::FormID, bool> g_wasTeammate;
 
@@ -187,6 +189,9 @@ namespace
 		}
 		if (changed) {
 			logger::info("{} {} the party (noticed on {})", Describe(a_actor), teammate ? "joined" : "left", a_context);
+		}
+		if (!teammate && (changed || !known)) {
+			NoteLeftParty(a_actor->GetFormID());  // the engine strips non-outfit gear on dismissal
 		}
 	}
 
@@ -343,6 +348,146 @@ namespace
 
 	RE::FormID g_skystoneNakedEffect = 0;  // set on kDataLoaded, 0 if Skystone Castle is not loaded
 
+	// Words that mark an undress / bathing effect. A name is split into words (letters and digits;
+	// camelCase EditorIDs split at capitals too), and a word counts when it starts with one of
+	// these, so "Bathing", "NakedEffect", "LA_SS_Nude" match but "Spark" or "Stripe" do not.
+	constexpr std::string_view kUndressPrefixes[] = { "naked", "nude", "nudity", "undress", "strip", "bath",
+		"swim", "sauna", "onsen", "hotspring", "unclothe", "disrobe" };
+	constexpr std::string_view kUndressWords[] = { "spa", "nakd", "nekkid" };
+
+	bool IsUndressWord(std::string_view a_word)
+	{
+		if (std::ranges::find(kUndressWords, a_word) != std::end(kUndressWords)) {
+			return true;
+		}
+		return std::ranges::any_of(kUndressPrefixes, [&](std::string_view p) {
+			return a_word.starts_with(p) && (p != "strip"sv || a_word == "strip"sv || a_word.starts_with("stripp"sv));
+		});
+	}
+
+	bool HasUndressWord(const char* a_text)
+	{
+		if (!a_text || !*a_text) {
+			return false;
+		}
+		std::string word;
+		auto        flush = [&]() {
+            const bool hit = !word.empty() && IsUndressWord(word);
+            word.clear();
+            return hit;
+		};
+		char prev = 0;
+		for (const char* p = a_text; *p; ++p) {
+			const auto c = static_cast<unsigned char>(*p);
+			if (!std::isalnum(c)) {
+				if (flush()) {
+					return true;
+				}
+			} else {
+				if (std::isupper(c) && prev && std::islower(static_cast<unsigned char>(prev)) && flush()) {
+					return true;  // camelCase boundary: "LA_NakedSpell" -> la, naked, spell
+				}
+				word.push_back(static_cast<char>(std::tolower(c)));
+			}
+			prev = *p;
+		}
+		return flush();
+	}
+
+	// ---- Generic: something in this cell undresses the NPC on purpose -------------------------
+	// Many player homes have a bath / pool whose trigger strips NPCs with a script (no effect, no
+	// faction). Two signs tell us, without knowing the mod:
+	//   a) the NPC gets undressed while standing in a cell they have been loaded in for a while
+	//      (not right after a 3D load, a game load, leaving the party or our own re-dress), and the
+	//      body piece or 2+ pieces come off at once;
+	//   b) our re-dress keeps getting undone (the loop guard in EquipRemembered).
+	// Then we leave the NPC alone until they are in another cell. This also stops the
+	// undress / re-dress fight that rebuilt their 3D over and over (lag in crowded homes).
+	using Clock = std::chrono::steady_clock;
+
+	struct CellHold
+	{
+		RE::FormID  cell{ 0 };
+		std::string why;
+	};
+	std::unordered_map<RE::FormID, CellHold> g_cellHold;  // main thread only
+
+	std::unordered_map<RE::FormID, Clock::time_point> g_loadedAt;      // actor 3D loaded
+	std::unordered_map<RE::FormID, Clock::time_point> g_leftPartyAt;   // dismissed / first seen
+	std::unordered_map<RE::FormID, Clock::time_point> g_ownEquipAt;    // our last re-dress
+	Clock::time_point                                 g_gameLoadedAt{};  // last save load
+
+	constexpr auto kSettleAfterLoad = std::chrono::seconds(5);
+	constexpr auto kOwnEquipGrace = std::chrono::milliseconds(1500);
+	constexpr auto kStripWindow = std::chrono::seconds(2);
+
+	struct StripBurst
+	{
+		Clock::time_point       last;
+		bool                    body{ false };
+		std::vector<RE::FormID> pieces;
+	};
+	std::unordered_map<RE::FormID, StripBurst> g_stripBurst;  // main thread only
+
+	bool LongerAgo(const std::unordered_map<RE::FormID, Clock::time_point>& a_map, RE::FormID a_id,
+		Clock::duration a_span, Clock::time_point a_now)
+	{
+		const auto it = a_map.find(a_id);
+		return it == a_map.end() || a_now - it->second >= a_span;
+	}
+
+	std::string CellName(RE::TESObjectCELL* a_cell)
+	{
+		if (!a_cell) {
+			return "<no cell>";
+		}
+		const char* name = a_cell->GetFullName();
+		return std::format("{} [{:08X}]", (name && *name) ? name : "?", a_cell->GetFormID());
+	}
+
+	void HoldInCell(RE::Actor* a_actor, std::string a_why)
+	{
+		const auto cell = a_actor->GetParentCell();
+		if (!cell) {
+			return;
+		}
+		g_cellHold[a_actor->GetFormID()] = { cell->GetFormID(), a_why };
+		logger::info("{}: {}; leaving them undressed until they are out of {}", Describe(a_actor), a_why, CellName(cell));
+	}
+
+	// Called for every remembered piece a released, non-following, loaded actor loses.
+	void NoteLeftParty(RE::FormID a_actorID)
+	{
+		g_leftPartyAt[a_actorID] = Clock::now();
+	}
+
+	void NoteStrip(RE::Actor* a_actor, RE::FormID a_objectID)
+	{
+		const auto id = a_actor->GetFormID();
+		const auto now = Clock::now();
+		if (g_cellHold.contains(id) || !a_actor->Is3DLoaded() || now - g_gameLoadedAt < kSettleAfterLoad ||
+			!LongerAgo(g_loadedAt, id, kSettleAfterLoad, now) || !LongerAgo(g_leftPartyAt, id, kSettleAfterLoad, now) ||
+			!LongerAgo(g_ownEquipAt, id, kOwnEquipGrace, now)) {
+			return;  // the engine's own undressing around loads / dismissal: the normal re-dress handles it
+		}
+		auto& burst = g_stripBurst[id];
+		if (now - burst.last > kStripWindow) {
+			burst = {};
+		}
+		burst.last = now;
+		if (std::ranges::find(burst.pieces, a_objectID) == burst.pieces.end()) {
+			burst.pieces.push_back(a_objectID);
+		}
+		const auto armor = RE::TESForm::LookupByID<RE::TESObjectARMO>(a_objectID);
+		if (armor && armor->HasPartOf(RE::BGSBipedObjectForm::BipedObjectSlot::kBody)) {
+			burst.body = true;
+		}
+		if (burst.body || burst.pieces.size() >= 2) {
+			HoldInCell(a_actor, std::format("undressed by another mod while standing here ({})", DescribeList(burst.pieces)));
+			g_stripBurst.erase(id);
+		}
+	}
+
 	bool IsUndressEffect(const RE::EffectSetting* a_effect)
 	{
 		if (!a_effect) {
@@ -351,14 +496,9 @@ namespace
 		if (g_skystoneNakedEffect != 0 && a_effect->GetFormID() == g_skystoneNakedEffect) {
 			return true;
 		}
-		// Generic: other mods' undress / bathing effects usually say so in their name.
-		const char* name = a_effect->GetName();
-		if (!name || !*name) {
-			return false;
-		}
-		std::string lower(name);
-		std::ranges::transform(lower, lower.begin(), [](unsigned char c) { return static_cast<char>(std::tolower(c)); });
-		return lower.find("naked") != std::string::npos || lower.find("undress") != std::string::npos;
+		// Generic: other mods' undress / bathing effects usually say so in their name or EditorID
+		// (EditorIDs are only there when a mod like powerofthree's Tweaks keeps them).
+		return HasUndressWord(a_effect->GetName()) || HasUndressWord(a_effect->GetFormEditorID());
 	}
 
 	const RE::EffectSetting* FindUndressEffect(RE::Actor* a_actor)
@@ -411,6 +551,13 @@ namespace
 		if (const auto effect = FindUndressEffect(a_actor)) {
 			return std::format("undress effect \"{}\" [{:08X}]", effect->GetName(), effect->GetFormID());
 		}
+		if (const auto it = g_cellHold.find(a_actor->GetFormID()); it != g_cellHold.end()) {
+			const auto cell = a_actor->GetParentCell();
+			if (!a_actor->IsPlayerTeammate() && cell && cell->GetFormID() == it->second.cell) {
+				return it->second.why;
+			}
+			g_cellHold.erase(it);  // moved on (or rejoined the party): the normal re-dress takes over
+		}
 		return {};
 	}
 
@@ -447,7 +594,9 @@ namespace
 			return 0;
 		}
 
-		// Simple loop guard: at most 6 re-equip passes per actor per 10 seconds.
+		// Loop guard: a re-dress plus the check's retries is at most 4 passes. More than that within
+		// 10 seconds means something keeps undressing them: stop fighting it while they stay in this
+		// cell (each pass rebuilds their 3D, which is what lagged crowded homes).
 		static std::unordered_map<RE::FormID, std::pair<std::chrono::steady_clock::time_point, int>> guard;
 		const auto now = std::chrono::steady_clock::now();
 		auto&      [since, passes] = guard[a_actor->GetFormID()];
@@ -455,11 +604,9 @@ namespace
 			since = now;
 			passes = 0;
 		}
-		if (++passes > 6) {
-			if (passes == 7) {
-				logger::warn("Re-dress limit reached for {} ({}): the game keeps undressing them, giving up for 10s",
-					Describe(a_actor), a_reason);
-			}
+		if (++passes > 4) {
+			passes = 0;
+			HoldInCell(a_actor, std::format("keeps getting undressed right after a re-dress ({})", a_reason));
 			return 0;
 		}
 
@@ -505,6 +652,7 @@ namespace
 			equipped.push_back(baseID);
 		}
 		if (!equipped.empty()) {
+			g_ownEquipAt[a_actor->GetFormID()] = std::chrono::steady_clock::now();
 			logger::info("Re-dressed {} ({}): {}", Describe(a_actor), a_reason, DescribeList(equipped));
 		}
 		if (!missing.empty()) {
@@ -968,6 +1116,7 @@ namespace
 					}
 					MarkSnapshotPending(actorID);  // wait for equip changes to settle
 				} else if (!equipped && IsRemembered(actorID, objectID)) {
+					NoteStrip(actor, objectID);             // another mod undressing them on purpose?
 					MarkRedressPending(actorID, objectID);  // re-dress once after the burst
 				}
 			});
@@ -996,6 +1145,7 @@ namespace
 				if (!actor) {
 					return;
 				}
+				g_loadedAt[actorID] = std::chrono::steady_clock::now();
 				NoteTeammateState(actor, "3D load");
 				if (actor->IsPlayerTeammate()) {
 					if (IsParked(actorID)) {
@@ -1278,6 +1428,11 @@ namespace
 		g_parkFailed.clear();
 		g_wasTeammate.clear();
 		g_undressedByMod.clear();
+		g_cellHold.clear();
+		g_stripBurst.clear();
+		g_loadedAt.clear();
+		g_leftPartyAt.clear();
+		g_ownEquipAt.clear();
 	}
 
 	void OnMessage(SKSE::MessagingInterface::Message* a_msg)
@@ -1292,6 +1447,7 @@ namespace
 			logger::info("Event sinks registered");
 			break;
 		case SKSE::MessagingInterface::kPostLoadGame:
+			g_gameLoadedAt = std::chrono::steady_clock::now();
 			SuppressReleasedActors();
 			ReleaseAllLoadedTeammates();
 			RedressLoadedNonTeammates();
@@ -1303,7 +1459,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 1, 0, 4, 0 },
+	.Version = REL::Version{ 1, 0, 0, 0 },
 	.Name = "FollowerOutfitUnlock"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)

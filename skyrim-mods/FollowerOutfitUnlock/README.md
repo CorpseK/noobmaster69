@@ -1,5 +1,7 @@
 # Follower Outfit Unlock
 
+Released on Nexus as **Wear What I Gave You** 1.0.0 (= internal test build 1.1.0). Nexus text: `nexus-description.txt`.
+
 SKSE plugin, no ESP. A follower's default outfit becomes normal gear you can trade, and they keep wearing
 what you give them, even after you part ways.
 
@@ -22,10 +24,20 @@ what you give them, even after you part ways.
   on cell load and dressed again afterwards, and each re-dress rebuilt that NPC's 3D (about 0.4s each). When they
   follow you again they are released as before. Followers wearing other gear keep the re-dress. If the game does not
   accept the outfit marker, the plugin undoes it and logs "Could not park".
-- **Leaves intended undressing alone**: NPCs in the Skystone Castle pool (`LA_SS_NakedEffect`, or any active effect
-  named "naked"/"undress"), in a SexLab animation (`SexLabAnimatingFaction`) or enslaved in Diary of Mine
-  (`DOMPlayerSlaveFaction`) are not re-dressed and their remembered set is not changed. When it is over, the other
-  mod gets 2 seconds to dress them, then anything still missing is put back.
+- **Leaves intended undressing alone**: the plugin does not fight mods that undress NPCs on purpose. Their
+  remembered set is not changed meanwhile; when it is over, the other mod gets 2 seconds to dress them, then anything
+  still missing is put back. Recognized automatically:
+  - SexLab animations (`SexLabAnimatingFaction`), Diary of Mine slaves (`DOMPlayerSlaveFaction`), the Skystone Castle
+    pool (`LA_SS_NakedEffect`).
+  - Any active effect whose name or EditorID has a word like naked, nude, undress, strip(ped), bath(ing), swim,
+    sauna, spa, onsen or hotspring.
+  - (1.1.0) **Any bath / pool script, no setup needed**: an NPC who loses their body armor (or 2+ pieces at once)
+    while standing in a cell they have been in for a few seconds was undressed by another mod, not by the game. The
+    game's own undressing happens right after a load, a cell change or a dismissal, which are excluded. The NPC is
+    left alone until they are in another cell; then they are dressed again as usual.
+  - (1.1.0) **Fight detection**: if a re-dress keeps getting undone (more than 4 passes in 10 seconds), the plugin
+    stops for as long as the NPC stays in that cell, instead of rebuilding their 3D again and again (the lag in
+    homes with a bathhouse).
 
 ## How it works
 
@@ -39,6 +51,7 @@ what you give them, even after you part ways.
 ## Requirements
 
 - Skyrim SE 1.5.97, AE 1.6.x or AE 1.7.x (tested on 1.6.1170)
+- No other mod required. Skystone Castle, SexLab and Diary of Mine are only looked up when installed.
 - SKSE and Address Library for SKSE Plugins for your game version
 
 ## Notes
@@ -51,4 +64,26 @@ what you give them, even after you part ways.
 ## Log
 
 `Documents/My Games/Skyrim Special Edition/SKSE/FollowerOutfitUnlock.log` lists every release, remembered set,
-re-dress (with the reason) and party join/leave.
+re-dress (with the reason) and party join/leave. NPCs left undressed on purpose show up as
+`<NPC>: <reason>; leaving them undressed until they are out of <cell>` and `<NPC>: <reason> ended`.
+
+## Test 1.1.0
+
+- [ ] Log starts with `FollowerOutfitUnlock v1-1-0-0`; dismissed followers are still dressed after a load and a
+      cell change (no new `Could not park`).
+- [ ] Walk a dismissed follower (or wait for one) into a bath / pool of a player home that undresses NPCs. Log:
+      `undressed by another mod while standing here (...)` and no `Re-dressed` lines for that NPC while they are in
+      that cell. No stutter while they bathe.
+- [ ] They leave the bath: if the home's script dresses them, nothing else happens; if not, they are dressed again
+      once they are in another cell (`... ended`, then `Re-dressed`).
+- [ ] Dismiss a follower in front of you: they are re-dressed as before (no `undressed by another mod` line).
+- [ ] Load a save inside a crowded home: no `undressed by another mod` lines right after the load.
+
+## History
+
+- Nexus 1.0.0: public release of 1.1.0 (plugin version reset to 1.0.0).
+
+- 1.1.0: generic undress detection (bath/pool scripts of any mod, effect names/EditorIDs with more words), stops
+  the undress / re-dress fight after 4 passes until the NPC changes cell.
+- 1.0.4: park dismissed followers that wear their full outfit (no load lag in crowded homes).
+- 1.0.3: reliable re-dress, crowded cells, respect SexLab / DOM / Skystone undressing.
