@@ -74,7 +74,13 @@ None. There is no INI and no MCM; everything works automatically.
 [size=4][b]Uninstalling[/b][/size]
 Remove the files. On the next load the game gives every NPC their original outfit back. The outfit pieces they already had stay in their inventory as normal items, so some followers may carry a spare set. Nothing breaks.
 
+[size=4][b]Source code and license[/b][/size]
+This mod is licensed under the [url=https://www.gnu.org/licenses/gpl-3.0.html]GNU GPL v3[/url], because it is built with [url=https://github.com/alandtse/CommonLibVR/tree/ng]CommonLibSSE-NG[/url] (GPL-3). The license text is included in the download (SKSE/Plugins/FollowerOutfitUnlock-LICENSE.txt).
+Source code: [url=https://github.com/CorpseK/noobmaster69/tree/main/skyrim-mods/FollowerOutfitUnlock]GitHub[/url]
+All permissions are open: you may modify, reupload and convert this mod under the terms of the GPL-3 (include the source and the license).
+
 [size=4][b]Changelog[/b][/size]
 [list]
 [*][b]1.0.0[/b]: First release.
+[*][b]1.0.0 (repack)[/b]: Added the GPL-3 license text and a link to the source code. No code change.
 [/list]

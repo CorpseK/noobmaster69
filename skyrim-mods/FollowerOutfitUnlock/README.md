@@ -61,6 +61,13 @@ what you give them, even after you part ways.
   The background check puts the remembered set back, but for NPCs that SPID already dresses the way you want,
   not releasing them is the cleaner setup.
 
+## License and source
+
+GPL-3.0 (see `LICENSE`), because the plugin is built with CommonLibSSE-NG, which is GPL-3. The release zip contains
+the license as `SKSE/Plugins/FollowerOutfitUnlock-LICENSE.txt`. Source:
+https://github.com/CorpseK/noobmaster69/tree/main/skyrim-mods/FollowerOutfitUnlock. On Nexus, all permission options
+must be open (required by GPL-3).
+
 ## Log
 
 `Documents/My Games/Skyrim Special Edition/SKSE/FollowerOutfitUnlock.log` lists every release, remembered set,
