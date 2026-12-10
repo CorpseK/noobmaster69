@@ -1,5 +1,7 @@
 # Follower Outfit Unlock
 
+> Released version and Nexus source: [CorpseK/skyrim-skse-plugins](https://github.com/CorpseK/skyrim-skse-plugins/tree/main/FollowerOutfitUnlock). Copy changes there when releasing.
+
 Released on Nexus as **Wear What I Gave You** 1.0.0 (= internal test build 1.1.0). Nexus text: `nexus-description.txt`.
 
 SKSE plugin, no ESP. A follower's default outfit becomes normal gear you can trade, and they keep wearing
@@ -65,7 +67,7 @@ what you give them, even after you part ways.
 
 GPL-3.0 (see `LICENSE`), because the plugin is built with CommonLibSSE-NG, which is GPL-3. The release zip contains
 the license as `SKSE/Plugins/FollowerOutfitUnlock-LICENSE.txt`. Source:
-https://github.com/CorpseK/noobmaster69/tree/main/skyrim-mods/FollowerOutfitUnlock. On Nexus, all permission options
+https://github.com/CorpseK/skyrim-skse-plugins/tree/main/FollowerOutfitUnlock. On Nexus, all permission options
 must be open (required by GPL-3).
 
 ## Log
