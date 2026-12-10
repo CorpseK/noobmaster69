@@ -58,6 +58,10 @@ jobs:
           if (Test-Path "skyrim-mods/$mod/$mod.ini") {
             Copy-Item "skyrim-mods/$mod/$mod.ini" out/SKSE/Plugins/
           }
+          # GPL-3 mods (CommonLibSSE-NG) ship the license text next to the DLL.
+          if (Test-Path "skyrim-mods/$mod/LICENSE") {
+            Copy-Item "skyrim-mods/$mod/LICENSE" "out/SKSE/Plugins/$mod-LICENSE.txt"
+          }
 
       - uses: actions/upload-artifact@v6
         with:

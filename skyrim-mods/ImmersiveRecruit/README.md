@@ -1,5 +1,7 @@
 # Immersive Recruit
 
+> Released version and Nexus source: [CorpseK/Released-mods-by-Corpse.K](https://github.com/CorpseK/Released-mods-by-Corpse.K/tree/main/ImmersiveRecruit). Copy changes there when releasing.
+
 SKSE plugin, no ESP. Any NPC whose relationship with you reaches **Friend** can be recruited as a follower
 with the vanilla "Follow me" line. Once they follow you, they **level with you** and become **Protected** or
 **Essential** (your choice in the installer).
