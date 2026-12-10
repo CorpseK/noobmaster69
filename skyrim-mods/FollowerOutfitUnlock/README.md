@@ -67,22 +67,14 @@ what you give them, even after you part ways.
 re-dress (with the reason) and party join/leave. NPCs left undressed on purpose show up as
 `<NPC>: <reason>; leaving them undressed until they are out of <cell>` and `<NPC>: <reason> ended`.
 
-## Test 1.1.0
+## Tested
 
-- [ ] Log starts with `FollowerOutfitUnlock v1-1-0-0`; dismissed followers are still dressed after a load and a
-      cell change (no new `Could not park`).
-- [ ] Walk a dismissed follower (or wait for one) into a bath / pool of a player home that undresses NPCs. Log:
-      `undressed by another mod while standing here (...)` and no `Re-dressed` lines for that NPC while they are in
-      that cell. No stutter while they bathe.
-- [ ] They leave the bath: if the home's script dresses them, nothing else happens; if not, they are dressed again
-      once they are in another cell (`... ended`, then `Re-dressed`).
-- [ ] Dismiss a follower in front of you: they are re-dressed as before (no `undressed by another mod` line).
-- [ ] Load a save inside a crowded home: no `undressed by another mod` lines right after the load.
+The release build (Nexus 1.0.0, same code as internal 1.1.0) was tested in-game on 1.6.1170 on 2026-12-09. Its log
+starts with `FollowerOutfitUnlock v1-0-0-0`; older internal builds show `v1-1-0-0` or `v1-0-4-0`.
 
 ## History
 
 - Nexus 1.0.0: public release of 1.1.0 (plugin version reset to 1.0.0).
-
 - 1.1.0: generic undress detection (bath/pool scripts of any mod, effect names/EditorIDs with more words), stops
   the undress / re-dress fight after 4 passes until the NPC changes cell.
 - 1.0.4: park dismissed followers that wear their full outfit (no load lag in crowded homes).
