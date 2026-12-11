@@ -281,6 +281,11 @@ namespace
 			const auto list = menu ? menu->GetRuntimeData().itemList : nullptr;
 			if (owner && list) {
 				list->Update(owner.get());
+				// Make sure SkyUI redraws (and our favorite hearts are applied) even if Update did not ask for it.
+				RE::GFxValue lists;
+				if (menu->uiMovie && menu->uiMovie->GetVariable(&lists, "_root.Menu_mc.inventoryLists") && lists.IsObject()) {
+					lists.Invoke("InvalidateListData");
+				}
 			}
 		});
 	}
@@ -611,9 +616,11 @@ namespace
 		return pref;
 	}
 
-	// Priority: locked (mouse-equipped) > favorites > anything else in the bag. Other gear keeps a small score,
-	// so it is still used when nothing chosen fits: e.g. no bow chosen, the target is far, and the follower has
-	// no ranged spell or no magicka left (spells are scored separately and win over a demoted bow).
+	// Priority: locked (mouse-equipped) > favorites > anything else in the bag, within one kind (melee / ranged).
+	// Chosen items keep their own score, so spells (scored separately) still compete normally: with no chosen
+	// bow and the target out of reach, a ranged spell wins; a demoted bag bow is only used when no spell fits
+	// or magicka runs out. No item is ever boosted above its own score (a big boost made the AI ignore spells
+	// and put the one sword in both hands).
 	float AdjustScore(RE::CombatInventoryItem* a_item, RE::CombatController* a_controller, float a_score)
 	{
 		if (!g_settings.combatPreference || !a_item || !a_item->item || !a_controller || a_score <= 0.0f) {
@@ -628,14 +635,19 @@ namespace
 			return a_score;
 		}
 		const auto id = a_item->item->GetFormID();
-		if (pref->locked.contains(id)) {
-			return a_score + 200000.0f;
+		const auto kind = KindOf(a_item->item);
+		if (kind == Kind::kOther || pref->locked.contains(id)) {
+			return a_score;
+		}
+		bool lockedOfKind = false;
+		for (const auto l : pref->locked) {
+			lockedOfKind |= KindOf(RE::TESForm::LookupByID(l)) == kind;
 		}
 		if (pref->favorites.contains(id)) {
-			return a_score + 100000.0f;
+			return lockedOfKind ? a_score * 0.1f : a_score;
 		}
-		const auto kind = KindOf(a_item->item);
-		if ((kind == Kind::kMelee && pref->melee) || (kind == Kind::kRanged && (pref->ranged || g_settings.noBowWithoutPreference && pref->melee))) {
+		const bool chosenOfKind = kind == Kind::kMelee ? pref->melee : pref->ranged;
+		if (chosenOfKind || (kind == Kind::kRanged && g_settings.noBowWithoutPreference && pref->melee)) {
 			return a_score * 0.01f;
 		}
 		return a_score;
@@ -785,6 +797,7 @@ namespace
 		const bool added = ToggleFavorite(followerRef->GetFormID(), a_sel.object->GetFormID());
 		Verbose("{} {} favorites: {}", Describe(followerRef.get()), added ? "added to" : "removed from", Describe(a_sel.object));
 		Notify(std::format("{} {} {}'s favorites", a_sel.object->GetName(), added ? "added to" : "removed from", followerRef->GetName()));
+		RefreshMenu(followerRef.get());
 	}
 
 	// Soul points a filled gem gives (vanilla values).
@@ -1506,7 +1519,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 3, 0, 0 },
+	.Version = REL::Version{ 0, 3, 1, 0 },
 	.Name = "SimpleGearing"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -1515,7 +1528,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	logger::info("SimpleGearing 0.3.0 loading (game {}{})", a_skse->RuntimeVersion().string(), REL::Module::IsVR() ? ", VR" : "");
+	logger::info("SimpleGearing 0.3.1 loading (game {}{})", a_skse->RuntimeVersion().string(), REL::Module::IsVR() ? ", VR" : "");
 	g_settings.Load();
 	InstallMainThreadHook();
 	InstallScoreHooks();
