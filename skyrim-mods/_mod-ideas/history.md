@@ -16,7 +16,13 @@ Không đề xuất lại các mod/ý tưởng dưới đây.
 | 2026-12-04 | B | Wintersun (22506) | SPID ability Follower của thần cho NPC theo phe |
 | 2026-12-04 | B | Phenderix Magic Evolved (172) / World (6551); bản cũ Phenderix Magic SPID (64705) | SPID spell Phenderix cho NPC, bản làm lại theo skill/phe/tier |
 | 2026-12-04 | B | Sacrosanct (3928) / Sacrilege (42408) | SPID spell/ability vampire cho NPC vampire |
+| 2026-12-11 | Modlist | Legacy of the Dragonborn (11802) + Curator's Companion; Oblivion Artifact Pack, Artifacts of Boethiah, Female Dremora Lords | Relic Seekers: mang relic/artifact chưa trưng bày → bị Dremora/Thalmor/bandit săn (SKSE) |
+| 2026-12-11 | Modlist | Wintersun (22506) + artifact Daedric | Vigilant Watch: Vigilant of Stendarr cảnh báo rồi tấn công player thờ Daedra/cầm artifact Daedric (SKSE) |
+| 2026-12-11 | Modlist | Survival Mode CC + Nether's Follower Framework (55653) + Cloaks of Skyrim (6369) | Follower Chill: follower bị lạnh theo Survival Mode (SKSE) |
+| 2026-12-11 | Modlist | Wintersun (22506) + NFF + RDO + WintersunNPCs | Faithful Companions: follower có đức tin, relationship đổi khi player cầu nguyện shrine cùng/đối nghịch (SKSE) |
 
 Đã kiểm tra và loại (có bản thay thế tốt): Simply Knock (14098), Keep it Clean (17846), The Eloquent Reader (16338), Wet and Cold (644), Wait Your Turn (65091), spell cho NPC của Apocalypse/Odin/Mysticism/Arcanum/Triumvirate, phân phối giáp Immersive Armors/Weapons/Forsworn/Cloaks.
 
 Đã kiểm tra và loại (2026-12-04): Unread Books Glow SSE (1296), Protect your People (10297), Death Alternative (13264), Footprints (3808), Ordinator perks cho NPC, Elemental Mastery Magic cho NPC. Dự phòng: Vokrii Perks For NPCs (47055).
+
+Đã kiểm tra và loại (2026-12-11): follower hunger Survival (đã có Follower Hunger NG 197338), KID warmth Survival cho Cloaks/IA (đã có 188358), phản ứng theo phe Civil War/đồ phe (đã có Disguise 133426, SDS 194152), nhân chứng cạy khóa.
