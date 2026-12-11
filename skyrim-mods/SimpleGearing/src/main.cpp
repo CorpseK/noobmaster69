@@ -25,6 +25,7 @@
 
 #include "RE/Skyrim.h"
 #include "SKSE/SKSE.h"
+#include "RE/C/CombatInventoryItem.h"
 
 #include <spdlog/sinks/basic_file_sink.h>
 
@@ -66,6 +67,8 @@ namespace
 		bool recharge = true;
 		bool notify = true;
 		bool lockWeaponsInCombat = false;
+		bool combatPreference = true;
+		bool noBowWithoutPreference = true;
 
 		void Load()
 		{
@@ -79,7 +82,9 @@ namespace
 			recharge = get("bRecharge", recharge);
 			notify = get("bNotify", notify);
 			lockWeaponsInCombat = get("bLockWeaponsInCombat", lockWeaponsInCombat);
-			logger::info("Settings: equipKeys={} favorites={} recharge={} notify={} lockWeaponsInCombat={} verbose={}", equipKeys, favorites, recharge, notify, lockWeaponsInCombat, verbose);
+			combatPreference = get("bCombatPreference", combatPreference);
+			noBowWithoutPreference = get("bNoBowWithoutPreference", noBowWithoutPreference);
+			logger::info("Settings: equipKeys={} favorites={} recharge={} notify={} lockWeaponsInCombat={} combatPreference={} noBowWithoutPreference={} verbose={}", equipKeys, favorites, recharge, notify, lockWeaponsInCombat, combatPreference, noBowWithoutPreference, verbose);
 		}
 	} g_settings;
 
@@ -545,6 +550,115 @@ namespace
 		}
 		set.insert(a_item);
 		return true;
+	}
+
+	// ---- Combat weapon choice -------------------------------------------------------------------
+	// The combat AI scores every weapon it carries (CombatInventoryItem::CalculateScore) and uses the best
+	// one for melee and for range. Locked and favorite items of a follower win their category; with
+	// bNoBowWithoutPreference a follower given a melee weapon but no bow keeps fighting in melee.
+
+	enum class Kind
+	{
+		kMelee,
+		kRanged,
+		kOther  // shield, torch, one-handed block
+	};
+
+	Kind KindOf(const RE::TESForm* a_form)
+	{
+		const auto weapon = a_form ? a_form->As<RE::TESObjectWEAP>() : nullptr;
+		if (!weapon || weapon->IsStaff()) {
+			return Kind::kOther;
+		}
+		return weapon->IsBow() || weapon->IsCrossbow() ? Kind::kRanged : Kind::kMelee;
+	}
+
+	struct Preference
+	{
+		std::unordered_set<RE::FormID> items;
+		bool                           melee = false;
+		bool                           ranged = false;
+	};
+
+	std::optional<Preference> GetPreference(RE::FormID a_actor)
+	{
+		Preference pref;
+		{
+			std::scoped_lock lock(g_lockLock);
+			if (const auto it = g_locks.find(a_actor); it != g_locks.end()) {
+				for (const auto& l : it->second) {
+					pref.items.insert(l.base);
+				}
+			}
+		}
+		{
+			std::scoped_lock lock(g_lock);
+			if (const auto it = g_favorites.find(a_actor); it != g_favorites.end()) {
+				pref.items.insert(it->second.begin(), it->second.end());
+			}
+		}
+		if (pref.items.empty()) {
+			return std::nullopt;
+		}
+		for (const auto id : pref.items) {
+			const auto kind = KindOf(RE::TESForm::LookupByID(id));
+			pref.melee |= kind == Kind::kMelee;
+			pref.ranged |= kind == Kind::kRanged;
+		}
+		return pref;
+	}
+
+	float AdjustScore(RE::CombatInventoryItem* a_item, RE::CombatController* a_controller, float a_score)
+	{
+		if (!g_settings.combatPreference || !a_item || !a_item->item || !a_controller) {
+			return a_score;
+		}
+		const auto actor = a_controller->attackerHandle.get();
+		if (!actor || actor.get() == RE::PlayerCharacter::GetSingleton() || !actor->IsPlayerTeammate()) {
+			return a_score;
+		}
+		const auto pref = GetPreference(actor->GetFormID());
+		if (!pref) {
+			return a_score;
+		}
+		const auto kind = KindOf(a_item->item);
+		if (pref->items.contains(a_item->item->GetFormID())) {
+			return a_score > 0.0f ? a_score + 100000.0f : a_score;
+		}
+		if ((kind == Kind::kMelee && pref->melee) || (kind == Kind::kRanged && pref->ranged)) {
+			return a_score * 0.01f;  // still usable if the chosen one is gone
+		}
+		if (kind == Kind::kRanged && pref->melee && g_settings.noBowWithoutPreference) {
+			return 0.0f;
+		}
+		return a_score;
+	}
+
+	template <std::size_t N>
+	struct ScoreHook
+	{
+		static float thunk(RE::CombatInventoryItem* a_this, RE::CombatController* a_controller)
+		{
+			return AdjustScore(a_this, a_controller, func(a_this, a_controller));
+		}
+		static inline REL::Relocation<decltype(thunk)> func;
+	};
+
+	template <std::size_t N>
+	void HookScore(const std::array<REL::VariantID, 1>& a_vtable, const char* a_name)
+	{
+		REL::Relocation<std::uintptr_t> vtbl{ a_vtable[0] };
+		ScoreHook<N>::func = vtbl.write_vfunc(0x0C, ScoreHook<N>::thunk);
+		logger::info("Hooked {}::CalculateScore", a_name);
+	}
+
+	void InstallScoreHooks()
+	{
+		HookScore<0>(RE::VTABLE_CombatInventoryItemMelee, "CombatInventoryItemMelee");
+		HookScore<1>(RE::VTABLE_CombatInventoryItemRanged, "CombatInventoryItemRanged");
+		HookScore<2>(RE::VTABLE_CombatInventoryItemShield, "CombatInventoryItemShield");
+		HookScore<3>(RE::VTABLE_CombatInventoryItemOneHandedBlock, "CombatInventoryItemOneHandedBlock");
+		HookScore<4>(RE::VTABLE_CombatInventoryItemTorch, "CombatInventoryItemTorch");
 	}
 
 	// ---- The follower trade menu ------------------------------------------------------------
@@ -1385,7 +1499,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 2, 1, 0 },
+	.Version = REL::Version{ 0, 3, 0, 0 },
 	.Name = "SimpleGearing"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -1394,9 +1508,10 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	logger::info("SimpleGearing 0.2.1 loading (game {}{})", a_skse->RuntimeVersion().string(), REL::Module::IsVR() ? ", VR" : "");
+	logger::info("SimpleGearing 0.3.0 loading (game {}{})", a_skse->RuntimeVersion().string(), REL::Module::IsVR() ? ", VR" : "");
 	g_settings.Load();
 	InstallMainThreadHook();
+	InstallScoreHooks();
 
 	const auto serialization = SKSE::GetSerializationInterface();
 	serialization->SetUniqueID(kSerializationID);

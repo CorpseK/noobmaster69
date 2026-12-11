@@ -10,7 +10,7 @@ Chỉ là một file DLL SKSE, không có ESP. Chạy trên SE, AE và VR (bản
 | E | Activate | Lấy / đưa đồ, như vanilla |
 | Chuột trái / RT | RightEquip (Right Attack/Block) | Mặc vào **tay phải** của follower |
 | Chuột phải / LT | LeftEquip (Left Attack/Block) | Mặc vào **tay trái** của follower |
-| F / Y | YButton (Toggle POV) | Đồ của follower: thêm / bỏ khỏi danh sách ưu tiên của người đó (hiện icon trái tim) |
+| F / Y | YButton (Toggle POV) | Đồ của follower: thêm / bỏ khỏi danh sách ưu tiên của người đó (hiện icon trái tim). Khi đánh nhau, món ưu tiên luôn được chọn |
 | T | ChargeItem | Đồ của follower: mở danh sách soul gem của player (như sạc vanilla), chọn viên để sạc vũ khí |
 | R, Tab, C, Alt | | Giữ nguyên (lấy hết, thoát, xem đồ, chuyển phía) |
 
@@ -21,7 +21,10 @@ Chỉ là một file DLL SKSE, không có ESP. Chạy trên SE, AE và VR (bản
 - Đồ quest của player không đưa bằng click.
 - **Khóa đồ**: món mặc bằng mod được khóa, follower không tự đổi sang đồ "tốt hơn" sau khi đóng menu, đổi cell, load save
   hay cho nghỉ việc. Mod mặc lại nếu game vẫn đổi. Khi đánh nhau, vũ khí/đạn/đuốc nhường AI chọn (ví dụ đổi sang cung),
-  hết trận thì mod trả lại món đã khóa (`bLockWeaponsInCombat=1` để giữ cả khi đánh). Cởi bằng click, hoặc lấy món đó đi, thì hết khóa. Lưu trong co-save.
+  hết trận thì mod trả lại món đã khóa (`bLockWeaponsInCombat=1` để giữ cả khi đánh).
+- **Khi đánh nhau**: AI chấm điểm từng vũ khí để chọn món "mạnh nhất". Mod nâng điểm món đã khóa và món ưu tiên (F) lên
+  cao nhất trong loại của nó (cận chiến / cung), nên AI vẫn chọn cận chiến hay bắn xa theo khoảng cách nhưng dùng đúng món bạn chọn.
+  Follower có vũ khí cận chiến đã chọn mà không có cung nào được chọn thì không đổi sang cung (`bNoBowWithoutPreference`). Cởi bằng click, hoặc lấy món đó đi, thì hết khóa. Lưu trong co-save.
 - Sạc: danh sách soul gem hiện trên thẻ item, chọn viên nào thì dùng viên đó. Soul gem dùng lại được (Azura's Star) không có trong danh sách.
 
 ## Khi nào mod không làm gì
@@ -57,6 +60,7 @@ Bật `bVerboseLog=1` (mặc định trong bản demo), log ở `Documents/My Ga
 - [ ] F trên đồ follower → thông báo "added to ...'s favorites"; F lần nữa → "removed". F phía player vẫn favorite cho player.
 - [ ] T trên vũ khí enchant đã dùng của follower → hiện danh sách soul gem, chọn một viên → mất viên đó, thanh charge tăng.
 - [ ] F → icon trái tim hiện trên đồ follower, còn sau khi đóng mở lại menu.
+- [ ] Khóa kiếm cho follower có cung trong túi, đánh nhau → follower dùng kiếm, không đổi sang cung. Thêm cung vào ưu tiên (F) → bắn xa bằng cung đó, cận chiến bằng kiếm.
 - [ ] Mặc đồ bằng click, đóng mở menu vài lần, đổi cell, cho nghỉ việc → follower vẫn giữ đồ (log `Putting locked ... back on` nếu game đổi).
 - [ ] Follower bật outfit NFF → mod không làm gì (log `outfit managed by NFF`).
 - [ ] Menu tặng quà / vendor / lục rương / cây trồng → không bị ảnh hưởng.
