@@ -1,5 +1,18 @@
 # SpouseOutfits: trang phục + vũ khí cho NPC nữ (bản CHỐT)
 
+## Thay đổi 2026-12-12 (đang làm)
+- **Bỏ khỏi mod** (người dùng quyết): Annekke Crag-Jumper, Muiri, Mirabelle Ervine.
+- **Gộp mod**: `build_spouse_outfits.py --merge` copy đồ (ARMO/ARMA/TXST/KYWD, vũ khí đi kèm bộ đồ, công thức temper)
+  + mesh/texture/BodySlide của các mod trang phục vào **một** `SpouseOutfits.esp` (ESL, master chỉ còn vanilla).
+  Plugin của Heavy Armory / Immersive Weapons / LotD vẫn ngoài (SPID trỏ thẳng). Tắt toàn bộ mod trong separator
+  "NSFW Armory" của MO2 sau khi bản gộp chạy ổn. FormID đổi → dùng cho lần chơi mới. Không còn cần "SpouseOutfits -
+  Clean Plugins" (chỉ copy record cần dùng) và "SpouseOutfits - Texture Optimized" (texture được thu nhỏ lúc copy).
+  Đồ có enchant của mod (Hunting Grounds, Lacey Ranger Bow) mất enchant; ghi trong `merge_report.txt`.
+- **Giày phẳng**: người dùng bỏ Heels Fix (lag, freeze khi nhiều NPC đánh nhau). Mọi bộ mới/thay thế phải giày phẳng
+  (HH_OFFSET/SDTA = 0). Tool in ra món nào có gót (`high heels:` trong report).
+- **Thay toàn bộ đồ Deze** (quá hở, không hợp nhân vật): Dravynea, Avrusa, Ghorza, Sylgja, Hilund, Argis, Brelyna.
+  Ưu tiên ELLE (Ellxe), NSFW vừa phải, hợp lai lịch. Chưa chốt.
+
 Chia bằng **SPID** (`SpouseOutfits_DISTR.ini`, lọc theo base FormID của từng NPC). Bảng dưới là bản chốt cuối cùng;
 lịch sử lựa chọn xem trong git log của file này.
 
@@ -35,7 +48,6 @@ lịch sử lựa chọn xem trong git log của file này.
 | Senna | 000133B7 | **CHỐT: Bisquits Pain Bringer** (111059, contentcat) | NSFW. Dây xích + trang sức vàng; cùng tác giả với Anwen/Orla |
 | Taarie | 000132AB | Obi's Masquerade Outfit 3BA (116474) | **Không dùng mặt nạ** |
 | Dravynea | 0001365F | Deze Clothing – Mage (50446), bộ court wizard/College | |
-| Muiri | 0001406B | Obi's Abyss Armor (2026-11-28) | Skyforge Assassins: váy và bông tai SMP, đã bỏ |
 | Avrusa Sarethi | 00019BFE | Deze Clothing – Alchemist + Crafter boots (50446) | |
 | Ghorza gra-Bagol | 0001339A | Deze Clothing – Blacksmith + Crafter boots (50446) | |
 | Morwen | 018FA9 (Dragonborn.esm) | ELLE Tribal Scout 3BA (95333) | |
@@ -64,7 +76,6 @@ Housecarl: có mod AIO đổi mọi housecarl thành nữ, FormID giữ nguyên.
 | Jenassa | 000B9982 | ELLE Elven Assassin (128383) | Người dùng chọn 2026-11-28 |
 | Mjoll the Lioness | 0001336B | Wayward Knight Set (112793), giáp nặng, bỏ mũ/crest, dùng Skirt không SMP | Guardian Goddess: Skirt SMP, đã bỏ |
 | Uthgerd the Unbroken | 000918E2 | ELLE Knight Winds (89980), màu đen | Áo/găng/giày đổi sang giáp nặng |
-| Annekke Crag-Jumper | 00013666 | Wayward Ranger Armor 3BA, đủ giáp (124246) | |
 | Eola | 0001990F | ELLE Wicked Corruption (108088) | Người dùng chọn 2026-11-28 |
 | Aranea Ienith | 00028AD0 | **Obi's Common Outfit** (110678), bỏ mũ. Bỏ Hood and Steel (2026-11-28): giày nâng 12; đã tắt mod | |
 | Illia | 00048C2F | ELLE Sparrows Mage (96211) | Dremorn Witch: váy SMP, đã bỏ |
@@ -116,7 +127,6 @@ GenderShift bỏ qua NPC unique nên chỉ có 3 cô giáo. Người dùng muố
 |---|---|---|---|
 | Faralda (Destruction) | 0001C197 | ELLE Mageali (147010) | Bỏ Belt (SMP) |
 | Colette Marence (Restoration) | 0001C19A | ELLE Lastriem (166180) | Bỏ Belt, Necklace (SMP) |
-| Mirabelle Ervine (Master Wizard) | 0001C1A0 | Deze Clothing – Master Dress of Restoration + Mage Boots + Restoration Gloves | Dravynea giữ bộ Court |
 
 ## Giáp nặng cho người giỏi Heavy Armor (2026-11-28)
 Lydia, Uthgerd, Rayya mặc đồ nhẹ: `SpouseOutfits.esp` ghi đè ARMO của áo, găng, giày (khóa `heavy` của NPC trong
@@ -151,7 +161,7 @@ Block không cần khiên, nên bỏ khiên. "Longsword" của Immersive Weapons
 Lưu ý: SPID chỉ thêm vào túi; NPC tự chọn theo kỹ năng/AI. "Steel Crossbow" của LotD = "Crossbow" (Dawnguard) trên UESP.
 **Cung cho người không biết phép (2026-11-28):** ai không có phép tấn công (SPLO ở bản thắng cuối, Female AIO thêm phép cho
 nhiều người) thì có cung/nỏ + 30 tên, để không đứng nhìn khi đánh rồng. Người có phép tấn công (Anwen, Orla, Senna, Dravynea,
-Muiri, Avrusa, Valdimar, Eola, Serana, Alessandra, nhóm mage) giữ nguyên. Frea chỉ có phép hồi máu/giáp nên vẫn được cung.
+Avrusa, Valdimar, Eola, Serana, Alessandra, nhóm mage) giữ nguyên. Frea chỉ có phép hồi máu/giáp nên vẫn được cung.
 | Nhân vật | Cung/nỏ |
 |---|---|
 | Taarie, Aduri Sarethi | Elven Bow |
@@ -178,7 +188,6 @@ Muiri, Avrusa, Valdimar, Eola, Serana, Alessandra, nhóm mage) giữ nguyên. Fr
 | Temba Wide-Arm | KoTV Sword (Knight of The Village, cùng mod) + Hunting Bow | cùng mod + vanilla |
 | Sylgja | Nordic War Pick | IW |
 | Avrusa Sarethi | Glass Dagger | vanilla |
-| Muiri | Forsworn Dagger | HA |
 | Camilla Valerius | Imperial Dagger | HA |
 | Ysolda | Iron Shortsword | HA |
 | Taarie | Elven Shortsword | HA |
@@ -205,7 +214,6 @@ Muiri, Avrusa, Valdimar, Eola, Serana, Alessandra, nhóm mage) giữ nguyên. Fr
 | Jenassa | Archery, Light, Block, 1H | Steel Tanto (IW, Akaviri, trung lập) | Chitin Shield (Dragonborn, đồ Dunmer giáp nhẹ) | Springsteel Bow (IW). Lính đánh thuê Dunmer, không dùng đồ Altmer |
 | Mjoll the Lioness | Heavy, **2H**, Archery, Block | Viking Double Axe (IW, người dùng chọn 2026-11-28) | Không (2 tay) | Dwarven Bow (mất Grimsever ở tàn tích Dwemer Mzinchaleft) |
 | Uthgerd the Unbroken | Heavy, **2H** (USSEP: CombatWarrior2H), Archery, Block | Steel Long Mace (HA) | Không (2 tay) | Ancient Nord Bow |
-| Annekke Crag-Jumper | Archery, Light, Block, 1H | Steel War Pick (IW) | Hide Shield | Hunting Bow |
 | Borgakh the Steel Heart | Heavy, 1H, Archery, Sneak | Orcish Saber (IW) | Không (không có Block) | Orsimer Chieftain Bow (IW) |
 | Ugor | Archery, Light, Block, 1H | Orcish Hatchet (HA) | Orcish Shield | Lacey Ranger Bow (cùng mod) |
 | Eola | Destruction, Sneak, Alteration, 1H | Honed Ancient Nord Dagger (HA) | Không | Không |
@@ -214,7 +222,7 @@ Muiri, Avrusa, Valdimar, Eola, Serana, Alessandra, nhóm mage) giữ nguyên. Fr
 | Aranea Ienith | Destruction, Restoration, Alteration, Conjuration | Ebony Dagger (vũ khí phụ) | Không | Không |
 | Illia | Destruction, Restoration, Alteration, Conjuration | Forsworn Dagger (HA, vũ khí phụ; không cho gậy phép) | Không | Không |
 | Adelaisa Vendicci | Enchanting, Restoration, 1H | Steel Cutlass (IW, thuyền trưởng) | Không | Crossbow |
-| Brelyna / Faralda / Colette / Mirabelle | Phép | Steel Dagger (học trò) / Elven Dagger / Silver Dagger (HA) / Imperial Dagger (HA) | Không | Không |
+| Brelyna / Faralda / Colette | Phép | Steel Dagger (học trò) / Elven Dagger / Silver Dagger (HA) | Không | Không |
 Pháp sư (2026-11-28): không gậy phép, không cung (rồng hiếm khi vào tầm phép nên magicka kịp hồi), nhưng có dao găm làm vũ
 khí phụ: level thấp hết magicka thì đấm tay không.
 **Giày cao gót (2026-11-28):** RaceMenu nâng cả người theo `HH_OFFSET`/`SDTA` trong mesh giày. Khi ngồi người dùng dùng

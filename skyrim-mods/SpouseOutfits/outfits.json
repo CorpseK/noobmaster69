@@ -5,6 +5,17 @@
     "_doc": "OBody NG include (npcFormID, ưu tiên cao nhất): chỉ NPC có 'obody_presets' riêng mới được gán. Những người khác dùng config OBody của người dùng (2026-11-28). Thêm khóa 'presets' ở đây nếu muốn gán một nhóm chung cho mọi NPC.",
     "include_file": "SpouseOutfits_OBody.json"
   },
+  "merge": {
+    "_doc": "Cho --merge (tools/outfit_merge.py): copy đồ + asset của mod trang phục vào SpouseOutfits.esp. asset_separator: mọi mod trong separator này của MO2 được copy asset (mesh, texture, BodySlide); thêm mod lẻ vào asset_mods, loại bằng not_asset_mods. keep_external: plugin không gộp (vẫn là master). Texture lớn hơn max_texture (tên có small_texture_words thì max_small_texture) được thu nhỏ bằng --texconv. bodyslide_skip_words: project BodySlide của body khác thì không copy.",
+    "asset_separator": "NSFW Armory",
+    "asset_mods": ["Bodyslide & OutfitStudio Output"],
+    "not_asset_mods": ["SpouseOutfits", "SpouseOutfits - Clean Plugins", "SpouseOutfits Merged"],
+    "keep_external": [],
+    "max_texture": 1024,
+    "max_small_texture": 512,
+    "small_texture_words": ["necklace", "ring", "bracelet", "amulet", "circlet", "jewel", "nails", "emblem", "metalbuckle"],
+    "bodyslide_skip_words": ["BHUNP", "UUNP", "UBE", "HIMBO"]
+  },
   "npcs": [
     {"name": "Anwen", "npc": "Skyrim.esm:013386", "outfit": [
       ["Hezimao42Dress.esp:000801", "Hezimao 42 Dress"], ["Hezimao42Dress.esp:000D6A", "Hezimao 42 Panty"]],
@@ -26,10 +37,6 @@
       ["ralfetas-deze-clothing.esp:000C68", "Court Bodysuit"], ["ralfetas-deze-clothing.esp:000C66", "Court Boots"],
       ["ralfetas-deze-clothing.esp:000C6C", "Court Gloves"]],
       "items": [["Skyrim.esm:0139B6", "Ebony Dagger"]]},
-    {"name": "Muiri", "npc": "Skyrim.esm:01406B", "_note": "Assassins Dress: váy và bông tai là SMP (không có FSMP thì dính xuống sàn), đổi sang Obi's Abyss Armor.", "outfit": [
-      ["Obi's Abyss Armor.esp:000D66", "Abyss Top"], ["Obi's Abyss Armor.esp:000D67", "Abyss Arms"],
-      ["Obi's Abyss Armor.esp:000D65", "Abyss Boots"]],
-      "items": [["PrvtI_HeavyArmory.esp:0147D5", "Forsworn Dagger"]]},
     {"name": "Avrusa Sarethi", "npc": "Skyrim.esm:019BFE", "outfit": [
       ["ralfetas-deze-clothing.esp:000BD4", "Alchemist Apron"], ["ralfetas-deze-clothing.esp:000BD8", "Alchemist Gloves"],
       ["ralfetas-deze-clothing.esp:000BD2", "Crafter Boots"]],
@@ -153,13 +160,6 @@
       "heavy": ["[ELLE] Knight Winds.esp:000D69", "[ELLE] Knight Winds.esp:000D68", "[ELLE] Knight Winds.esp:000D67"],
       "items": [["PrvtI_HeavyArmory.esp:0A512E", "Steel Long Mace"], ["Skyrim.esm:0302CA", "Ancient Nord Bow"],
                 ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
-    {"name": "Annekke Crag-Jumper", "npc": "Skyrim.esm:013666", "outfit": [
-      ["MM2K_Wayward_Ranger.esp:000843", "Armor"], ["MM2K_Wayward_Ranger.esp:000845", "Tassets"],
-      ["MM2K_Wayward_Ranger.esp:000846", "Pauldrons"], ["MM2K_Wayward_Ranger.esp:000847", "Boots"],
-      ["MM2K_Wayward_Ranger.esp:000848", "Gloves"], ["MM2K_Wayward_Ranger.esp:000849", "Pouches"],
-      ["MM2K_Wayward_Ranger.esp:00084A", "Satchel"], ["MM2K_Wayward_Ranger.esp:00084C", "Hood (Lowered)"]],
-      "items": [["Immersive Weapons.esp:010E64", "Steel War Pick"], ["Skyrim.esm:013914", "Hide Shield"],
-                ["Skyrim.esm:013985", "Hunting Bow"], ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
     {"name": "Eola", "npc": "Skyrim.esm:01990F", "outfit": [
       ["[ELLE] Wicked Corruption.esp:000805", "Suit 1"], ["[ELLE] Wicked Corruption.esp:00080B", "Sleeve 1"],
       ["[ELLE] Wicked Corruption.esp:000D83", "Boots 1"]],
@@ -266,10 +266,6 @@
       ["[ELLE] Lastriem.esp:000801", "Boots"], ["[ELLE] Lastriem.esp:000802", "Gloves"],
       ["[ELLE] Lastriem.esp:00080B", "Thighband"]],
       "items": [["PrvtI_HeavyArmory.esp:00EB92", "Silver Dagger"]]},
-    {"name": "Mirabelle Ervine", "npc": "Skyrim.esm:01C1A0", "outfit": [
-      ["ralfetas-deze-clothing.esp:000BE7", "Master Dress of Restoration"], ["ralfetas-deze-clothing.esp:000BEE", "Mage Boots"],
-      ["ralfetas-deze-clothing.esp:000BF2", "Restoration Gloves"]],
-      "items": [["PrvtI_HeavyArmory.esp:01320B", "Imperial Dagger"]]},
     {"name": "Saadia", "npc": "Skyrim.esm:013BA2", "_note": "Dilirogue, bỏ Cape (SMP).", "outfit": [
       ["[ELLE] Dilirogue.esp:000D7D", "Bodysuit"], ["[ELLE] Dilirogue.esp:000D82", "Pants"],
       ["[ELLE] Dilirogue.esp:000D85", "Vest"], ["[ELLE] Dilirogue.esp:000D81", "Harness"],

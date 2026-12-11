@@ -13,6 +13,7 @@ override of those ARMO records (armor type Heavy, keyword ArmorLight -> ArmorHea
 import argparse
 import json
 import os
+import shutil
 import struct
 import sys
 import zlib
@@ -185,10 +186,17 @@ def remap_subs(subs, src_masters, src_plugin, midx):
     return out
 
 
-def build_plugin(outfits, masters, overrides=()):
+def build_plugin(outfits, masters, overrides=(), merged=None, fix_ids=(FIX_MGEF, FIX_SPEL), mapref=None):
     """outfits: list of (edid, [(plugin, local)]); overrides: [(plugin, local, (masters, flags, subs))].
-    Returns plugin bytes."""
+    merged: {type: [record bytes]} copied from outfit mods (--merge); mapref: (plugin, local) -> FormID
+    for outfit pieces (default: plugin must be a master). Returns plugin bytes."""
     midx = {m.lower(): i for i, m in enumerate(masters)}
+    if mapref is None:
+        def mapref(p, local):
+            return (midx[p.lower()] << 24) | local
+    fix_mgef, fix_spel = fix_ids
+    is_merge = bool(merged)
+    n_merged = sum(len(v) for v in (merged or {}).values())
     armo = b""
     for plugin, local, (src_masters, flags, subs) in overrides:
         fid = (midx[plugin.lower()] << 24) | local
@@ -197,7 +205,7 @@ def build_plugin(outfits, masters, overrides=()):
     ids = []
     for i, (edid, pieces) in enumerate(outfits):
         fid = (len(masters) << 24) | (0x800 + i)
-        inam = b"".join(struct.pack("<I", (midx[p.lower()] << 24) | local) for p, local in pieces)
+        inam = b"".join(struct.pack("<I", mapref(p, local)) for p, local in pieces)
         recs += record("OTFT", fid, sub("EDID", zstr(edid)) + sub("INAM", inam))
         ids.append(0x800 + i)
     def group(label, data):
@@ -215,108 +223,36 @@ def build_plugin(outfits, masters, overrides=()):
     struct.pack_into("<i", data, 88, -1)  # second actor value none
     struct.pack_into("<f", data, 104, 1.0)  # skill usage mult
     struct.pack_into("<f", data, 112, 1.0)  # dual casting scale
-    mgef = record("MGEF", own | FIX_MGEF, sub("EDID", zstr("SO_FixOutfitEffect")) + sub("VMAD", vmad)
+    mgef = record("MGEF", own | fix_mgef, sub("EDID", zstr("SO_FixOutfitEffect")) + sub("VMAD", vmad)
                   + sub("FULL", zstr("SpouseOutfits outfit fix")) + sub("DATA", bytes(data)) + sub("SNDD", b"")
                   + sub("DNAM", zstr("")))
     spit = struct.pack("<IIIfIIffI", 0, 0, 4, 0.0, 0, 0, 0.0, 0.0, 0)  # type Ability, constant, self
-    spel = record("SPEL", own | FIX_SPEL, sub("EDID", zstr("SO_FixOutfitAbility")) + sub("OBND", bytes(12))
+    spel = record("SPEL", own | fix_spel, sub("EDID", zstr("SO_FixOutfitAbility")) + sub("OBND", bytes(12))
                   + sub("FULL", zstr("SpouseOutfits outfit fix")) + sub("DESC", zstr("")) + sub("SPIT", spit)
-                  + sub("EFID", struct.pack("<I", own | FIX_MGEF)) + sub("EFIT", struct.pack("<fII", 0.0, 0, 0)))
+                  + sub("EFID", struct.pack("<I", own | fix_mgef)) + sub("EFIT", struct.pack("<fII", 0.0, 0, 0)))
 
-    grup = group("MGEF", mgef) + group("SPEL", spel)
+    merged = merged or {}
     if armo:
-        grup += group("ARMO", armo)
-    grup += group("OTFT", recs)
-    hedr = struct.pack("<fiI", 1.71, len(outfits) + len(overrides) + 2, FIX_SPEL + 1)
+        merged = dict(merged, ARMO=merged.get("ARMO", []) + [armo])
+    grup = b""
+    for t in ("KYWD", "TXST", "MGEF", "SPEL", "STAT", "MISC", "ARMO", "ARMA", "WEAP", "COBJ", "OTFT"):
+        data = {"MGEF": mgef, "SPEL": spel, "OTFT": recs}.get(t) or b"".join(merged.get(t, []))
+        if data:
+            grup += group(t, data)
+    count = len(outfits) + len(overrides) + 2 + n_merged
+    hedr = struct.pack("<fiI", 1.71, count, max(fix_mgef, fix_spel) + 1)
     head = sub("HEDR", hedr) + sub("CNAM", zstr("SpouseOutfits"))
-    head += sub("SNAM", zstr("Outfits for female NPCs, distributed by SpouseOutfits_DISTR.ini (SPID)."))
+    head += sub("SNAM", zstr("Outfits for female NPCs, distributed by SpouseOutfits_DISTR.ini (SPID)."
+                                + (" Outfit mods merged in." if is_merge else "")))
     for m in masters:
         head += sub("MAST", zstr(m)) + sub("DATA", struct.pack("<Q", 0))
     tes4 = record("TES4", 0, head, flags=0x200)  # ESL flag
     return tes4 + grup, ids
 
 
-def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--mo2", required=True)
-    ap.add_argument("--profile", default="Default")
-    ap.add_argument("--data", required=True, help="game Data folder")
-    ap.add_argument("--spec", default=SPEC)
-    ap.add_argument("--out", help="folder for SpouseOutfits.esp and SpouseOutfits_DISTR.ini")
-    ap.add_argument("--check", action="store_true")
-    ap.add_argument("--keep-fix-version", type=int, metavar="N",
-                    help="write this fix version instead of the computed one, so the outfit fix does not run again")
-    a = ap.parse_args()
-
-    spec = json.load(open(a.spec, encoding="utf-8"))
-    paths = find_plugins(a.mo2, a.profile, a.data)
-    index = Index(paths)
-    errors, used = [], set()
-
-    def check(ref, kinds, label, outfit_piece=False):
-        plugin, local = parse_ref(ref)
-        table = index.get(plugin)
-        if local not in table:
-            errors.append(f"{label}: {ref} not defined in {plugin}")
-            return None
-        t, edid, slots = table[local]
-        if t not in kinds:
-            errors.append(f"{label}: {ref} is {t} ({edid}), expected {'/'.join(kinds)}")
-        if outfit_piece and slots & HAIR_SLOTS:
-            errors.append(f"{label}: {ref} ({edid}) uses head/hair slot {sorted(slots & HAIR_SLOTS)}")
-        used.add(plugin.lower())
-        return plugin, local, edid
-
-    outfits, lines, heavy = [], [], {}
-    for npc in spec["npcs"]:
-        name = npc["name"]
-        nref = check(npc["npc"], {"NPC_"}, name)
-        entry = {"name": name, "npc": nref, "outfit": None, "items": [], "obody": npc.get("obody_presets")}
-        for r in npc.get("heavy", []):
-            # make an outfit piece heavy armor (override record in our plugin)
-            if r not in [o[0] for o in npc.get("outfit", [])]:
-                errors.append(f"{name}: heavy piece {r} is not in the outfit")
-            elif r not in heavy:
-                p, l = parse_ref(r)
-                heavy[r] = (p, l, heavy_override(paths[p.lower()], l))
-        if "outfit" in npc:
-            pieces = [check(r, {"ARMO"}, name, True) for r, _ in npc["outfit"]]
-            edid = "SO_" + "".join(c for c in name.title() if c.isalnum()) + "Outfit"
-            outfits.append((edid, [(p, l) for p, l, _ in filter(None, pieces)]))
-            entry["outfit"] = ("new", len(outfits) - 1, edid)
-        elif "outfit_ref" in npc:
-            r = check(npc["outfit_ref"][0], {"OTFT"}, name)
-            if r:
-                entry["outfit"] = ("ref", r)
-        for it in npc.get("items", []):
-            r = check(it[0], {"WEAP", "ARMO", "AMMO"}, name)
-            if r:
-                entry["items"].append((r, it[1], it[2] if len(it) > 2 else 1))
-        lines.append(entry)
-
-    if errors:
-        print("ERRORS:")
-        for e in errors:
-            print("  " + e)
-        sys.exit(1)
-
-    order = load_order(a.mo2, a.profile)
-    out_plugin = spec["plugin"]
-    needed = {p for _, pcs in outfits for p, _ in pcs}
-    for p, _, (src_masters, _, _) in heavy.values():
-        needed |= {p, *src_masters}
-    # one spelling per plugin (case-insensitive)
-    needed = list({m.lower(): m for m in needed}.values())
-    masters = sorted(needed, key=lambda m: order.index(m.lower()) if m.lower() in order else 10_000)
-    missing = [m for m in masters if m.lower() not in order]
-    if missing:
-        print("WARNING: not in load order (plugins.txt): " + ", ".join(missing))
-    # keep the master's own spelling from disk
-    masters = [os.path.basename(paths[m.lower()]) for m in masters]
-    if 0x800 + len(outfits) > FIX_MGEF:
-        raise SystemExit("too many outfits for the fixed FIX_MGEF/FIX_SPEL FormIDs")
-    data, ids = build_plugin(outfits, masters, list(heavy.values()))
-
+def write_outputs(a, spec, paths, outfits, lines, out_plugin, ids, data, masters, n_heavy,
+                  item_ref=lambda p, l: (p, l), fix_spel=FIX_SPEL):
+    """Write the plugin, SPID ini, outfit-fix scripts and OBody include. Returns False with --check."""
     def ref(plugin, local):
         return f"0x{local:X}~{plugin}"
 
@@ -335,17 +271,18 @@ def main():
                 p, l, edid = e["outfit"][1]
                 ini += [f";   {edid} ({p})", f"Outfit = {ref(p, l)}|NONE|{ref(np_, nl)}"]
         for (p, l, edid), label, count in e["items"]:
+            p, l = item_ref(p, l)
             ini += [f";   {label}", f"Item = {ref(p, l)}|NONE|{ref(np_, nl)}|NONE|NONE|{count}"]
         ini.append("")
     targets = ",".join(ref(*e["npc"][:2]) for e in lines if e["outfit"])
     ini += ["; Hidden ability: its script re-applies the outfit once when another mod already changed it (SetOutfit).",
-            f"Spell = {ref(out_plugin, FIX_SPEL)}|NONE|{targets}", ""]
+            f"Spell = {ref(out_plugin, fix_spel)}|NONE|{targets}", ""]
 
     print(f"{len(outfits)} outfits, {sum(len(e['items']) for e in lines)} item lines, "
-          f"{len(heavy)} pieces made heavy, {len(masters)} masters:")
+          f"{n_heavy} pieces made heavy, {len(masters)} masters:")
     print("  " + ", ".join(masters))
     if a.check or not a.out:
-        return
+        return False
     os.makedirs(a.out, exist_ok=True)
     open(os.path.join(a.out, out_plugin), "wb").write(data)
     open(os.path.join(a.out, "SpouseOutfits_DISTR.ini"), "w", encoding="utf-8", newline="\r\n").write("\n".join(ini))
@@ -419,6 +356,235 @@ def main():
         with open(os.path.join(inc, ob["include_file"]), "w", encoding="utf-8") as f:
             json.dump({"npcFormID": table}, f, ensure_ascii=False, indent=2)
         print(f"written OBody include {ob['include_file']}: {sum(len(v) for v in table.values())} NPCs")
+
+    return True
+
+
+def enabled_order(mo2, profile):
+    """Vanilla masters + the plugins enabled in plugins.txt, in load order (lowercase)."""
+    order = [v.lower() for v in VANILLA]
+    for line in open(os.path.join(mo2, "profiles", profile, "plugins.txt"), encoding="utf-8", errors="replace"):
+        line = line.strip()
+        if line.startswith("*"):
+            order.append(line[1:].lower())
+    return order
+
+
+def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
+    """--merge: one plugin with the outfit mods' records copied in, plus their assets (see outfit_merge.py)."""
+    import outfit_merge as om
+    m = spec.get("merge", {})
+    vanilla = {v.lower() for v in VANILLA}
+    keep_ext = {x.lower() for x in m.get("keep_external", [])} | vanilla
+    report = []
+
+    merged = {p.lower() for _, pcs in outfits for p, _ in pcs if p.lower() not in keep_ext}
+    merged |= {e["outfit"][1][0].lower() for e in lines
+               if e["outfit"] and e["outfit"][0] == "ref" and e["outfit"][1][0].lower() not in keep_ext}
+    pl = om.Plugins(paths, enabled_order(a.mo2, a.profile))
+    readers = pl.load(merged)
+    mg = om.Merger(pl, merged, out_plugin, report)
+    try:
+        outfits = list(outfits)
+        for e in lines:  # an outfit record of a merged mod becomes our own outfit with the same pieces
+            if e["outfit"] and e["outfit"][0] == "ref" and e["outfit"][1][0].lower() in merged:
+                p, l, edid = e["outfit"][1]
+                r = pl.records[(p.lower(), l)]
+                inam = r.get("INAM") or b""
+                pieces = [r.owner(x) for x in struct.unpack(f"<{len(inam) // 4}I", inam)]
+                for k in pieces:
+                    t = pl.records.get(k)
+                    if k[0] in merged and (t is None or t.t != "ARMO"):
+                        raise om.MergeError(f"{e['name']}: outfit {edid} holds {t.t if t else '?'} {k[1]:06X}, "
+                                            "only armor pieces can be merged; list the pieces in 'outfit' instead")
+                own = "SO_" + "".join(c for c in e["name"].title() if c.isalnum()) + "Outfit"
+                outfits.append((own, pieces))
+                e["outfit"] = ("new", len(outfits) - 1, own)
+        for edid, pieces in outfits:
+            for p, l in pieces:
+                if p.lower() in merged:
+                    mg.want((p.lower(), l), edid)
+        for e in lines:
+            for (p, l, _), _, _ in e["items"]:
+                if p.lower() in merged:
+                    mg.want((p.lower(), l), e["name"])
+        heavy_keys = set()
+        for npc in spec["npcs"]:
+            for r in npc.get("heavy", []):
+                p, l = parse_ref(r)
+                if p.lower() not in merged:
+                    raise om.MergeError(f"{npc['name']}: heavy piece {r} is not from a merged mod")
+                heavy_keys.add((p.lower(), l))
+        mg.add_tempers()
+        nxt = mg.allocate(0x800 + len(outfits))
+        fix_ids = (nxt, nxt + 1)
+        if fix_ids[1] > 0xFFF:
+            raise om.MergeError(f"{fix_ids[1] - 0x7FF} records: more than an ESL plugin holds (2048 from 0x800)")
+
+        need = mg.external_refs() | {"skyrim.esm"}
+        need |= {p.lower() for _, pcs in outfits for p, _ in pcs if p.lower() not in merged}
+        masters = sorted(need, key=lambda x: order.index(x) if x in order else 10_000)
+        missing = [x for x in masters if x not in paths]
+        if missing:
+            raise om.MergeError("masters not found in MO2/Data: " + ", ".join(missing))
+        masters = [os.path.basename(paths[x]) for x in masters]
+        midx = {x.lower(): i for i, x in enumerate(masters)}
+        groups = mg.build_records(midx, heavy_keys)
+    except om.MergeError as ex:
+        sys.exit(f"merge: {ex}")
+    own = len(masters) << 24
+
+    def mapref(p, l):
+        k = (p.lower(), l)
+        return own | mg.new_ids[k] if k in mg.new_ids else (midx[p.lower()] << 24) | l
+
+    def item_ref(p, l):
+        k = (p.lower(), l)
+        return (out_plugin, mg.new_ids[k]) if k in mg.new_ids else (p, l)
+
+    data, ids = build_plugin(outfits, masters, (), groups, fix_ids, mapref)
+    counts = {t: len(v) for t, v in groups.items()}
+    print(f"merged {len(merged)} plugin(s): " + ", ".join(sorted(pl.names.get(x, x) for x in merged)))
+    extra = sorted(set(readers) - merged)
+    if extra:
+        print("  overrides read from: " + ", ".join(pl.names.get(x, x) for x in extra))
+    print(f"copied records: {counts}, outfits {len(outfits)}, last FormID {fix_ids[1]:03X} (ESL limit FFF)")
+
+    vfs = om.VFS(a.mo2, a.profile)
+    asset_mods = set(m.get("asset_mods", []))
+    if m.get("asset_separator"):
+        asset_mods |= set(vfs.separator_mods(m["asset_separator"]))
+    asset_mods -= set(m.get("not_asset_mods", []))
+    meshes, textures = mg.asset_paths()
+    files = om.collect_assets(vfs, meshes, textures, asset_mods, report)
+    size = sum(f[1][2] & 0x3FFFFFFF if isinstance(f, tuple) else os.path.getsize(f) for f, _ in files.values())
+    print(f"assets: {len(files)} file(s), {size / 2**20:.0f} MB before texture shrinking")
+
+    heels = om.outfit_heels(mg, vfs, outfits)
+    for o, piece, h in heels:
+        report.append(f"high heels: {o} {piece} lifts {h:.1f} (wants Heels Fix / RaceMenu HH)")
+    print(f"{len(heels)} outfit piece(s) with high heels" + "".join(f"\n  {o}: {pc} {h:.1f}" for o, pc, h in heels))
+
+    ok = write_outputs(a, spec, paths, outfits, lines, out_plugin, ids, data, masters, len(heavy_keys),
+                       item_ref, fix_ids[1])
+    if ok:
+        out_real = os.path.realpath(a.out)
+        for rel, (src, inside) in sorted(files.items()):
+            dst = os.path.join(a.out, inside)
+            if isinstance(src, tuple):  # packed in a .bsa
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                with open(dst, "wb") as f:
+                    f.write(vfs.read(src))
+                continue
+            if os.path.realpath(src) == os.path.realpath(dst):
+                continue
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copy2(src, dst)
+        print(f"copied {len(files)} asset file(s) to {a.out}")
+        if any(os.path.realpath(d) == out_real for _, d in vfs.mods if _ in asset_mods):
+            print("WARNING: --out is one of the asset mods")
+        n = om.copy_bodyslide(vfs, asset_mods, a.out, m.get("bodyslide_skip_words", []))
+        print(f"copied {n} BodySlide file(s) (CalienteTools)")
+        if a.texconv:
+            done = om.shrink_textures(files, a.out, a.texconv, m.get("max_texture", 1024),
+                                      m.get("max_small_texture", 512), m.get("small_texture_words", []), report)
+            print(f"shrunk {done} texture(s)")
+        with open(os.path.join(a.out, "merge_report.txt"), "w", encoding="utf-8") as f:
+            f.write("\n".join(report) + "\n")
+    print(f"{len(report)} note(s)" + (" (merge_report.txt)" if ok else ":"))
+    if not ok:
+        for line in report:
+            print("  " + line)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--mo2", required=True)
+    ap.add_argument("--profile", default="Default")
+    ap.add_argument("--data", required=True, help="game Data folder")
+    ap.add_argument("--spec", default=SPEC)
+    ap.add_argument("--out", help="folder for SpouseOutfits.esp and SpouseOutfits_DISTR.ini")
+    ap.add_argument("--check", action="store_true")
+    ap.add_argument("--merge", action="store_true",
+                    help="copy the outfit mods' records and assets into the output (one plugin, outfit mods can be "
+                         "disabled); see outfit_merge.py and the 'merge' block of outfits.json")
+    ap.add_argument("--texconv", help="texconv.exe: with --merge, shrink copied textures (merge.max_texture)")
+    ap.add_argument("--keep-fix-version", type=int, metavar="N",
+                    help="write this fix version instead of the computed one, so the outfit fix does not run again")
+    a = ap.parse_args()
+
+    spec = json.load(open(a.spec, encoding="utf-8"))
+    paths = find_plugins(a.mo2, a.profile, a.data)
+    index = Index(paths)
+    errors, used = [], set()
+
+    def check(ref, kinds, label, outfit_piece=False):
+        plugin, local = parse_ref(ref)
+        table = index.get(plugin)
+        if local not in table:
+            errors.append(f"{label}: {ref} not defined in {plugin}")
+            return None
+        t, edid, slots = table[local]
+        if t not in kinds:
+            errors.append(f"{label}: {ref} is {t} ({edid}), expected {'/'.join(kinds)}")
+        if outfit_piece and slots & HAIR_SLOTS:
+            errors.append(f"{label}: {ref} ({edid}) uses head/hair slot {sorted(slots & HAIR_SLOTS)}")
+        used.add(plugin.lower())
+        return plugin, local, edid
+
+    outfits, lines, heavy = [], [], {}
+    for npc in spec["npcs"]:
+        name = npc["name"]
+        nref = check(npc["npc"], {"NPC_"}, name)
+        entry = {"name": name, "npc": nref, "outfit": None, "items": [], "obody": npc.get("obody_presets")}
+        for r in npc.get("heavy", []):
+            # make an outfit piece heavy armor (override record in our plugin)
+            if r not in [o[0] for o in npc.get("outfit", [])]:
+                errors.append(f"{name}: heavy piece {r} is not in the outfit")
+            elif r not in heavy:
+                p, l = parse_ref(r)
+                heavy[r] = (p, l, heavy_override(paths[p.lower()], l))
+        if "outfit" in npc:
+            pieces = [check(r, {"ARMO"}, name, True) for r, _ in npc["outfit"]]
+            edid = "SO_" + "".join(c for c in name.title() if c.isalnum()) + "Outfit"
+            outfits.append((edid, [(p, l) for p, l, _ in filter(None, pieces)]))
+            entry["outfit"] = ("new", len(outfits) - 1, edid)
+        elif "outfit_ref" in npc:
+            r = check(npc["outfit_ref"][0], {"OTFT"}, name)
+            if r:
+                entry["outfit"] = ("ref", r)
+        for it in npc.get("items", []):
+            r = check(it[0], {"WEAP", "ARMO", "AMMO"}, name)
+            if r:
+                entry["items"].append((r, it[1], it[2] if len(it) > 2 else 1))
+        lines.append(entry)
+
+    if errors:
+        print("ERRORS:")
+        for e in errors:
+            print("  " + e)
+        sys.exit(1)
+
+    order = load_order(a.mo2, a.profile)
+    out_plugin = spec["plugin"]
+    if a.merge:
+        return main_merge(a, spec, paths, index, outfits, lines, order, out_plugin)
+    needed = {p for _, pcs in outfits for p, _ in pcs}
+    for p, _, (src_masters, _, _) in heavy.values():
+        needed |= {p, *src_masters}
+    # one spelling per plugin (case-insensitive)
+    needed = list({m.lower(): m for m in needed}.values())
+    masters = sorted(needed, key=lambda m: order.index(m.lower()) if m.lower() in order else 10_000)
+    missing = [m for m in masters if m.lower() not in order]
+    if missing:
+        print("WARNING: not in load order (plugins.txt): " + ", ".join(missing))
+    # keep the master's own spelling from disk
+    masters = [os.path.basename(paths[m.lower()]) for m in masters]
+    if 0x800 + len(outfits) > FIX_MGEF:
+        raise SystemExit("too many outfits for the fixed FIX_MGEF/FIX_SPEL FormIDs")
+    data, ids = build_plugin(outfits, masters, list(heavy.values()))
+
+    write_outputs(a, spec, paths, outfits, lines, out_plugin, ids, data, masters, len(heavy))
 
 
 if __name__ == "__main__":

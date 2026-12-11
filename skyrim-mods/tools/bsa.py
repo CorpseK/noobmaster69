@@ -117,4 +117,5 @@ def main():
             print('extracted', full)
 
 
-main()
+if __name__ == "__main__":
+    main()
