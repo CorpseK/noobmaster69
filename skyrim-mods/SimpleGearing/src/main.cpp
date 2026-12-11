@@ -575,7 +575,8 @@ namespace
 
 	struct Preference
 	{
-		std::unordered_set<RE::FormID> items;
+		std::unordered_set<RE::FormID> locked;     // equipped with a mouse click: first choice
+		std::unordered_set<RE::FormID> favorites;  // F list: "allowed gear", second choice
 		bool                           melee = false;
 		bool                           ranged = false;
 	};
@@ -587,30 +588,35 @@ namespace
 			std::scoped_lock lock(g_lockLock);
 			if (const auto it = g_locks.find(a_actor); it != g_locks.end()) {
 				for (const auto& l : it->second) {
-					pref.items.insert(l.base);
+					pref.locked.insert(l.base);
 				}
 			}
 		}
 		{
 			std::scoped_lock lock(g_lock);
 			if (const auto it = g_favorites.find(a_actor); it != g_favorites.end()) {
-				pref.items.insert(it->second.begin(), it->second.end());
+				pref.favorites.insert(it->second.begin(), it->second.end());
 			}
 		}
-		if (pref.items.empty()) {
+		if (pref.locked.empty() && pref.favorites.empty()) {
 			return std::nullopt;
 		}
-		for (const auto id : pref.items) {
-			const auto kind = KindOf(RE::TESForm::LookupByID(id));
-			pref.melee |= kind == Kind::kMelee;
-			pref.ranged |= kind == Kind::kRanged;
+		for (const auto* set : { &pref.locked, &pref.favorites }) {
+			for (const auto id : *set) {
+				const auto kind = KindOf(RE::TESForm::LookupByID(id));
+				pref.melee |= kind == Kind::kMelee;
+				pref.ranged |= kind == Kind::kRanged;
+			}
 		}
 		return pref;
 	}
 
+	// Priority: locked (mouse-equipped) > favorites > anything else in the bag. Other gear keeps a small score,
+	// so it is still used when nothing chosen fits: e.g. no bow chosen, the target is far, and the follower has
+	// no ranged spell or no magicka left (spells are scored separately and win over a demoted bow).
 	float AdjustScore(RE::CombatInventoryItem* a_item, RE::CombatController* a_controller, float a_score)
 	{
-		if (!g_settings.combatPreference || !a_item || !a_item->item || !a_controller) {
+		if (!g_settings.combatPreference || !a_item || !a_item->item || !a_controller || a_score <= 0.0f) {
 			return a_score;
 		}
 		const auto actor = a_controller->attackerHandle.get();
@@ -621,15 +627,16 @@ namespace
 		if (!pref) {
 			return a_score;
 		}
+		const auto id = a_item->item->GetFormID();
+		if (pref->locked.contains(id)) {
+			return a_score + 200000.0f;
+		}
+		if (pref->favorites.contains(id)) {
+			return a_score + 100000.0f;
+		}
 		const auto kind = KindOf(a_item->item);
-		if (pref->items.contains(a_item->item->GetFormID())) {
-			return a_score > 0.0f ? a_score + 100000.0f : a_score;
-		}
-		if ((kind == Kind::kMelee && pref->melee) || (kind == Kind::kRanged && pref->ranged)) {
-			return a_score * 0.01f;  // still usable if the chosen one is gone
-		}
-		if (kind == Kind::kRanged && pref->melee && g_settings.noBowWithoutPreference) {
-			return 0.0f;
+		if ((kind == Kind::kMelee && pref->melee) || (kind == Kind::kRanged && (pref->ranged || g_settings.noBowWithoutPreference && pref->melee))) {
+			return a_score * 0.01f;
 		}
 		return a_score;
 	}

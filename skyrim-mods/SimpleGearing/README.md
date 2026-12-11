@@ -24,7 +24,8 @@ Chỉ là một file DLL SKSE, không có ESP. Chạy trên SE, AE và VR (bản
   hết trận thì mod trả lại món đã khóa (`bLockWeaponsInCombat=1` để giữ cả khi đánh).
 - **Khi đánh nhau**: AI chấm điểm từng vũ khí để chọn món "mạnh nhất". Mod nâng điểm món đã khóa và món ưu tiên (F) lên
   cao nhất trong loại của nó (cận chiến / cung), nên AI vẫn chọn cận chiến hay bắn xa theo khoảng cách nhưng dùng đúng món bạn chọn.
-  Follower có vũ khí cận chiến đã chọn mà không có cung nào được chọn thì không đổi sang cung (`bNoBowWithoutPreference`). Cởi bằng click, hoặc lấy món đó đi, thì hết khóa. Lưu trong co-save.
+  Thứ tự: món mặc bằng click > món ưu tiên (F, "đồ được phép dùng") > đồ khác trong túi. Đồ trong túi chỉ được dùng khi không có
+  món được chọn nào hợp, ví dụ cần đánh xa mà không có cung được chọn, và follower không có phép tầm xa hoặc hết magicka. Cởi bằng click, hoặc lấy món đó đi, thì hết khóa. Lưu trong co-save.
 - Sạc: danh sách soul gem hiện trên thẻ item, chọn viên nào thì dùng viên đó. Soul gem dùng lại được (Azura's Star) không có trong danh sách.
 
 ## Khi nào mod không làm gì
