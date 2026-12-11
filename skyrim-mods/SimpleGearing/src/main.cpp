@@ -266,7 +266,7 @@ namespace
 		SKSE::GetTaskInterface()->AddUITask([handle]() {
 			const auto owner = handle.get();
 			const auto menu = RE::UI::GetSingleton()->GetMenu<RE::ContainerMenu>();
-			const auto list = menu ? menu->GetItemList() : nullptr;
+			const auto list = menu ? menu->GetRuntimeData().itemList : nullptr;
 			if (owner && list) {
 				list->Update(owner.get());
 			}
@@ -318,7 +318,7 @@ namespace
 	{
 		const auto actor = CurrentFollower();
 		const auto menu = RE::UI::GetSingleton()->GetMenu<RE::ContainerMenu>();
-		const auto list = menu ? menu->GetItemList() : nullptr;
+		const auto list = menu ? menu->GetRuntimeData().itemList : nullptr;
 		const auto item = list ? list->GetSelectedItem() : nullptr;
 		const auto entry = item ? item->data.objDesc : nullptr;
 		if (!actor || !entry || !entry->GetObject()) {
