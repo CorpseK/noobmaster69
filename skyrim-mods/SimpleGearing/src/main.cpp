@@ -65,6 +65,7 @@ namespace
 		bool favorites = true;
 		bool recharge = true;
 		bool notify = true;
+		bool lockWeaponsInCombat = false;
 
 		void Load()
 		{
@@ -77,7 +78,8 @@ namespace
 			favorites = get("bFavorites", favorites);
 			recharge = get("bRecharge", recharge);
 			notify = get("bNotify", notify);
-			logger::info("Settings: equipKeys={} favorites={} recharge={} notify={} verbose={}", equipKeys, favorites, recharge, notify, verbose);
+			lockWeaponsInCombat = get("bLockWeaponsInCombat", lockWeaponsInCombat);
+			logger::info("Settings: equipKeys={} favorites={} recharge={} notify={} lockWeaponsInCombat={} verbose={}", equipKeys, favorites, recharge, notify, lockWeaponsInCombat, verbose);
 		}
 	} g_settings;
 
@@ -414,6 +416,17 @@ namespace
 		return entry && entry->IsWorn();
 	}
 
+	// Weapons, ammo and torches: the combat AI picks between melee and bow, so these locks wait for combat to end.
+	bool IsHandGear(const RE::TESForm* a_form)
+	{
+		return a_form && (a_form->IsWeapon() || a_form->IsAmmo() || IsTorch(a_form));
+	}
+
+	bool WaitsForCombat(RE::Actor* a_actor, const RE::TESForm* a_form)
+	{
+		return !g_settings.lockWeaponsInCombat && IsHandGear(a_form) && a_actor->IsInCombat();
+	}
+
 	// Main thread: put locked gear back on.
 	void EnforceLocks(RE::Actor* a_actor)
 	{
@@ -447,6 +460,10 @@ namespace
 			if (IsWornBy(a_actor, object, l.hand)) {
 				continue;
 			}
+			if (WaitsForCombat(a_actor, object)) {
+				Verbose("{} is fighting: {} stays as the AI chose until combat ends", Describe(a_actor), Describe(object));
+				continue;
+			}
 			RE::ExtraDataList* xList = nullptr;
 			if (entry->extraLists) {
 				for (const auto x : *entry->extraLists) {
@@ -459,7 +476,7 @@ namespace
 			const auto count = object->IsAmmo() ? entry->countDelta : 1;
 			logger::info("Putting locked {} back on {}", Describe(object), Describe(a_actor));
 			MarkOwn(a_actor->GetFormID());
-			equipMgr->EquipObject(a_actor, object, xList, count, HandSlot(object, l.hand), false, true, false, false);
+			equipMgr->EquipObject(a_actor, object, xList, count, HandSlot(object, l.hand), false, !IsHandGear(object) || g_settings.lockWeaponsInCombat, false, false);
 		}
 	}
 
@@ -611,7 +628,7 @@ namespace
 				Verbose("Equip {} on {} (hand {})", Describe(object), Describe(follower), a_hand);
 				AddLock(follower, object, a_hand);
 				MarkOwn(follower->GetFormID());
-				equipMgr->EquipObject(follower, object, xList, count, slot, false, true, true, false);
+				equipMgr->EquipObject(follower, object, xList, count, slot, false, !IsHandGear(object) || g_settings.lockWeaponsInCombat, true, false);
 			}
 			RefreshMenu(follower);
 			return;
@@ -633,7 +650,7 @@ namespace
 		const auto given = FindGivenCopy(follower, object, sig);
 		AddLock(follower, object, a_hand);
 		MarkOwn(follower->GetFormID());
-		equipMgr->EquipObject(follower, object, given, count, slot, false, true, true, false);
+		equipMgr->EquipObject(follower, object, given, count, slot, false, !IsHandGear(object) || g_settings.lockWeaponsInCombat, true, false);
 		RefreshMenu(player);
 	}
 
@@ -1188,6 +1205,26 @@ namespace
 		}
 	};
 
+	// Combat over -> the locked weapon goes back in hand.
+	class CombatSink : public RE::BSTEventSink<RE::TESCombatEvent>
+	{
+	public:
+		static CombatSink* GetSingleton()
+		{
+			static CombatSink singleton;
+			return &singleton;
+		}
+
+		RE::BSEventNotifyControl ProcessEvent(const RE::TESCombatEvent* a_event, RE::BSTEventSource<RE::TESCombatEvent>*) override
+		{
+			if (a_event && a_event->actor && a_event->newState.get() == RE::ACTOR_COMBAT_STATE::kNone) {
+				const auto id = a_event->actor->GetFormID();
+				QueueMain([id]() { ScheduleCheck(id, 2000ms); });
+			}
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
+
 	class LoadedSink : public RE::BSTEventSink<RE::TESObjectLoadedEvent>
 	{
 	public:
@@ -1339,6 +1376,7 @@ namespace
 			LookupOtherMods();
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESEquipEvent>(EquipSink::GetSingleton());
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESObjectLoadedEvent>(LoadedSink::GetSingleton());
+			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESCombatEvent>(CombatSink::GetSingleton());
 			RE::UI::GetSingleton()->AddEventSink<RE::MenuOpenCloseEvent>(MenuSink::GetSingleton());
 			RE::BSInputDeviceManager::GetSingleton()->AddEventSink<RE::InputEvent*>(InputSink::GetSingleton());
 			logger::info("Event sinks registered");
@@ -1347,7 +1385,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 2, 0, 0 },
+	.Version = REL::Version{ 0, 2, 1, 0 },
 	.Name = "SimpleGearing"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -1356,7 +1394,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	logger::info("SimpleGearing 0.2.0 loading (game {}{})", a_skse->RuntimeVersion().string(), REL::Module::IsVR() ? ", VR" : "");
+	logger::info("SimpleGearing 0.2.1 loading (game {}{})", a_skse->RuntimeVersion().string(), REL::Module::IsVR() ? ", VR" : "");
 	g_settings.Load();
 	InstallMainThreadHook();
 

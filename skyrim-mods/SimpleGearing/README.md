@@ -20,7 +20,8 @@ Chỉ là một file DLL SKSE, không có ESP. Chạy trên SE, AE và VR (bản
 - Đồ không mặc được (potion, sách...) thì click không làm gì, đưa / lấy bằng E.
 - Đồ quest của player không đưa bằng click.
 - **Khóa đồ**: món mặc bằng mod được khóa, follower không tự đổi sang đồ "tốt hơn" sau khi đóng menu, đổi cell, load save
-  hay cho nghỉ việc. Mod mặc lại nếu game vẫn đổi. Cởi bằng click, hoặc lấy món đó đi, thì hết khóa. Lưu trong co-save.
+  hay cho nghỉ việc. Mod mặc lại nếu game vẫn đổi. Khi đánh nhau, vũ khí/đạn/đuốc nhường AI chọn (ví dụ đổi sang cung),
+  hết trận thì mod trả lại món đã khóa (`bLockWeaponsInCombat=1` để giữ cả khi đánh). Cởi bằng click, hoặc lấy món đó đi, thì hết khóa. Lưu trong co-save.
 - Sạc: danh sách soul gem hiện trên thẻ item, chọn viên nào thì dùng viên đó. Soul gem dùng lại được (Azura's Star) không có trong danh sách.
 
 ## Khi nào mod không làm gì
