@@ -10,8 +10,8 @@ Chỉ là một file DLL SKSE, không có ESP. Chạy trên SE, AE và VR (bản
 | E | Activate | Lấy / đưa đồ, như vanilla |
 | Chuột trái / RT | RightEquip (Right Attack/Block) | Mặc vào **tay phải** của follower |
 | Chuột phải / LT | LeftEquip (Left Attack/Block) | Mặc vào **tay trái** của follower |
-| F / Y | YButton (Toggle POV) | Đồ của follower: thêm / bỏ khỏi danh sách ưu tiên của người đó |
-| T | ChargeItem | Đồ của follower: sạc vũ khí enchant bằng soul gem của player |
+| F / Y | YButton (Toggle POV) | Đồ của follower: thêm / bỏ khỏi danh sách ưu tiên của người đó (hiện icon trái tim) |
+| T | ChargeItem | Đồ của follower: mở danh sách soul gem của player (như sạc vanilla), chọn viên để sạc vũ khí |
 | R, Tab, C, Alt | | Giữ nguyên (lấy hết, thoát, xem đồ, chuyển phía) |
 
 - Click vào **đồ của follower**: mặc, hoặc cởi nếu đang mặc.
@@ -19,7 +19,9 @@ Chỉ là một file DLL SKSE, không có ESP. Chạy trên SE, AE và VR (bản
 - Áo giáp, đạn, vũ khí hai tay: tay nào cũng được, món đồ tự quyết chỗ mặc. Đuốc luôn ở tay trái.
 - Đồ không mặc được (potion, sách...) thì click không làm gì, đưa / lấy bằng E.
 - Đồ quest của player không đưa bằng click.
-- Sạc: chọn soul gem nhỏ nhất đủ sạc đầy, không có thì dùng viên lớn nhất. Bỏ qua soul gem dùng lại được (Azura's Star).
+- **Khóa đồ**: món mặc bằng mod được khóa, follower không tự đổi sang đồ "tốt hơn" sau khi đóng menu, đổi cell, load save
+  hay cho nghỉ việc. Mod mặc lại nếu game vẫn đổi. Cởi bằng click, hoặc lấy món đó đi, thì hết khóa. Lưu trong co-save.
+- Sạc: danh sách soul gem hiện trên thẻ item, chọn viên nào thì dùng viên đó. Soul gem dùng lại được (Azura's Star) không có trong danh sách.
 
 ## Khi nào mod không làm gì
 
@@ -52,7 +54,9 @@ Bật `bVerboseLog=1` (mặc định trong bản demo), log ở `Documents/My Ga
 - [ ] Phía player, click vào áo giáp / vũ khí enchant → sang túi follower và follower mặc đúng bản đó.
 - [ ] E vẫn lấy / đưa như cũ, chuyển phía bằng Alt vẫn chạy, click vào tab / danh mục / thanh cuộn không bị ảnh hưởng.
 - [ ] F trên đồ follower → thông báo "added to ...'s favorites"; F lần nữa → "removed". F phía player vẫn favorite cho player.
-- [ ] T trên vũ khí enchant đã dùng của follower → mất 1 soul gem, vũ khí đầy lại.
+- [ ] T trên vũ khí enchant đã dùng của follower → hiện danh sách soul gem, chọn một viên → mất viên đó, thanh charge tăng.
+- [ ] F → icon trái tim hiện trên đồ follower, còn sau khi đóng mở lại menu.
+- [ ] Mặc đồ bằng click, đóng mở menu vài lần, đổi cell, cho nghỉ việc → follower vẫn giữ đồ (log `Putting locked ... back on` nếu game đổi).
 - [ ] Follower bật outfit NFF → mod không làm gì (log `outfit managed by NFF`).
 - [ ] Menu tặng quà / vendor / lục rương / cây trồng → không bị ảnh hưởng.
 - [ ] Save, load: danh sách ưu tiên vẫn còn (log `Loaded favorites for N follower(s)`).

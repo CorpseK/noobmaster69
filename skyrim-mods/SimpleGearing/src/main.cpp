@@ -6,10 +6,12 @@
 //       * follower's item: equip it, or take it off if it is already worn
 //       * player's item:   give it to the follower and equip it at once
 //   - Take / give stays on Activate (E), unchanged.
+//   - Gear equipped this way is locked: the follower keeps it (no AI swap to "better" gear) after
+//     the menu closes, after cell changes and after dismissal, until you take it off or away.
 //   - Favorite key (YButton, F by default) on the follower's item: add / remove it from that
-//     follower's favorites list (kept in the SKSE co-save).
-//   - Charge key (ChargeItem, T by default) on the follower's enchanted weapon: recharge it with
-//     one of the player's filled soul gems.
+//     follower's favorites list (heart icon in the list, kept in the SKSE co-save).
+//   - Charge key (ChargeItem, T by default) on the follower's enchanted weapon: the item card shows
+//     the player's filled soul gems like the vanilla charge list; pick one to recharge.
 //
 // Only in the container menu in NPC mode (the follower trade menu) with a player teammate.
 // Never in gift menus (gifts, CC planters, quest "give an item"), barter menus (vendors),
@@ -27,6 +29,8 @@
 #include <spdlog/sinks/basic_file_sink.h>
 
 #include <algorithm>
+#include <chrono>
+#include <functional>
 #include <cmath>
 #include <filesystem>
 #include <format>
@@ -49,6 +53,7 @@ namespace
 
 	constexpr std::uint32_t kSerializationID = 'SGEA';
 	constexpr std::uint32_t kRecordFavorites = 'FAVS';
+	constexpr std::uint32_t kRecordLocks = 'LOCK';
 	constexpr std::uint32_t kRecordVersion = 1;
 
 	// ---- Settings ---------------------------------------------------------------------------
@@ -273,6 +278,239 @@ namespace
 		});
 	}
 
+	// ---- Main-thread work ---------------------------------------------------------------------
+
+	using Clock = std::chrono::steady_clock;
+
+	std::mutex                         g_queueLock;
+	std::vector<std::function<void()>> g_queue;
+
+	void QueueMain(std::function<void()> a_fn)
+	{
+		std::scoped_lock lock(g_queueLock);
+		g_queue.push_back(std::move(a_fn));
+	}
+
+	// ---- Locked gear ------------------------------------------------------------------------
+	// What the player equipped on a follower with Simple Gearing. Equipped with "prevent removal"
+	// (Papyrus EquipItem abPreventRemoval), and put back if the AI or the engine swaps it anyway.
+
+	struct Lock
+	{
+		RE::FormID base = 0;
+		int        hand = -1;  // 0 right, 1 left, -1 the item decides
+	};
+
+	std::mutex                                                 g_lockLock;
+	std::unordered_map<RE::FormID, std::vector<Lock>>          g_locks;     // actor -> locked items
+	std::unordered_map<RE::FormID, Clock::time_point>          g_checkAt;   // actor -> when to verify
+	std::unordered_map<RE::FormID, Clock::time_point>          g_ownUntil;  // actor -> ignore equip events until
+
+	bool IsTwoHanded(const RE::TESForm* a_form)
+	{
+		const auto weapon = a_form ? a_form->As<RE::TESObjectWEAP>() : nullptr;
+		return weapon && (weapon->IsTwoHandedSword() || weapon->IsTwoHandedAxe() || weapon->IsBow() || weapon->IsCrossbow());
+	}
+
+	// Hands an item takes: bit 0 right, bit 1 left.
+	int HandsOf(const RE::TESForm* a_form, int a_hand)
+	{
+		if (!a_form) {
+			return 0;
+		}
+		if (IsTorch(a_form)) {
+			return 2;
+		}
+		if (const auto armor = a_form->As<RE::TESObjectARMO>()) {
+			return armor->IsShield() ? 2 : 0;
+		}
+		if (a_form->IsWeapon()) {
+			return IsTwoHanded(a_form) ? 3 : (a_hand == 1 ? 2 : 1);
+		}
+		return 0;
+	}
+
+	bool Conflicts(const RE::TESForm* a_a, int a_handA, const RE::TESForm* a_b, int a_handB)
+	{
+		if (!a_a || !a_b) {
+			return false;
+		}
+		if (a_a == a_b) {
+			return true;
+		}
+		if (HandsOf(a_a, a_handA) & HandsOf(a_b, a_handB)) {
+			return true;
+		}
+		if (a_a->IsAmmo() && a_b->IsAmmo()) {
+			return true;
+		}
+		const auto armorA = a_a->As<RE::TESObjectARMO>();
+		const auto armorB = a_b->As<RE::TESObjectARMO>();
+		return armorA && armorB && (armorA->GetSlotMask().underlying() & armorB->GetSlotMask().underlying()) != 0;
+	}
+
+	void AddLock(RE::Actor* a_actor, RE::TESBoundObject* a_object, int a_hand)
+	{
+		int hand = -1;
+		if (IsTorch(a_object)) {
+			hand = 1;
+		} else if (a_object->IsWeapon() && !IsTwoHanded(a_object)) {
+			hand = a_hand == 1 ? 1 : 0;
+		}
+		std::scoped_lock lock(g_lockLock);
+		auto&            list = g_locks[a_actor->GetFormID()];
+		std::erase_if(list, [&](const Lock& l) {
+			return Conflicts(a_object, hand, RE::TESForm::LookupByID(l.base), l.hand);
+		});
+		list.push_back({ a_object->GetFormID(), hand });
+	}
+
+	void RemoveLock(RE::Actor* a_actor, RE::TESBoundObject* a_object)
+	{
+		std::scoped_lock lock(g_lockLock);
+		const auto       it = g_locks.find(a_actor->GetFormID());
+		if (it != g_locks.end()) {
+			std::erase_if(it->second, [&](const Lock& l) { return l.base == a_object->GetFormID(); });
+			if (it->second.empty()) {
+				g_locks.erase(it);
+			}
+		}
+	}
+
+	bool HasLocks(RE::FormID a_actor)
+	{
+		std::scoped_lock lock(g_lockLock);
+		return g_locks.contains(a_actor);
+	}
+
+	void MarkOwn(RE::FormID a_actor)
+	{
+		std::scoped_lock lock(g_lockLock);
+		g_ownUntil[a_actor] = Clock::now() + 750ms;
+	}
+
+	void ScheduleCheck(RE::FormID a_actor, std::chrono::milliseconds a_delay)
+	{
+		std::scoped_lock lock(g_lockLock);
+		if (!g_locks.contains(a_actor)) {
+			return;
+		}
+		const auto when = Clock::now() + a_delay;
+		auto [it, added] = g_checkAt.try_emplace(a_actor, when);
+		if (!added && it->second > when) {
+			it->second = when;
+		}
+	}
+
+	bool IsWornBy(RE::Actor* a_actor, RE::TESBoundObject* a_object, int a_hand)
+	{
+		if (a_object->IsWeapon() || IsTorch(a_object)) {
+			if (IsTwoHanded(a_object)) {
+				return a_actor->GetEquippedObject(false) == a_object;
+			}
+			return a_actor->GetEquippedObject(a_hand == 1) == a_object;
+		}
+		const auto entry = FindEntry(a_actor, a_object);
+		return entry && entry->IsWorn();
+	}
+
+	// Main thread: put locked gear back on.
+	void EnforceLocks(RE::Actor* a_actor)
+	{
+		if (!a_actor || !a_actor->Is3DLoaded()) {
+			return;
+		}
+		if (const auto why = SkipReason(a_actor); !why.empty() && why != "not a follower") {
+			Verbose("Locks of {}: skipped ({})", Describe(a_actor), why);
+			return;
+		}
+		std::vector<Lock> locks;
+		{
+			std::scoped_lock lock(g_lockLock);
+			const auto       it = g_locks.find(a_actor->GetFormID());
+			if (it == g_locks.end()) {
+				return;
+			}
+			locks = it->second;
+		}
+		const auto equipMgr = RE::ActorEquipManager::GetSingleton();
+		for (const auto& l : locks) {
+			const auto object = RE::TESForm::LookupByID<RE::TESBoundObject>(l.base);
+			const auto entry = object ? FindEntry(a_actor, object) : nullptr;
+			if (!entry || entry->countDelta <= 0) {
+				Verbose("Lock dropped: {} no longer has {}", Describe(a_actor), Describe(object));
+				if (object) {
+					RemoveLock(a_actor, object);
+				}
+				continue;
+			}
+			if (IsWornBy(a_actor, object, l.hand)) {
+				continue;
+			}
+			RE::ExtraDataList* xList = nullptr;
+			if (entry->extraLists) {
+				for (const auto x : *entry->extraLists) {
+					if (x && !IsWornList(x)) {
+						xList = x;
+						break;
+					}
+				}
+			}
+			const auto count = object->IsAmmo() ? entry->countDelta : 1;
+			logger::info("Putting locked {} back on {}", Describe(object), Describe(a_actor));
+			MarkOwn(a_actor->GetFormID());
+			equipMgr->EquipObject(a_actor, object, xList, count, HandSlot(object, l.hand), false, true, false, false);
+		}
+	}
+
+	void DrainMain()
+	{
+		std::vector<std::function<void()>> work;
+		{
+			std::scoped_lock lock(g_queueLock);
+			work.swap(g_queue);
+		}
+		for (auto& fn : work) {
+			fn();
+		}
+
+		std::vector<RE::FormID> due;
+		{
+			std::scoped_lock lock(g_lockLock);
+			const auto       now = Clock::now();
+			for (auto it = g_checkAt.begin(); it != g_checkAt.end() && due.size() < 2;) {
+				if (it->second <= now) {
+					due.push_back(it->first);
+					it = g_checkAt.erase(it);
+				} else {
+					++it;
+				}
+			}
+		}
+		for (const auto id : due) {
+			EnforceLocks(RE::TESForm::LookupByID<RE::Actor>(id));
+		}
+	}
+
+	struct PlayerUpdateHook
+	{
+		static void thunk(RE::PlayerCharacter* a_this, float a_delta)
+		{
+			func(a_this, a_delta);
+			DrainMain();
+		}
+		static inline REL::Relocation<decltype(thunk)> func;
+	};
+
+	void InstallMainThreadHook()
+	{
+		// VR adds two virtuals before Update, so it moves from 0xAD to 0xAF there (same as FollowerOutfitUnlock).
+		const std::size_t               index = REL::Module::IsVR() ? 0xAF : 0xAD;
+		REL::Relocation<std::uintptr_t> vtbl{ RE::VTABLE_PlayerCharacter[0] };
+		PlayerUpdateHook::func = vtbl.write_vfunc(index, PlayerUpdateHook::thunk);
+		logger::info("Hooked PlayerCharacter::Update (vtable slot {:#X})", index);
+	}
+
 	// ---- Favorites ----------------------------------------------------------------------------
 
 	std::mutex                                                     g_lock;
@@ -365,11 +603,15 @@ namespace
 				const bool left = xList ? xList->HasType(RE::ExtraDataType::kWornLeft) : (entry && entry->IsWorn(true));
 				const auto wornSlot = HandSlot(object, left ? 1 : 0);
 				Verbose("Unequip {} from {}", Describe(object), Describe(follower));
+				RemoveLock(follower, object);
+				MarkOwn(follower->GetFormID());
 				equipMgr->UnequipObject(follower, object, xList, 1, wornSlot, false, false, true, false);
 			} else {
 				const auto count = object->IsAmmo() ? std::max(1, a_sel.count) : 1;
 				Verbose("Equip {} on {} (hand {})", Describe(object), Describe(follower), a_hand);
-				equipMgr->EquipObject(follower, object, xList, count, slot, false, false, true, false);
+				AddLock(follower, object, a_hand);
+				MarkOwn(follower->GetFormID());
+				equipMgr->EquipObject(follower, object, xList, count, slot, false, true, true, false);
 			}
 			RefreshMenu(follower);
 			return;
@@ -389,7 +631,9 @@ namespace
 		Verbose("Give {} x{} to {} and equip (hand {})", Describe(object), count, Describe(follower), a_hand);
 		player->RemoveItem(object, count, RE::ITEM_REMOVE_REASON::kStoreInContainer, pList, follower);
 		const auto given = FindGivenCopy(follower, object, sig);
-		equipMgr->EquipObject(follower, object, given, count, slot, false, false, true, false);
+		AddLock(follower, object, a_hand);
+		MarkOwn(follower->GetFormID());
+		equipMgr->EquipObject(follower, object, given, count, slot, false, true, true, false);
 		RefreshMenu(player);
 	}
 
@@ -424,83 +668,264 @@ namespace
 		}
 	}
 
-	// Main thread: recharge the follower's enchanted weapon with one of the player's soul gems.
-	void DoRecharge(const Selection& a_sel)
+	struct GemChoice
 	{
-		const auto followerRef = a_sel.follower.get();
-		const auto weapon = a_sel.object ? a_sel.object->As<RE::TESObjectWEAP>() : nullptr;
-		if (!followerRef || a_sel.owner.get().get() != followerRef.get() || !weapon) {
-			return;
+		RE::FormID     gem = 0;
+		RE::SOUL_LEVEL soul = RE::SOUL_LEVEL::kNone;
+		bool           extra = false;  // soul stored on the inventory item (player-filled gem)
+		std::int32_t   count = 0;
+		float          points = 0.0f;
+	};
+
+	struct PendingCharge
+	{
+		Selection              sel;
+		float                  current = 0.0f;
+		float                  max = 0.0f;
+		std::vector<GemChoice> gems;
+	};
+
+	std::mutex                   g_chargeLock;
+	std::optional<PendingCharge> g_pendingCharge;
+
+	const char* SoulName(RE::SOUL_LEVEL a_level)
+	{
+		switch (a_level) {
+		case RE::SOUL_LEVEL::kPetty:
+			return "Petty";
+		case RE::SOUL_LEVEL::kLesser:
+			return "Lesser";
+		case RE::SOUL_LEVEL::kCommon:
+			return "Common";
+		case RE::SOUL_LEVEL::kGreater:
+			return "Greater";
+		case RE::SOUL_LEVEL::kGrand:
+			return "Grand";
+		default:
+			return "";
 		}
-		const auto entry = FindEntry(followerRef.get(), weapon);
+	}
+
+	// The follower's weapon extra list with its charge, or nullptr when there is nothing to recharge.
+	RE::ExtraDataList* ChargeInfo(RE::Actor* a_actor, const Selection& a_sel, float& a_current, float& a_max)
+	{
+		const auto weapon = a_sel.object ? a_sel.object->As<RE::TESObjectWEAP>() : nullptr;
+		const auto entry = weapon ? FindEntry(a_actor, weapon) : nullptr;
 		const auto xList = ResolveList(entry, a_sel.xList);
 		if (!xList) {
-			return;  // no extra data at all = not player-enchanted and never used: full charge
+			return nullptr;  // no extra data = base enchantment never used: full
 		}
-		float maxCharge = 0.0f;
+		a_max = 0.0f;
 		if (const auto xEnch = xList->GetByType<RE::ExtraEnchantment>(); xEnch && xEnch->enchantment) {
-			maxCharge = xEnch->charge;
+			a_max = xEnch->charge;
 		} else if (weapon->formEnchanting) {
-			maxCharge = weapon->amountofEnchantment;
+			a_max = weapon->amountofEnchantment;
 		}
 		const auto xCharge = xList->GetByType<RE::ExtraCharge>();
-		if (maxCharge <= 0.0f) {
-			return;
+		if (a_max <= 0.0f || !xCharge) {
+			return nullptr;
 		}
-		if (!xCharge || xCharge->charge >= maxCharge - 0.5f) {
-			Notify(std::format("{} is already fully charged", weapon->GetName()));
-			return;
-		}
-		const float need = maxCharge - xCharge->charge;
+		a_current = xCharge->charge;
+		return xList;
+	}
 
-		// Pick the smallest gem that fills it, else the biggest one. Reusable gems (Azura's Star) are skipped.
-		const auto player = RE::PlayerCharacter::GetSingleton();
-		const auto changes = player->GetInventoryChanges();
-		RE::TESSoulGem*    bestGem = nullptr;
-		RE::ExtraDataList* bestList = nullptr;
-		float              bestPoints = 0.0f;
-		auto               consider = [&](RE::TESSoulGem* a_gem, RE::ExtraDataList* a_list, float a_points) {
-			if (a_points <= 0.0f) {
+	std::vector<GemChoice> ListSoulGems()
+	{
+		std::vector<GemChoice> gems;
+		auto                   add = [&](RE::TESSoulGem* a_gem, RE::SOUL_LEVEL a_soul, bool a_extra, std::int32_t a_count) {
+			if (a_count <= 0 || SoulPoints(a_soul) <= 0.0f) {
 				return;
 			}
-			const bool fills = a_points >= need;
-			const bool bestFills = bestPoints >= need;
-			if (!bestGem || (fills && (!bestFills || a_points < bestPoints)) || (!fills && !bestFills && a_points > bestPoints)) {
-				bestGem = a_gem;
-				bestList = a_list;
-				bestPoints = a_points;
-			}
-		};
-		if (changes && changes->entryList) {
-			for (const auto e : *changes->entryList) {
-				const auto gem = e && e->GetObject() ? e->GetObject()->As<RE::TESSoulGem>() : nullptr;
-				if (!gem || gem->HasKeywordString("ReusableSoulGem"sv)) {
-					continue;
+			for (auto& g : gems) {
+				if (g.gem == a_gem->GetFormID() && g.soul == a_soul && g.extra == a_extra) {
+					g.count += a_count;
+					return;
 				}
-				std::int32_t withExtra = 0;
-				if (e->extraLists) {
-					for (const auto l : *e->extraLists) {
-						if (l) {
-							withExtra += l->GetCount();
-							consider(gem, l, SoulPoints(l->GetSoulLevel()));
+			}
+			gems.push_back({ a_gem->GetFormID(), a_soul, a_extra, a_count, SoulPoints(a_soul) });
+		};
+		const auto changes = RE::PlayerCharacter::GetSingleton()->GetInventoryChanges();
+		if (!changes || !changes->entryList) {
+			return gems;
+		}
+		for (const auto e : *changes->entryList) {
+			const auto gem = e && e->GetObject() ? e->GetObject()->As<RE::TESSoulGem>() : nullptr;
+			if (!gem || gem->HasKeywordString("ReusableSoulGem"sv)) {
+				continue;  // Azura's Star and the like: vanilla charging empties them, not handled here
+			}
+			std::int32_t withExtra = 0;
+			if (e->extraLists) {
+				for (const auto l : *e->extraLists) {
+					if (l) {
+						withExtra += l->GetCount();
+						if (l->GetSoulLevel() > RE::SOUL_LEVEL::kNone) {
+							add(gem, l->GetSoulLevel(), true, l->GetCount());
+						} else if (gem->GetContainedSoul() > RE::SOUL_LEVEL::kNone) {
+							add(gem, gem->GetContainedSoul(), false, l->GetCount());
 						}
 					}
 				}
-				if (gem->GetContainedSoul() > RE::SOUL_LEVEL::kNone && e->countDelta > withExtra) {
-					consider(gem, nullptr, SoulPoints(gem->GetContainedSoul()));
-				}
+			}
+			if (gem->GetContainedSoul() > RE::SOUL_LEVEL::kNone) {
+				add(gem, gem->GetContainedSoul(), false, e->countDelta - withExtra);
 			}
 		}
-		if (!bestGem) {
+		std::ranges::sort(gems, {}, &GemChoice::points);
+		return gems;
+	}
+
+	void ShowGemList();
+
+	// Main thread: the charge key on the follower's weapon -> show the player's soul gems on the item card.
+	void PrepareRecharge(const Selection& a_sel)
+	{
+		const auto followerRef = a_sel.follower.get();
+		const auto follower = followerRef ? followerRef->As<RE::Actor>() : nullptr;
+		if (!follower || a_sel.owner.get().get() != followerRef.get() || !a_sel.object || !a_sel.object->IsWeapon()) {
+			return;
+		}
+		PendingCharge pending{ a_sel };
+		if (!ChargeInfo(follower, a_sel, pending.current, pending.max)) {
+			return;  // not enchanted, or full (no charge data)
+		}
+		if (pending.current >= pending.max - 0.5f) {
+			Notify(std::format("{} is already fully charged", a_sel.object->GetName()));
+			return;
+		}
+		pending.gems = ListSoulGems();
+		if (pending.gems.empty()) {
 			Notify("You have no filled soul gem");
 			return;
 		}
-		xCharge->charge = std::min(maxCharge, xCharge->charge + bestPoints);
-		player->RemoveItem(bestGem, 1, RE::ITEM_REMOVE_REASON::kRemove, bestList, nullptr);
-		Verbose("Recharged {} of {} with {} ({} points), now {}/{}", Describe(weapon), Describe(followerRef.get()),
-			Describe(bestGem), bestPoints, xCharge->charge, maxCharge);
-		Notify(std::format("{} recharged", weapon->GetName()));
-		RefreshMenu(followerRef.get());
+		{
+			std::scoped_lock lock(g_chargeLock);
+			g_pendingCharge = std::move(pending);
+		}
+		SKSE::GetTaskInterface()->AddUITask([]() { ShowGemList(); });
+	}
+
+	// Main thread: the player picked a soul gem in the list.
+	void ApplyRecharge(const PendingCharge& a_pending, const GemChoice& a_choice)
+	{
+		const auto followerRef = a_pending.sel.follower.get();
+		const auto follower = followerRef ? followerRef->As<RE::Actor>() : nullptr;
+		const auto gem = RE::TESForm::LookupByID<RE::TESSoulGem>(a_choice.gem);
+		if (!follower || !gem) {
+			return;
+		}
+		float current = 0.0f, max = 0.0f;
+		const auto xList = ChargeInfo(follower, a_pending.sel, current, max);
+		const auto xCharge = xList ? xList->GetByType<RE::ExtraCharge>() : nullptr;
+		if (!xCharge) {
+			return;
+		}
+		// Find one gem of that kind in the player's inventory.
+		const auto         player = RE::PlayerCharacter::GetSingleton();
+		const auto         entry = FindEntry(player, gem);
+		RE::ExtraDataList* gemList = nullptr;
+		bool               found = !a_choice.extra && entry;
+		if (entry && entry->extraLists) {
+			for (const auto l : *entry->extraLists) {
+				if (!l) {
+					continue;
+				}
+				const bool extraSoul = l->GetSoulLevel() > RE::SOUL_LEVEL::kNone;
+				if (extraSoul == a_choice.extra && (!extraSoul || l->GetSoulLevel() == a_choice.soul)) {
+					gemList = l;
+					found = true;
+					break;
+				}
+			}
+		}
+		if (!found) {
+			return;
+		}
+		xCharge->charge = std::min(max, xCharge->charge + a_choice.points);
+		player->RemoveItem(gem, 1, RE::ITEM_REMOVE_REASON::kRemove, gemList, nullptr);
+		logger::info("Recharged {} of {} with {} ({}), now {}/{}", Describe(a_pending.sel.object), Describe(follower),
+			Describe(gem), SoulName(a_choice.soul), xCharge->charge, max);
+		RefreshMenu(follower);
+	}
+
+	// Card list press -> recharge with that gem.
+	class GemPressHandler : public RE::GFxFunctionHandler
+	{
+	public:
+		void Call(Params& a_params) override
+		{
+			int index = -1;
+			if (a_params.argCount > 0 && a_params.args[0].IsObject()) {
+				RE::GFxValue v;
+				if (a_params.args[0].GetMember("index", &v) && v.IsNumber()) {
+					index = static_cast<int>(v.GetNumber());
+				}
+			}
+			std::optional<PendingCharge> pending;
+			{
+				std::scoped_lock lock(g_chargeLock);
+				pending.swap(g_pendingCharge);
+			}
+			if (!pending || index < 0 || static_cast<std::size_t>(index) >= pending->gems.size()) {
+				return;
+			}
+			const auto choice = pending->gems[index];
+			QueueMain([p = std::move(*pending), choice]() { ApplyRecharge(p, choice); });
+		}
+	};
+
+	GemPressHandler* g_gemHandler = nullptr;
+
+	// UI thread: put the gem list on SkyUI's item card (same list the vanilla charge key shows).
+	void ShowGemList()
+	{
+		std::optional<PendingCharge> pending;
+		{
+			std::scoped_lock lock(g_chargeLock);
+			pending = g_pendingCharge;
+		}
+		const auto menu = RE::UI::GetSingleton()->GetMenu<RE::ContainerMenu>();
+		const auto movie = menu ? menu->uiMovie : nullptr;
+		RE::GFxValue card;
+		if (!pending || !movie || !movie->GetVariable(&card, "_root.Menu_mc.itemCard") || !card.IsObject()) {
+			return;
+		}
+		if (!card.HasMember("SG_gemListener")) {
+			if (!g_gemHandler) {
+				g_gemHandler = new GemPressHandler();
+			}
+			RE::GFxValue listener, fn;
+			movie->CreateObject(&listener);
+			movie->CreateFunction(&fn, g_gemHandler);
+			listener.SetMember("onPress", fn);
+			RE::GFxValue args[3];
+			movie->CreateString(&args[0], "itemPress");
+			args[1] = listener;
+			movie->CreateString(&args[2], "onPress");
+			card.Invoke("addEventListener", nullptr, args, 3);
+			card.SetMember("SG_gemListener", listener);
+		}
+		RE::GFxValue items;
+		movie->CreateArray(&items);
+		for (const auto& g : pending->gems) {
+			const auto   gem = RE::TESForm::LookupByID(g.gem);
+			const auto   text = std::format("{} ({}) ({})", gem ? gem->GetName() : "?", SoulName(g.soul), g.count);
+			RE::GFxValue entry, str;
+			movie->CreateObject(&entry);
+			movie->CreateString(&str, text.c_str());
+			entry.SetMember("text", str);
+			entry.SetMember("count", static_cast<double>(g.count));
+			entry.SetMember("chargeAdded", static_cast<double>(std::min(100.0f, g.points / pending->max * 100.0f)));
+			items.PushBack(entry);
+		}
+		RE::GFxValue info;
+		movie->CreateObject(&info);
+		info.SetMember("type", 14.0);  // Inventory.ICT_LIST
+		info.SetMember("listItems", items);
+		info.SetMember("currentCharge", static_cast<double>(pending->current / pending->max * 100.0f));
+		if (!card.Invoke("__set__itemInfo", nullptr, &info, 1)) {
+			card.SetMember("itemInfo", info);
+		}
+		Verbose("Soul gem list shown ({} kinds)", pending->gems.size());
 	}
 
 	// Replaces Menu_mc.AttemptEquip in SkyUI's ContainerMenu.swf while the follower trade menu is open.
@@ -555,6 +980,51 @@ namespace
 
 	AttemptEquipHandler* g_handler = nullptr;
 
+	// Wraps Menu_mc.inventoryLists.InvalidateListData (the engine calls it after every list update):
+	// rows of the follower's favorites get SkyUI's heart icon, then SkyUI's original runs.
+	class InvalidateHandler : public RE::GFxFunctionHandler
+	{
+	public:
+		void Call(Params& a_params) override
+		{
+			MarkFavorites();
+			if (a_params.thisPtr && a_params.thisPtr->IsObject()) {
+				std::vector<RE::GFxValue> args(a_params.args, a_params.args + a_params.argCount);
+				a_params.thisPtr->Invoke("SG_InvalidateListData", a_params.retVal, args.data(), args.size());
+			}
+		}
+
+	private:
+		static void MarkFavorites()
+		{
+			const auto actor = CurrentFollower();
+			const auto menu = RE::UI::GetSingleton()->GetMenu<RE::ContainerMenu>();
+			const auto list = menu ? menu->GetRuntimeData().itemList : nullptr;
+			if (!actor || !list || !g_settings.favorites) {
+				return;
+			}
+			std::unordered_set<RE::FormID> favs;
+			{
+				std::scoped_lock lock(g_lock);
+				const auto       it = g_favorites.find(actor->GetFormID());
+				if (it == g_favorites.end()) {
+					return;
+				}
+				favs = it->second;
+			}
+			const auto handle = static_cast<RE::TESObjectREFR*>(actor)->GetHandle().native_handle();
+			for (const auto item : list->items) {
+				const auto entry = item ? item->data.objDesc : nullptr;
+				if (entry && entry->GetObject() && item->data.owner == handle && favs.contains(entry->GetObject()->GetFormID())) {
+					item->obj.SetMember("favorite", true);
+				}
+			}
+		}
+	};
+
+	InvalidateHandler* g_invalidateHandler = nullptr;
+
+
 	// UI thread, right after the container menu opened.
 	void PatchContainerMenu()
 	{
@@ -593,6 +1063,20 @@ namespace
 			movie->CreateFunction(&fn, g_handler);
 			mc.SetMember("AttemptEquip", fn);
 		}
+		RE::GFxValue lists;
+		if (mc.GetMember("inventoryLists", &lists) && lists.IsObject() && !lists.HasMember("SG_InvalidateListData")) {
+			RE::GFxValue original;
+			if (lists.GetMember("InvalidateListData", &original) && !original.IsUndefined()) {
+				lists.SetMember("SG_InvalidateListData", original);
+				if (!g_invalidateHandler) {
+					g_invalidateHandler = new InvalidateHandler();
+				}
+				RE::GFxValue fn;
+				movie->CreateFunction(&fn, g_invalidateHandler);
+				lists.SetMember("InvalidateListData", fn);
+				lists.Invoke("InvalidateListData");  // hearts for the list already shown
+			}
+		}
 		Verbose("Trade menu with {}: equip keys act on the follower", Describe(actor));
 	}
 
@@ -611,6 +1095,10 @@ namespace
 				if (a_event->opening) {
 					SKSE::GetTaskInterface()->AddUITask([]() { PatchContainerMenu(); });
 				} else {
+					if (const auto ref = g_follower.get()) {
+						const auto id = ref->GetFormID();
+						QueueMain([id]() { ScheduleCheck(id, 500ms); });
+					}
 					g_follower = {};
 				}
 			}
@@ -660,7 +1148,7 @@ namespace
 						SKSE::GetTaskInterface()->AddTask([s = *sel]() { DoFavorite(s); });
 					}
 					if (charge) {
-						SKSE::GetTaskInterface()->AddTask([s = *sel]() { DoRecharge(s); });
+						SKSE::GetTaskInterface()->AddTask([s = *sel]() { PrepareRecharge(s); });
 					}
 				});
 			}
@@ -668,10 +1156,102 @@ namespace
 		}
 	};
 
+	// The AI or the engine changed a locked follower's gear -> verify shortly after.
+	class EquipSink : public RE::BSTEventSink<RE::TESEquipEvent>
+	{
+	public:
+		static EquipSink* GetSingleton()
+		{
+			static EquipSink singleton;
+			return &singleton;
+		}
+
+		RE::BSEventNotifyControl ProcessEvent(const RE::TESEquipEvent* a_event, RE::BSTEventSource<RE::TESEquipEvent>*) override
+		{
+			if (!a_event || !a_event->actor || a_event->actor.get() == RE::PlayerCharacter::GetSingleton()) {
+				return RE::BSEventNotifyControl::kContinue;
+			}
+			const auto id = a_event->actor->GetFormID();
+			QueueMain([id]() {
+				{
+					std::scoped_lock lock(g_lockLock);
+					const auto       it = g_ownUntil.find(id);
+					if (it != g_ownUntil.end() && Clock::now() < it->second) {
+						return;  // our own equip
+					}
+				}
+				if (HasLocks(id) && !RE::UI::GetSingleton()->IsMenuOpen(RE::ContainerMenu::MENU_NAME)) {
+					ScheduleCheck(id, 1000ms);
+				}
+			});
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
+
+	class LoadedSink : public RE::BSTEventSink<RE::TESObjectLoadedEvent>
+	{
+	public:
+		static LoadedSink* GetSingleton()
+		{
+			static LoadedSink singleton;
+			return &singleton;
+		}
+
+		RE::BSEventNotifyControl ProcessEvent(const RE::TESObjectLoadedEvent* a_event, RE::BSTEventSource<RE::TESObjectLoadedEvent>*) override
+		{
+			if (a_event && a_event->loaded) {
+				const auto id = a_event->formID;
+				QueueMain([id]() { ScheduleCheck(id, 1500ms); });
+			}
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
+
 	// ---- Co-save ----------------------------------------------------------------------------
+
+	void SaveLocks(SKSE::SerializationInterface* a_intfc)
+	{
+		std::scoped_lock lock(g_lockLock);
+		if (!a_intfc->OpenRecord(kRecordLocks, kRecordVersion)) {
+			return;
+		}
+		a_intfc->WriteRecordData(static_cast<std::uint32_t>(g_locks.size()));
+		for (const auto& [actor, locks] : g_locks) {
+			a_intfc->WriteRecordData(actor);
+			a_intfc->WriteRecordData(static_cast<std::uint32_t>(locks.size()));
+			for (const auto& l : locks) {
+				a_intfc->WriteRecordData(l.base);
+				a_intfc->WriteRecordData(static_cast<std::int32_t>(l.hand));
+			}
+		}
+	}
+
+	void LoadLocks(SKSE::SerializationInterface* a_intfc)
+	{
+		std::scoped_lock lock(g_lockLock);
+		std::uint32_t    actors = 0;
+		a_intfc->ReadRecordData(actors);
+		for (std::uint32_t i = 0; i < actors; ++i) {
+			RE::FormID    actor = 0, newActor = 0;
+			std::uint32_t n = 0;
+			a_intfc->ReadRecordData(actor);
+			a_intfc->ReadRecordData(n);
+			const bool keep = a_intfc->ResolveFormID(actor, newActor);
+			for (std::uint32_t j = 0; j < n; ++j) {
+				RE::FormID   base = 0, newBase = 0;
+				std::int32_t hand = -1;
+				a_intfc->ReadRecordData(base);
+				a_intfc->ReadRecordData(hand);
+				if (keep && a_intfc->ResolveFormID(base, newBase)) {
+					g_locks[newActor].push_back({ newBase, hand });
+				}
+			}
+		}
+	}
 
 	void OnSave(SKSE::SerializationInterface* a_intfc)
 	{
+		SaveLocks(a_intfc);
 		std::scoped_lock lock(g_lock);
 		if (!a_intfc->OpenRecord(kRecordFavorites, kRecordVersion)) {
 			return;
@@ -690,10 +1270,20 @@ namespace
 
 	void OnLoad(SKSE::SerializationInterface* a_intfc)
 	{
+		{
+			std::scoped_lock lock(g_lockLock);
+			g_locks.clear();
+			g_checkAt.clear();
+			g_ownUntil.clear();
+		}
 		std::scoped_lock lock(g_lock);
 		g_favorites.clear();
 		std::uint32_t type, version, length;
 		while (a_intfc->GetNextRecordInfo(type, version, length)) {
+			if (type == kRecordLocks && version == kRecordVersion) {
+				LoadLocks(a_intfc);
+				continue;
+			}
 			if (type != kRecordFavorites || version != kRecordVersion) {
 				continue;
 			}
@@ -715,11 +1305,17 @@ namespace
 				}
 			}
 		}
-		logger::info("Loaded favorites for {} follower(s)", g_favorites.size());
+		logger::info("Loaded favorites for {} follower(s), locked gear for {}", g_favorites.size(), g_locks.size());
 	}
 
 	void OnRevert(SKSE::SerializationInterface*)
 	{
+		{
+			std::scoped_lock lock(g_lockLock);
+			g_locks.clear();
+			g_checkAt.clear();
+			g_ownUntil.clear();
+		}
 		std::scoped_lock lock(g_lock);
 		g_favorites.clear();
 		g_follower = {};
@@ -727,8 +1323,22 @@ namespace
 
 	void OnMessage(SKSE::MessagingInterface::Message* a_msg)
 	{
+		if (a_msg->type == SKSE::MessagingInterface::kPostLoadGame) {
+			std::vector<RE::FormID> ids;
+			{
+				std::scoped_lock lock(g_lockLock);
+				for (const auto& [id, locks] : g_locks) {
+					ids.push_back(id);
+				}
+			}
+			for (const auto id : ids) {
+				ScheduleCheck(id, 2000ms);
+			}
+		}
 		if (a_msg->type == SKSE::MessagingInterface::kDataLoaded) {
 			LookupOtherMods();
+			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESEquipEvent>(EquipSink::GetSingleton());
+			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESObjectLoadedEvent>(LoadedSink::GetSingleton());
 			RE::UI::GetSingleton()->AddEventSink<RE::MenuOpenCloseEvent>(MenuSink::GetSingleton());
 			RE::BSInputDeviceManager::GetSingleton()->AddEventSink<RE::InputEvent*>(InputSink::GetSingleton());
 			logger::info("Event sinks registered");
@@ -737,7 +1347,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 1, 0, 0 },
+	.Version = REL::Version{ 0, 2, 0, 0 },
 	.Name = "SimpleGearing"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
@@ -746,8 +1356,9 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	logger::info("SimpleGearing 0.1.0 loading (game {}{})", a_skse->RuntimeVersion().string(), REL::Module::IsVR() ? ", VR" : "");
+	logger::info("SimpleGearing 0.2.0 loading (game {}{})", a_skse->RuntimeVersion().string(), REL::Module::IsVR() ? ", VR" : "");
 	g_settings.Load();
+	InstallMainThreadHook();
 
 	const auto serialization = SKSE::GetSerializationInterface();
 	serialization->SetUniqueID(kSerializationID);

@@ -21,7 +21,7 @@ trong `Data/SKSE/Plugins/`, không có ESP/ESL/ESM → thêm/xóa giữa chừng
 | [ThunderchildNPCs](ThunderchildNPCs/) | Add-on Thunderchild: một số bandit/lính cấp cao và draugr/dragon priest học 1 shout Thunderchild, bỏ mọi shout có script, không ghi vào save | v0.1.0, chưa test in-game |
 | [AdamantNPCs](AdamantNPCs/) | Add-on Adamant: NPC nhận perk trong cây skill theo skill thật của họ (đủ skill + có perk cha), bỏ perk có script và perk chỉ dành cho player, không ghi vào save | v0.1.0, chưa test in-game |
 | [FollowerOutfitUnlock](FollowerOutfitUnlock/) | Outfit mặc định của follower thành đồ thường: trade được, mặc đúng bản enchant/temper bạn đưa, không bị game thay lại outfit cũ, vẫn mặc đồ sau khi cho nghỉ việc | v1.0.0 (Nexus: "Wear What I Gave You"; bản test nội bộ 1.1.0), đã test in-game (1.6.1170) |
-| [SimpleGearing](SimpleGearing/) | Trade với follower: phím equip của game (click trái/phải, LT/RT) mặc đồ cho follower vào tay phải/trái, đồ của player thì đưa rồi mặc luôn; F thêm vào danh sách ưu tiên của follower; T sạc vũ khí follower bằng soul gem | v0.1.0, chưa test in-game |
+| [SimpleGearing](SimpleGearing/) | Trade với follower: phím equip của game (click trái/phải, LT/RT) mặc đồ cho follower vào tay phải/trái và khóa lại, đồ của player thì đưa rồi mặc luôn; F thêm vào danh sách ưu tiên; T chọn soul gem sạc vũ khí follower | v0.2.0 (0.1.0 đã test in-game) |
 
 ## Tải file DLL đã build sẵn
 
