@@ -72,3 +72,11 @@ Chạy `--check` trước (không ghi gì, in report). Kết quả trong `--out`
 
 Sau khi chạy: bật mod mới, tắt các mod trong separator asset + `SpouseOutfits`, `SpouseOutfits - Clean Plugins`,
 `SpouseOutfits - Texture Optimized`; compile 2 script như cũ. Dùng cho lần chơi mới (FormID đổi).
+
+## outfit_merge.py heels (kiểm giày gót trước khi chọn bộ đồ)
+
+```bat
+py -I skyrim-mods\tools\outfit_merge.py heels "E:\Skyrim Modding\MO2\mods\<mod vừa tải>" "<mod khác>"
+```
+In mọi mesh (loose và trong .bsa) có HH_OFFSET/SDTA kèm độ nâng; "flat" = không có giày gót. Mod phải build trong
+BodySlide thì quét cả thư mục "Bodyslide & OutfitStudio Output" sau khi build.

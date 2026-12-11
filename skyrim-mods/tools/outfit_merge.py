@@ -692,3 +692,47 @@ def outfit_heels(merger, vfs, outfits):
             if best > 0:
                 out.append((edid, r.edid(), best))
     return out
+
+
+def scan_heels(folder):
+    """Every .nif in a mod folder (loose and inside its .bsa) that lifts the actor: [(path, height)]."""
+    out = []
+
+    def check(name, data):
+        up = data.upper()
+        if b"HH_OFFSET" not in up and b"SDTA" not in up:
+            return
+        with tempfile.NamedTemporaryFile(suffix=".nif", delete=False) as t:
+            t.write(data)
+        try:
+            h = nif_heel(t.name)
+        except (ValueError, struct.error, IndexError):
+            h = -1.0
+        finally:
+            os.unlink(t.name)
+        if h:
+            out.append((name, h))
+
+    for dp, _, files in os.walk(folder):
+        for f in files:
+            p = os.path.join(dp, f)
+            if f.lower().endswith(".nif"):
+                check(os.path.relpath(p, folder), open(p, "rb").read())
+            elif f.lower().endswith(".bsa"):
+                fh, comp, embed, entries = bsa.read_bsa(p)
+                with fh:
+                    for e in entries:
+                        if e[1].lower().endswith(".nif"):
+                            check(f"{f}: {e[0]}\\{e[1]}", bsa.get(fh, comp, embed, e))
+    return out
+
+
+if __name__ == "__main__":
+    # py -I outfit_merge.py heels "<mod folder>" [...]: list meshes with high heels (HH_OFFSET / SDTA)
+    if len(sys.argv) < 3 or sys.argv[1] != "heels":
+        sys.exit('usage: py -I outfit_merge.py heels "<mod folder>" [...]')
+    for folder in sys.argv[2:]:
+        found = scan_heels(folder)
+        print(f"{folder}: " + ("flat (no high-heel mesh)" if not found else f"{len(found)} high-heel mesh(es)"))
+        for name, h in sorted(found):
+            print(f"  {h:5.1f}  {name}")
