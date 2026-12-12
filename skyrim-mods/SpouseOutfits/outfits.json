@@ -119,7 +119,7 @@
       ["[Ashtoreth] Akatosh Paladin.esp:000D67", "Gauntlets"], ["[Ashtoreth] Akatosh Paladin.esp:000D68", "Belt"],
       ["[Ashtoreth] Akatosh Paladin.esp:000D69", "Pauldrons"]],
       "items": [["PrvtI_HeavyArmory.esp:000818", "Polished Silver Sword"], ["Skyrim.esm:0214F4", "Solitude Guard's Shield"], ["Skyrim.esm:013841", "Imperial Bow"], ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
-    {"name": "Calder", "npc": "Skyrim.esm:0A2C90", "outfit_ref": ["SteelheartArmors.esp:000D86", "ArmorWildlingOutfit3: Mail, Boots, Gauntlets, Crown"],
+    {"name": "Calder", "npc": "Skyrim.esm:0A2C90", "_note": "Bỏ Crown (to, che mặt).", "outfit_ref": ["SteelheartArmors.esp:000D85", "ArmorWildlingOutfit2: Mail, Boots, Gauntlets"],
       "items": [["Dragonborn.esm:01CDB2", "Nordic War Axe"], ["Skyrim.esm:0214EB", "Windhelm Guard's Shield"],
                 ["Dragonborn.esm:026232", "Nordic Bow"], ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
     {"name": "Gregor", "npc": "HearthFires.esm:00521E", "outfit": [
