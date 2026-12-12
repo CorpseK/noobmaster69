@@ -18,7 +18,7 @@
     "small_texture_words": ["necklace", "ring", "bracelet", "amulet", "circlet", "jewel", "nails", "emblem", "metalbuckle"],
     "bodyslide_skip_words": ["BHUNP", "UUNP", "UBE", "HIMBO"],
     "_only_used_doc": "Mod có quá nhiều biến thể: chỉ copy dự án BodySlide của mesh thật sự dùng.",
-    "bodyslide_only_used": ["DD - Legend Iron Armor CBBE 3BA", "Improved Dwarven Armor and Dwemer Ebony Sentinel - 3BA Bosyslides"],
+    "bodyslide_only_used": ["Improved Dwarven Armor and Dwemer Ebony Sentinel - 3BA Bosyslides"],
     "_cbpc_doc": "Vải SMP cần lắc: xương vải có tên bắt đầu bằng bones, trong mesh có đường dẫn chứa meshes, gắn vào xương váy XPMSSE và sinh cấu hình CBPC cho npc (tools/rebind.py). Xương SMP còn lại tự gắn cứng vào thân.",
     "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]}],
     "_texture_fix_doc": "Đường dẫn texture tác giả ghi nhầm trong mesh: thay phần đầu from bằng to.",
@@ -26,7 +26,7 @@
     "_clip_doc": "Chống xuyên đồ (tools/clipfix.py). morphs: mảnh giáp thiếu slider của body thì lấy slider từ below_shape (OBody đổi dáng là giáp đi theo). tuck: bỏ phần ống quần dưới cut (nằm trong giày), thu phần trên vào depth, giảm dần tới top.",
     "clip_fix": {
       "morphs": [{"mesh": "armor\\OrcMarauder\\OrcMarauderCuirassF", "below_shape": "3BA", "skip": ["3BA"]},
-        {"mesh": "armor\\DD - Legend Iron\\DD - Legend Iron Armor Ver.2 Silver", "below": "armor\\DD - Legend Iron\\DD - Legend Iron Bodice V2 Silver", "below_shape": "3BA"},
+        {"mesh": "Kreis\\KSMC\\Elmlock\\bodyF", "below_shape": "brigandine", "skip": ["CBBE", "trousers"]},
         {"mesh": "Armor\\Gigaduex\\Dwarven\\Ebony\\Dwarvengauntletsf", "below": "Armor\\Gigaduex\\Dwarven\\Ebony\\Dwarvenarmorf", "below_shape": "Tights", "skip": ["Hands"]}],
       "tuck": [{"mesh": "armor\\rookiewarrior\\rookiewarriorpants", "shape": "pants", "cut": 31, "top": 40, "depth": 2.2}]
     }
@@ -133,12 +133,10 @@
     {"name": "Calder", "npc": "Skyrim.esm:0A2C90", "_note": "Bỏ Crown (to, che mặt).", "outfit_ref": ["SteelheartArmors.esp:000D85", "ArmorWildlingOutfit2: Mail, Boots, Gauntlets"],
       "items": [["Dragonborn.esm:01CDB2", "Nordic War Axe"], ["Skyrim.esm:0214EB", "Windhelm Guard's Shield"],
                 ["Dragonborn.esm:026232", "Nordic Bow"], ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
-    {"name": "Gregor", "npc": "HearthFires.esm:00521E", "_note": "DD Legend Iron, tấm ngực Ver.2 Silver. Không giáp vai, không đệm vai của Arms, không mũ.", "outfit": [
-      ["DD - Legend Iron Armor.esp:000890", "Bodice V2 Silver"], ["DD - Legend Iron Armor.esp:000893", "Chest Plate02 Silver"], ["DD - Legend Iron Armor.esp:00089D", "Arms Silver (găng)"],
-      ["DD - Legend Iron Armor.esp:0008A1", "Arms VL2 Silver"], ["DD - Legend Iron Armor.esp:0008A5", "Arms VR2 Silver"], ["DD - Legend Iron Armor.esp:0008AD", "Pants Silver"],
-      ["DD - Legend Iron Armor.esp:0008AE", "Pants V1 Silver"], ["DD - Legend Iron Armor.esp:000897", "Boot Silver"]],
-      "heavy": ["DD - Legend Iron Armor.esp:000890", "DD - Legend Iron Armor.esp:00089D", "DD - Legend Iron Armor.esp:0008AD", "DD - Legend Iron Armor.esp:0008AE", "DD - Legend Iron Armor.esp:000897"],
-      "items": [["Immersive Weapons.esp:0A1111", "Mighty Steel Greatsword"], ["Skyrim.esm:0214F7", "Pale Guard's Shield"], ["Dawnguard.esm:000801", "Crossbow"],
+    {"name": "Gregor", "npc": "HearthFires.esm:00521E", "_note": "Elmlock (giáp nhẹ, đổi sang nặng). Mũ trùm bản hạ xuống lưng.", "outfit": [
+      ["ksmc_Elmlock.esp:000801", "Armor"], ["ksmc_Elmlock.esp:000802", "Gloves"], ["ksmc_Elmlock.esp:000800", "Boots"], ["ksmc_Elmlock.esp:00080E", "Hood (Lowered)"]],
+      "heavy": ["ksmc_Elmlock.esp:000801", "ksmc_Elmlock.esp:000802", "ksmc_Elmlock.esp:000800", "ksmc_Elmlock.esp:00080E"],
+      "items": [["ksmc_Elmlock.esp:000811", "Elmlock Blade (cùng mod, 2 tay)"], ["Skyrim.esm:0214F7", "Pale Guard's Shield"], ["Dawnguard.esm:000801", "Crossbow"],
                 ["Dawnguard.esm:000BB3", "Steel Bolt", 30]]},
     {"name": "Valdimar", "npc": "HearthFires.esm:00521B", "outfit": [
       ["Imp_Iron Battlemage.esp:000D62", "Iron Battlemage Armor"], ["Imp_Iron Battlemage.esp:000D64", "Boots"],

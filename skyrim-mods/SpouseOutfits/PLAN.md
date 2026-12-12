@@ -25,8 +25,8 @@ Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên 
   - Hilund / Rookie Warrior: ống quần to bằng giày ngay trong mesh gốc. Tool bỏ phần quần nằm trong giày, thu mép ở miệng giày.
     Mesh quần này chỉ hợp khi mặc kèm giày của bộ.
 - **Khiên Hold**: đủ 8 housecarl. Thêm Hjaalmarch (0214EF) cho Valdimar, Pale (0214F7) cho Gregor (đeo lưng).
-- **Đổi bộ lần 3** (người dùng chọn): Argis, Gregor, xem bảng dưới. Trong game giày Legend Iron của Gregor lún hẳn bàn chân, đang chọn bộ khác: Elmlock (gót 0, giáp nhẹ, có Elmlock Blade 2 tay) hoặc Ebonscale (gót 5.0, bó sát). Gregor lấy tấm ngực **Ver.2** (hở phần trên ngực
-  và lưng; Ver.1 `000892` là bản che kín), Arms VL2/VR2 (bản không đệm vai).
+- **Đổi bộ lần 3** (người dùng chọn): Argis, Gregor, xem bảng dưới. Gregor đã thử Legend Iron rồi bỏ: xóa dấu gót 3.0 thì lún hẳn bàn chân.
+  Ebonscale cũng loại (gót nhọn 5.0).
 - **Sửa link hỏng trong mesh** (`fix_links`, tự chạy trong `--merge`): đường dẫn texture khai trong `merge.texture_fix`; link `.tri`
   trỏ tới file không có thì trỏ về file `.tri` của chính mesh.
 - **`--keep-ids <SpouseOutfits.esp cũ>`**: build lại mà giữ FormID của đồ đã có, đồ mới nối vào cuối.
@@ -38,7 +38,7 @@ Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên 
 |---|---|---|---|
 | Lydia | Royal Vanguard (Aokili) | nặng | Royal Queen Lance (cùng mod) + khiên Whiterun |
 | Argis | Ebony Dwarven Armor (Gigaduex), bỏ mũ, gót 0 | nặng | giữ |
-| Gregor | DD Legend Iron Silver, tấm ngực Ver.2, không giáp vai, không mũ (gót 3.0, xóa) | nặng | giữ |
+| Gregor | Elmlock (Kreis): Armor, Gloves, Boots, Hood bản hạ xuống (gót 0, không SMP) | nhẹ → nặng | Elmlock Blade (2 tay, cùng mod), giữ khiên Pale + Crossbow |
 | Alessandra | EGIL Demon Hunter II Templar (như cũ). Đã thử Ashtoreth Cleric rồi bỏ: dây và medal kim loại của tác giả lắc/co như vải | nặng | Templar Sword (cùng mod) |
 | Iona | Ebony Valkyrie (Boots phẳng) | nặng | giữ |
 | Jordis | Ashtoreth Akatosh Paladin (gót 2.6, xóa) | nặng | giữ |
