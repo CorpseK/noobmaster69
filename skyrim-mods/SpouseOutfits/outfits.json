@@ -10,18 +10,25 @@
     "asset_separator": "NSFW Armory",
     "asset_mods": ["Bodyslide & OutfitStudio Output", "Publican Outfits for Innkeepers - CBBE 3BA",
       "Dwemer Researcher Armor and Outfit by Xtudo - Bodyslide - CBBE 3BA", "Colovian Leather Armors 3BA",
-      "Wolf Leather Armor for BHUNP HIMBO CBBE 3BA"],
+      "Wolf Leather Armor for BHUNP HIMBO CBBE 3BA", "Improved Dwarven Armor and Dwemer Ebony Sentinel - 3BA Bosyslides"],
     "not_asset_mods": ["SpouseOutfits", "SpouseOutfits - Clean Plugins", "SpouseOutfits Merged"],
     "keep_external": [],
     "max_texture": 1024,
     "max_small_texture": 512,
     "small_texture_words": ["necklace", "ring", "bracelet", "amulet", "circlet", "jewel", "nails", "emblem", "metalbuckle"],
     "bodyslide_skip_words": ["BHUNP", "UUNP", "UBE", "HIMBO"],
+    "_only_used_doc": "Mod có quá nhiều biến thể: chỉ copy dự án BodySlide của mesh thật sự dùng.",
+    "bodyslide_only_used": ["DD - Legend Iron Armor CBBE 3BA", "Improved Dwarven Armor and Dwemer Ebony Sentinel - 3BA Bosyslides"],
     "_cbpc_doc": "Vải SMP cần lắc: xương vải có tên bắt đầu bằng bones, trong mesh có đường dẫn chứa meshes, gắn vào xương váy XPMSSE và sinh cấu hình CBPC cho npc (tools/rebind.py). Xương SMP còn lại tự gắn cứng vào thân.",
-    "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]}],
+    "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]},
+      {"meshes": ["Cleric Dress"], "bones": ["Ash_B"], "npc": ["Skyrim.esm:013347"]}],
+    "_texture_fix_doc": "Đường dẫn texture tác giả ghi nhầm trong mesh: thay phần đầu from bằng to.",
+    "texture_fix": [{"mesh": "Armor\\Gigaduex\\Dwarven\\Ebony\\Dwarvenbootsf", "shape": "Joint", "from": "textures\\armor\\gigaduex\\dwarven\\f\\", "to": "textures\\armor\\gigaduex\\dwarven\\ebony\\"}],
     "_clip_doc": "Chống xuyên đồ (tools/clipfix.py). morphs: mảnh giáp thiếu slider của body thì lấy slider từ below_shape (OBody đổi dáng là giáp đi theo). tuck: bỏ phần ống quần dưới cut (nằm trong giày), thu phần trên vào depth, giảm dần tới top.",
     "clip_fix": {
-      "morphs": [{"mesh": "armor\\OrcMarauder\\OrcMarauderCuirassF", "below_shape": "3BA", "skip": ["3BA"]}],
+      "morphs": [{"mesh": "armor\\OrcMarauder\\OrcMarauderCuirassF", "below_shape": "3BA", "skip": ["3BA"]},
+        {"mesh": "armor\\DD - Legend Iron\\DD - Legend Iron Armor Ver.2 Silver", "below": "armor\\DD - Legend Iron\\DD - Legend Iron Bodice V2 Silver", "below_shape": "3BA"},
+        {"mesh": "Armor\\Gigaduex\\Dwarven\\Ebony\\Dwarvengauntletsf", "below": "Armor\\Gigaduex\\Dwarven\\Ebony\\Dwarvenarmorf", "below_shape": "Tights", "skip": ["Hands"]}],
       "tuck": [{"mesh": "armor\\rookiewarrior\\rookiewarriorpants", "shape": "pants", "cut": 31, "top": 40, "depth": 2.2}]
     }
   },
@@ -109,10 +116,10 @@
       ["RoyalVanguardArmor.esp:000016", "Stockings"], ["RoyalVanguardArmor.esp:000017", "Tassets"],
       ["RoyalVanguardArmor.esp:000018", "Vambraces"]],
       "items": [["RoyalVanguardArmor.esp:000019", "Royal Queen Lance (cùng mod, 1 tay)"], ["Skyrim.esm:0214E0", "Whiterun Guard's Shield"], ["Skyrim.esm:068C57", "Nord Hero Bow"], ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
-    {"name": "Argis the Bulwark", "npc": "Skyrim.esm:0A2C8C", "_note": "Dwemer Researcher (giáp nhẹ, đổi sang nặng).", "outfit": [
-      ["DwemerResearcherArmor.esp:000802", "Cuirass"], ["DwemerResearcherArmor.esp:00080D", "Gauntlets"],
-      ["DwemerResearcherArmor.esp:000800", "Boots"], ["DwemerResearcherArmor.esp:000808", "Amulet"]],
-      "heavy": ["DwemerResearcherArmor.esp:000802", "DwemerResearcherArmor.esp:00080D", "DwemerResearcherArmor.esp:000800"], "items": [["Immersive Weapons.esp:0747B8", "Eastern Dwemer Sword"], ["Skyrim.esm:0214DC", "Markarth Guard's Shield"], ["Dawnguard.esm:00B647", "Dwarven Crossbow"], ["Dawnguard.esm:00D099", "Dwarven Bolt", 30]]},
+    {"name": "Argis the Bulwark", "npc": "Skyrim.esm:0A2C8C", "_note": "Ebony Dwarven (Gigaduex). Bỏ mũ (che mặt).", "outfit": [
+      ["GirlHeavyArmorEbonyDwarven.esp:00087E", "Cuirass"], ["GirlHeavyArmorEbonyDwarven.esp:00087F", "Gauntlets"],
+      ["GirlHeavyArmorEbonyDwarven.esp:00087D", "Boots"]],
+      "items": [["Immersive Weapons.esp:0747B8", "Eastern Dwemer Sword"], ["Skyrim.esm:0214DC", "Markarth Guard's Shield"], ["Dawnguard.esm:00B647", "Dwarven Crossbow"], ["Dawnguard.esm:00D099", "Dwarven Bolt", 30]]},
     {"name": "Iona", "npc": "Skyrim.esm:0A2C91", "_note": "Ebony Valkyrie, dùng Boots phẳng. Bỏ mũ.", "outfit": [
       ["EbonyValkyrie.esp:000D68", "Chestplate"], ["EbonyValkyrie.esp:000D6A", "Gloves"],
       ["EbonyValkyrie.esp:000D67", "Boots (phẳng, không dùng Heels)"], ["EbonyValkyrie.esp:000801", "Elbows"],
@@ -127,10 +134,11 @@
     {"name": "Calder", "npc": "Skyrim.esm:0A2C90", "_note": "Bỏ Crown (to, che mặt).", "outfit_ref": ["SteelheartArmors.esp:000D85", "ArmorWildlingOutfit2: Mail, Boots, Gauntlets"],
       "items": [["Dragonborn.esm:01CDB2", "Nordic War Axe"], ["Skyrim.esm:0214EB", "Windhelm Guard's Shield"],
                 ["Dragonborn.esm:026232", "Nordic Bow"], ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
-    {"name": "Gregor", "npc": "HearthFires.esm:00521E", "outfit": [
-      ["Sovngarde Steel Armor and Weapons.esp:000D88", "Cuirass"], ["Sovngarde Steel Armor and Weapons.esp:000D86", "Boots"],
-      ["Sovngarde Steel Armor and Weapons.esp:000D84", "Gauntlets"], ["Sovngarde Steel Armor and Weapons.esp:000800", "Circlet"],
-      ["Sovngarde Steel Armor and Weapons.esp:000801", "Amulet"]],
+    {"name": "Gregor", "npc": "HearthFires.esm:00521E", "_note": "DD Legend Iron, tấm ngực Ver.2 Silver. Không giáp vai, không đệm vai của Arms, không mũ.", "outfit": [
+      ["DD - Legend Iron Armor.esp:000890", "Bodice V2 Silver"], ["DD - Legend Iron Armor.esp:000893", "Chest Plate02 Silver"], ["DD - Legend Iron Armor.esp:00089D", "Arms Silver (găng)"],
+      ["DD - Legend Iron Armor.esp:0008A1", "Arms VL2 Silver"], ["DD - Legend Iron Armor.esp:0008A5", "Arms VR2 Silver"], ["DD - Legend Iron Armor.esp:0008AD", "Pants Silver"],
+      ["DD - Legend Iron Armor.esp:0008AE", "Pants V1 Silver"], ["DD - Legend Iron Armor.esp:000897", "Boot Silver"]],
+      "heavy": ["DD - Legend Iron Armor.esp:000890", "DD - Legend Iron Armor.esp:00089D", "DD - Legend Iron Armor.esp:0008AD", "DD - Legend Iron Armor.esp:0008AE", "DD - Legend Iron Armor.esp:000897"],
       "items": [["Immersive Weapons.esp:0A1111", "Mighty Steel Greatsword"], ["Skyrim.esm:0214F7", "Pale Guard's Shield"], ["Dawnguard.esm:000801", "Crossbow"],
                 ["Dawnguard.esm:000BB3", "Steel Bolt", 30]]},
     {"name": "Valdimar", "npc": "HearthFires.esm:00521B", "outfit": [
@@ -212,10 +220,10 @@
       ["MM2K_Wayward_Ranger.esp:000858", "Gloves (Black)"]],
       "items": [["Skyrim.esm:01399E", "Elven Dagger"], ["Immersive Weapons.esp:002ABD", "Springsteel Bow"],
                 ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
-    {"name": "Alessandra", "npc": "Skyrim.esm:013347", "outfit": [
-      ["EGIL DHII Templar.esp:000800", "Templar Tabbard"], ["EGIL DHII Templar.esp:000806", "Pauldron"],
-      ["EGIL DHII Templar.esp:000804", "Gauntlets"], ["EGIL DHII Templar.esp:000805", "Sabatons"]],
-      "items": [["EGIL DHII Templar.esp:000812", "Templar Sword"]]},
+    {"name": "Alessandra", "npc": "Skyrim.esm:013347", "_note": "Ashtoreth Cleric (áo liền yếm, vải SMP chuyển CBPC).", "outfit": [
+      ["[Ashtoreth] Cleric Armor.esp:000805", "Dress"], ["[Ashtoreth] Cleric Armor.esp:000807", "Gauntlets"],
+      ["[Ashtoreth] Cleric Armor.esp:000804", "Boots"], ["[Ashtoreth] Cleric Armor.esp:000806", "Circlet"]],
+      "items": [["PrvtI_HeavyArmory.esp:012730", "Silver Mace"]]},
     {"name": "Bagrak", "npc": "Skyrim.esm:019955", "_note": "Sellsword.", "outfit": [
       ["[FB] Sellsword Armor.esp:000D65", "Armor (kèm giày, gót 0.5)"], ["[FB] Sellsword Armor.esp:000801", "Gloves"],
       ["[FB] Sellsword Armor.esp:000844", "Pouches"], ["[FB] Sellsword Armor.esp:00084A", "Shoulders"]],

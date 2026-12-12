@@ -19,6 +19,7 @@ output, the texture-optimized mod) are copied; files from other mods (body skin,
 archives are reported and left alone. BodySlide projects (CalienteTools) of the asset mods are copied too,
 so BodySlide still builds the outfits with the original mods disabled.
 """
+import html
 import os
 import re
 import shutil
@@ -202,12 +203,24 @@ class Merger:
                 self.want(key, "temper")
 
     # ---- writing ---------------------------------------------------------------
-    def allocate(self, first):
+    def allocate(self, first, old=None):
+        """old: {(type, EDID lowercase): local id} of the last build: records it knows keep their id, the rest goes
+        to the end (ids of dropped records are not given out again)."""
         order = sorted(self.keep, key=lambda k: (COPY_TYPES.index(self.keep[k].t), k))
         self.keep = {k: self.keep[k] for k in order}
-        for i, k in enumerate(order):
+        old, seen, rest = old or {}, {}, []
+        for k in order:
+            e = (self.keep[k].edid() or "").lower()
+            seen[e] = seen.get(e, 0) + 1
+            known = old.get((self.keep[k].t, e if seen[e] == 1 else f"{e}_{seen[e]}")) if e else None
+            if known is None:
+                rest.append(k)
+            else:
+                self.new_ids[k] = known
+        first = max([first - 1, *old.values()]) + 1
+        for i, k in enumerate(rest):
             self.new_ids[k] = first + i
-        return first + len(order)
+        return first + len(rest)
 
     def mapper(self, midx):
         """(plugin, local) -> FormID in our plugin's numbering. None = unsupported (drop)."""
@@ -582,9 +595,24 @@ def collect_assets(vfs, mesh_paths, texture_paths, asset_mods, report, game=froz
     return copy
 
 
-def copy_bodyslide(vfs, asset_mods, out_dir, skip_words=()):
+def used_slider_sets(osp, used):
+    """Text of a .osp with only the sets whose output mesh is in used (paths, lowercase) -> (text, data folders)"""
+    folders = set()
+
+    def keep(m):
+        tag = {t: html.unescape(v) for t, v in re.findall(r"<(DataFolder|OutputPath|OutputFile)\b[^>]*>([^<]*)<", m[0])}
+        base = norm(tag.get("OutputPath", "") + "\\" + tag.get("OutputFile", ""))
+        if not any(base + x in used for x in ("_1.nif", "_0.nif", ".nif")):
+            return ""
+        folders.add(tag.get("DataFolder", "").lower())
+        return m[0]
+    return re.sub(r"[ \t]*<SliderSet name=.*?</SliderSet>\s*?\n", keep, osp, flags=re.S), folders
+
+
+def copy_bodyslide(vfs, asset_mods, out_dir, skip_words=(), only_used=(), used=frozenset()):
     """CalienteTools (BodySlide projects + shape data) of every asset mod -> out_dir. Files or folders whose
-    name holds one of skip_words (other body types: BHUNP, UBE...) are left out. Returns file count."""
+    name holds one of skip_words (other body types: BHUNP, UBE...) are left out. From the mods in only_used (big
+    sets with many variants) only the projects of the meshes in used are copied. Returns file count."""
     n = 0
     skip = [w.lower() for w in skip_words]
     for name, root in vfs.mods:
@@ -592,6 +620,26 @@ def copy_bodyslide(vfs, asset_mods, out_dir, skip_words=()):
             continue
         src = next((os.path.join(root, d) for d in os.listdir(root) if d.lower() == "calientetools"), None)
         if not src:
+            continue
+        if name in only_used:
+            base, folders = os.path.join(src, "BodySlide"), set()
+            out = os.path.join(out_dir, "CalienteTools", "BodySlide")
+            os.makedirs(os.path.join(out, "SliderSets"), exist_ok=True)
+            for f in os.listdir(os.path.join(base, "SliderSets")):
+                with open(os.path.join(base, "SliderSets", f), encoding="utf-8-sig", newline="") as fh:
+                    text, found = used_slider_sets(fh.read(), used)
+                if found:
+                    folders |= found
+                    with open(os.path.join(out, "SliderSets", f), "w", encoding="utf-8", newline="") as fh:
+                        fh.write(text)
+                    n += 1
+            for d in os.listdir(os.path.join(base, "ShapeData")):
+                if d.lower() in folders:
+                    for f in os.listdir(os.path.join(base, "ShapeData", d)):
+                        if f.lower().endswith((".nif", ".osd", ".bsd")):
+                            os.makedirs(os.path.join(out, "ShapeData", d), exist_ok=True)
+                            shutil.copy2(os.path.join(base, "ShapeData", d, f), os.path.join(out, "ShapeData", d, f))
+                            n += 1
             continue
         for dp, dirs, files in os.walk(src):
             dirs[:] = [d for d in dirs if not any(w in d.lower() for w in skip)]
@@ -751,6 +799,48 @@ def smp_meshes(root, report):
                     if b"HDT Skinned Mesh Physics Object" in f.read():
                         n += 1
                         report.append(f"SMP mesh: {os.path.relpath(p, root)}")
+    return n
+
+
+def fix_links(out_dir, cfg, report):
+    """Repair links authors left wrong in built meshes. -> meshes changed
+    - cfg: [{"mesh": path below meshes without _0/_1.nif, "shape", "from", "to"}]: texture paths of a shape.
+    - BODYTRI pointing to a .tri that is not there, while the mesh has its own: without it OBody does not move the shape."""
+    import niftex
+    root, n = os.path.join(out_dir, "meshes"), 0
+    for dp, _, files in os.walk(root):
+        for f in files:
+            if not f.lower().endswith(("_0.nif", "_1.nif")):
+                continue
+            path = os.path.join(dp, f)
+            rel = os.path.relpath(path, root)[:-6]
+            todo = [c for c in cfg if norm(c["mesh"]) == norm(rel)]
+            own = rel + ".tri"
+            with open(path, "rb") as fh:
+                if not todo and b"BODYTRI" not in fh.read():
+                    continue
+            nif = niftex.Nif(path)
+            bad = [i for i, s in enumerate(nif.strings) if s.lower().endswith(".tri") and s.lower() != own.lower()
+                   and not os.path.exists(os.path.join(root, norm(s).removeprefix("meshes\\")))]
+            if not os.path.exists(os.path.join(root, own)):
+                bad = []
+            for i in bad:
+                report.append(f"slider file link repaired: {os.path.relpath(path, root)}: {nif.strings[i]}")
+                nif.set_string(i, own)
+            hits = 0
+            for c in todo:
+                for i in range(len(nif.blocks)):
+                    if nif.type_of(i) in ("BSTriShape", "BSSubIndexTriShape") and nif.shape_info(i)[0] == c["shape"]:
+                        ts = nif.shader_texture_set(nif.shape_info(i)[1])
+                        old = nif.texture_set(ts)
+                        new = [c["to"] + p[len(c["from"]):] if norm(p).startswith(norm(c["from"])) else p for p in old]
+                        if new != old:
+                            nif.set_texture_set(ts, new)
+                            hits += 1
+                            report.append(f"texture path repaired: {os.path.relpath(path, root)} {c['shape']}")
+            if bad or hits:
+                nif.save(path)
+                n += 1
     return n
 
 

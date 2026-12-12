@@ -186,7 +186,8 @@ def remap_subs(subs, src_masters, src_plugin, midx):
     return out
 
 
-def build_plugin(outfits, masters, overrides=(), merged=None, fix_ids=(FIX_MGEF, FIX_SPEL), mapref=None):
+def build_plugin(outfits, masters, overrides=(), merged=None, fix_ids=(FIX_MGEF, FIX_SPEL), mapref=None,
+                 next_id=0):
     """outfits: list of (edid, [(plugin, local)]); overrides: [(plugin, local, (masters, flags, subs))].
     merged: {type: [record bytes]} copied from outfit mods (--merge); mapref: (plugin, local) -> FormID
     for outfit pieces (default: plugin must be a master). Returns plugin bytes."""
@@ -240,7 +241,7 @@ def build_plugin(outfits, masters, overrides=(), merged=None, fix_ids=(FIX_MGEF,
         if data:
             grup += group(t, data)
     count = len(outfits) + len(overrides) + 2 + n_merged
-    hedr = struct.pack("<fiI", 1.71, count, max(fix_mgef, fix_spel) + 1)
+    hedr = struct.pack("<fiI", 1.71, count, max(next_id, fix_mgef + 1, fix_spel + 1))
     head = sub("HEDR", hedr) + sub("CNAM", zstr("SpouseOutfits"))
     head += sub("SNAM", zstr("Outfits for female NPCs, distributed by SpouseOutfits_DISTR.ini (SPID)."
                                 + (" Outfit mods merged in." if is_merge else "")))
@@ -416,10 +417,18 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
                     raise om.MergeError(f"{npc['name']}: heavy piece {r} is not from a merged mod")
                 heavy_keys.add((p.lower(), l))
         mg.add_tempers()
-        nxt = mg.allocate(0x800 + len(outfits))
-        fix_ids = (nxt, nxt + 1)
-        if fix_ids[1] > 0xFFF:
-            raise om.MergeError(f"{fix_ids[1] - 0x7FF} records: more than an ESL plugin holds (2048 from 0x800)")
+        old = {}
+        if a.keep_ids:  # FormIDs of the last build stay: a save or console command made with it keeps working
+            for t, f, _, d in esp.load(a.keep_ids)[2]:
+                old[t, dict(esp.subrecords(d)).get("EDID", b"").rstrip(b"\0").decode("cp1252").lower()] = f & 0xFFF
+            was = [e for _, e in sorted((i, e) for (t, e), i in old.items() if t == "OTFT")]
+            if was != [e.lower() for e, _ in outfits]:
+                raise om.MergeError("--keep-ids: the old plugin has other outfits, so its numbers do not fit")
+        nxt = mg.allocate(0x800 + len(outfits), old)
+        fix_ids = (old.get(("MGEF", "so_fixoutfiteffect"), nxt), old.get(("SPEL", "so_fixoutfitability"), nxt + 1))
+        top = max(nxt - 1, *fix_ids)
+        if top > 0xFFF:
+            raise om.MergeError(f"{top - 0x7FF} records: more than an ESL plugin holds (2048 from 0x800)")
 
         need = mg.external_refs() | {"skyrim.esm"}
         need |= {p.lower() for _, pcs in outfits for p, _ in pcs if p.lower() not in merged}
@@ -442,13 +451,13 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
         k = (p.lower(), l)
         return (out_plugin, mg.new_ids[k]) if k in mg.new_ids else (p, l)
 
-    data, ids = build_plugin(outfits, masters, (), groups, fix_ids, mapref)
+    data, ids = build_plugin(outfits, masters, (), groups, fix_ids, mapref, top + 1)
     counts = {t: len(v) for t, v in groups.items()}
     print(f"merged {len(merged)} plugin(s): " + ", ".join(sorted(pl.names.get(x, x) for x in merged)))
     extra = sorted(set(readers) - merged)
     if extra:
         print("  overrides read from: " + ", ".join(pl.names.get(x, x) for x in extra))
-    print(f"copied records: {counts}, outfits {len(outfits)}, last FormID {fix_ids[1]:03X} (ESL limit FFF)")
+    print(f"copied records: {counts}, outfits {len(outfits)}, last FormID {top:03X} (ESL limit FFF)")
 
     vfs = om.VFS(a.mo2, a.profile)
     asset_mods = set(m.get("asset_mods", []))
@@ -484,7 +493,8 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
         print(f"copied {len(files)} asset file(s) to {a.out}")
         if any(os.path.realpath(d) == out_real for _, d in vfs.mods if _ in asset_mods):
             print("WARNING: --out is one of the asset mods")
-        n = om.copy_bodyslide(vfs, asset_mods, a.out, m.get("bodyslide_skip_words", []))
+        n = om.copy_bodyslide(vfs, asset_mods, a.out, m.get("bodyslide_skip_words", []),
+                              m.get("bodyslide_only_used", []), files.keys())
         print(f"copied {n} BodySlide file(s) (CalienteTools)")
         if m.get("strip_heels", True):
             hn = om.strip_heels_tree(a.out, report)
@@ -494,6 +504,7 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
             import rebind
             rn = rebind.cloth_step(a.out, rebind.Skeleton(skel[1]), m.get("cbpc_cloth", []), report)
             print(f"rebound cloth bones in {rn} mesh(es)")
+        print(f"repaired links in {om.fix_links(a.out, m.get('texture_fix', []), report)} mesh(es)")
         if m.get("clip_fix"):
             import clipfix
             print(f"fixed clipping in {clipfix.clip_step(a.out, m['clip_fix'], report)} file(s)")
@@ -520,6 +531,7 @@ def main():
     ap.add_argument("--spec", default=SPEC)
     ap.add_argument("--out", help="folder for SpouseOutfits.esp and SpouseOutfits_DISTR.ini")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--keep-ids", help="--merge: last built SpouseOutfits.esp; its records keep their FormIDs")
     ap.add_argument("--merge", action="store_true",
                     help="copy the outfit mods' records and assets into the output (one plugin, outfit mods can be "
                          "disabled); see outfit_merge.py and the 'merge' block of outfits.json")

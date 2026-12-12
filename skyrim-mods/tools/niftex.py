@@ -86,6 +86,17 @@ class Nif:
     def string(self, idx):
         return self.strings[idx] if 0 <= idx < len(self.strings) else None
 
+    def set_string(self, idx, text):
+        """Replace a header string (everything that uses this index gets the new text)."""
+        r = Reader(self.after_sizes)
+        r.u32(); r.u32()
+        for _ in self.strings:
+            r.sized()
+        self.strings[idx] = text
+        enc = [sized_bytes(s) for s in self.strings]
+        self.after_sizes = (struct.pack("<II", len(enc), max(len(e) - 4 for e in enc)) + b"".join(enc)
+                            + self.after_sizes[r.p:])
+
     # --- texture sets -------------------------------------------------------
     def texture_set(self, i):
         r = Reader(self.blocks[i])
