@@ -488,6 +488,9 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
         if m.get("strip_heels", True):
             hn = om.strip_heels_tree(a.out, report)
             print(f"removed heel markers from {hn} mesh(es)")
+        sn = om.smp_meshes(a.out, report)
+        if sn:
+            print(f"WARNING: {sn} mesh(es) use SMP physics (see merge_report.txt)")
         if a.texconv:
             done = om.shrink_textures(files, a.out, a.texconv, m.get("max_texture", 1024),
                                       m.get("max_small_texture", 512), m.get("small_texture_words", []), report)

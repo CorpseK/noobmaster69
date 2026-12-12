@@ -1,17 +1,51 @@
 # SpouseOutfits: trang phục + vũ khí cho NPC nữ (bản CHỐT)
 
-## Thay đổi 2026-12-12 (đang làm)
-- **Bỏ khỏi mod** (người dùng quyết): Annekke Crag-Jumper, Muiri, Mirabelle Ervine.
+## Thay đổi 2026-12-12 (đã chốt, chưa test trong game)
+Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên ở đây. Món cụ thể (FormID) xem `outfits.json`.
+- **Bỏ khỏi mod**: Annekke Crag-Jumper, Muiri, Mirabelle Ervine. **Bỏ toàn bộ mod Deze** (tắt 4 mod Deze trong MO2).
 - **Gộp mod**: `build_spouse_outfits.py --merge` copy đồ (ARMO/ARMA/TXST/KYWD, vũ khí đi kèm bộ đồ, công thức temper)
   + mesh/texture/BodySlide của các mod trang phục vào **một** `SpouseOutfits.esp` (ESL, master chỉ còn vanilla).
   Plugin của Heavy Armory / Immersive Weapons / LotD vẫn ngoài (SPID trỏ thẳng). Tắt toàn bộ mod trong separator
-  "NSFW Armory" của MO2 sau khi bản gộp chạy ổn. FormID đổi → dùng cho lần chơi mới. Không còn cần "SpouseOutfits -
-  Clean Plugins" (chỉ copy record cần dùng) và "SpouseOutfits - Texture Optimized" (texture được thu nhỏ lúc copy).
-  Đồ có enchant của mod (Hunting Grounds, Lacey Ranger Bow) mất enchant; ghi trong `merge_report.txt`.
-- **Giày phẳng**: người dùng bỏ Heels Fix (lag, freeze khi nhiều NPC đánh nhau). Mọi bộ mới/thay thế phải giày phẳng
-  (HH_OFFSET/SDTA = 0). Tool in ra món nào có gót (`high heels:` trong report).
-- **Thay toàn bộ đồ Deze** (quá hở, không hợp nhân vật): Dravynea, Avrusa, Ghorza, Sylgja, Hilund, Argis, Brelyna.
-  Ưu tiên ELLE (Ellxe), NSFW vừa phải, hợp lai lịch. Chưa chốt.
+  "NSFW Armory" của MO2 sau khi bản gộp chạy ổn. FormID đổi → dùng cho lần chơi mới. Đồ có enchant của mod mất enchant.
+- **Giày phẳng**: người dùng bỏ Heels Fix (lag, freeze). Tool **xóa mọi dấu gót** (HH_OFFSET/SDTA) trong mesh và
+  ShapeData khi gộp, nên gót thấp (≤ ~3, mũi giày lún ≤ 3 đơn vị) chấp nhận được. Gót cao (Knight Winds 6, Knight of the
+  Village 6, Elven Assassin 9) vẫn bị loại vì sẽ lún sàn. Đo: `nif_heel` + điểm thấp nhất của mesh giày.
+- **SMP**: tool ghi `SMP mesh:` vào `merge_report.txt`. Akatosh Paladin có "skirt" SMP ngắn (hông đến giữa đùi), giữ.
+- **Vũ khí** (2026-12-12): pháp sư chỉ cần một món 1 tay để dùng khi hết magicka (không nhất thiết dao găm).
+  Ưu tiên vũ khí cùng mod; housecarl vẫn giữ khiên Hold. Nhờ Immersive Equipment Displays, khiên thừa đeo trên lưng cũng đẹp.
+
+| NPC | Trang phục | Loại | Vũ khí mới / ghi chú |
+|---|---|---|---|
+| Lydia | Royal Vanguard (Aokili) | nặng | Royal Queen Lance (cùng mod) + khiên Whiterun |
+| Argis | Xtudo Dwemer Researcher | nhẹ → nặng | giữ |
+| Iona | Ebony Valkyrie (Boots phẳng) | nặng | giữ |
+| Jordis | Ashtoreth Akatosh Paladin (gót 2.6, xóa) | nặng | giữ |
+| Uthgerd | Vindicator (Aokili), giữ Apron | nặng | giữ |
+| Hilund | Rookie Warrior (FafnyB) | nặng | giữ |
+| Rayya | Sentinel Knight (FafnyB) | nặng | 2× Sentinel Sword (thích song kiếm) + khiên Falkreath |
+| Jenassa | Obi's Wyrm Slayer | nhẹ | giữ |
+| Serana | Dread Sovereign (Boots Flat) | nhẹ | Soulbinder Sword (cùng mod) |
+| Ugor | Kestrel (FafnyB) | nhẹ | Orcish Bow (Lacey Ranger Bow mất theo bộ cũ) |
+| Bagrak | Sellsword (FafnyB, gót 0.5) | nhẹ | thêm Hawk Dagger (cùng mod) |
+| Temba | Northgirl | nhẹ | Iron Hunter's Spear (IW) |
+| Illia | Witch Slayer (FafnyB) | nhẹ | Witchbane Sword (cùng mod) |
+| Angi | Ufoksen Reinforced Leather | nhẹ | giữ |
+| Ganna | Aokili Senecio (thép) | nhẹ | giữ |
+| Gemma | giữ Obi's Traveler's Romper | | giữ |
+| Camilla | Xtudo Colovian Leather (3BA Nekomata17) | quần áo | giữ |
+| Bolfrida | ELLE Tavern Maid (đồ cũ của Ysolda, gót 1.7) | quần áo | giữ |
+| Ysolda | Publican Outfits | quần áo | giữ |
+| Faralda | Mage's Daily Outfit (đồ cũ của Aduri) | nhẹ | giữ |
+| Aduri | Roaming Girl's Attire (gót 2.0) | nhẹ | giữ |
+| Brelyna | Morrowind Netch Leather | nhẹ | thêm Netch Leather Shield (đeo lưng) |
+| Dravynea | ELLE October Seer | nhẹ | giữ |
+| Avrusa | Ashlander Apparel (bản quần áo) | quần áo | giữ |
+| Ghorza | Wolf Leather Armor | nhẹ | giữ |
+| Sylgja | Cold Foreigner (bản quần áo, bỏ Fur FSMP và Coat, gót 0.37) | quần áo | giữ |
+
+Mod không ai dùng nữa sau đợt này: ELLE Warrior, Knight Winds, Goddess of War V2, Elven Assassin, Sparrows Mage,
+Mageali, Dark Rebel, ZK Rogue, Ginnungagap, J3 Elegant Explorer, Knight of the Village, Lacey Ranger, BDE, Obi's Skirt and
+Shirt, Simple Ancient Nord Dress, Deze (4 mod). Đã loại vì gót cao hoặc lý do khác: xem bộ nhớ dự án.
 
 Chia bằng **SPID** (`SpouseOutfits_DISTR.ini`, lọc theo base FormID của từng NPC). Bảng dưới là bản chốt cuối cùng;
 lịch sử lựa chọn xem trong git log của file này.

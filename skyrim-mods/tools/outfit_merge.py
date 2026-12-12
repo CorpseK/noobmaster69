@@ -710,6 +710,20 @@ def strip_heels_tree(root, report):
     return n
 
 
+def smp_meshes(root, report):
+    """Report every .nif under root that carries HDT-SMP physics (no SMP in this setup: such pieces hang stiff)."""
+    n = 0
+    for d, _, fs in os.walk(root):
+        for fn in fs:
+            if fn.lower().endswith(".nif"):
+                p = os.path.join(d, fn)
+                with open(p, "rb") as f:
+                    if b"HDT Skinned Mesh Physics Object" in f.read():
+                        n += 1
+                        report.append(f"SMP mesh: {os.path.relpath(p, root)}")
+    return n
+
+
 def outfit_heels(merger, vfs, outfits):
     """[(outfit edid, piece edid, heel height)] for every merged piece whose female mesh lifts the actor."""
     out = []
