@@ -691,9 +691,11 @@ def nif_heel(path):
 
 
 def strip_heels(path):
-    """Neutralise RaceMenu high-heel markers in a .nif in place: HH_OFFSET / SDTA extra data lose their name
-    (string index -1) so nothing finds them, and HH_OFFSET is set to 0. Block sizes stay the same.
+    """Neutralise RaceMenu high-heel markers in a .nif in place. The header string "HH_OFFSET" / "SDTA" is renamed to
+    "XX_OFFSET" / "XDTA" (same length, so nothing else moves) and HH_OFFSET values are set to 0. Blocks keep valid
+    names: an unnamed extra data block (string index -1) crashed the game while loading the mesh.
     Returns the heel height that was removed (0.0 = nothing to do)."""
+    import re
     import niftex
     try:
         with open(path, "rb") as f:
@@ -704,20 +706,19 @@ def strip_heels(path):
         nif = niftex.Nif(path)
     except (ValueError, OSError, struct.error):
         return 0.0
-    changed = False
     for i in range(len(nif.blocks)):
-        t = nif.type_of(i)
-        if t not in ("NiFloatExtraData", "NiStringExtraData"):
-            continue
-        name = (nif.string(struct.unpack_from("<i", nif.blocks[i], 0)[0]) or "").lower()
-        if (t, name) in (("NiFloatExtraData", "hh_offset"), ("NiStringExtraData", "sdta")):
-            struct.pack_into("<i", nif.blocks[i], 0, -1)
-            if t == "NiFloatExtraData":
+        if nif.type_of(i) == "NiFloatExtraData":
+            name = (nif.string(struct.unpack_from("<i", nif.blocks[i], 0)[0]) or "").lower()
+            if name == "hh_offset":
                 struct.pack_into("<f", nif.blocks[i], 4, 0.0)
-            changed = True
-    if changed:
-        nif.save(path)
-    return h if changed else 0.0
+    hdr = bytes(nif.after_sizes)
+    hdr2 = re.sub(rb"(?i)\x09\x00\x00\x00HH_OFFSET", b"\x09\x00\x00\x00XX_OFFSET", hdr)
+    hdr2 = re.sub(rb"(?i)\x04\x00\x00\x00SDTA", b"\x04\x00\x00\x00XDTA", hdr2)
+    if hdr2 == hdr:
+        return 0.0
+    nif.after_sizes = hdr2
+    nif.save(path)
+    return h
 
 
 def strip_heels_tree(root, report):
