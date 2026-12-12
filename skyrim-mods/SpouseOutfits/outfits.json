@@ -45,9 +45,9 @@
       ["Ashlander Apparel.esp:000806", "Boots and Leg Wraps (cloth)"],
       ["Ashlander Apparel.esp:000807", "Arm Wraps (cloth)"]],
       "items": [["Skyrim.esm:0139A6", "Glass Dagger"]]},
-    {"name": "Ghorza gra-Bagol", "npc": "Skyrim.esm:01339A", "_note": "Wolf Leather Armor.", "outfit": [
+    {"name": "Ghorza gra-Bagol", "npc": "Skyrim.esm:01339A", "_note": "Wolf Leather Armor. Bỏ Circlet (to, che mặt như mặt nạ).", "outfit": [
       ["LightWolfArmor.esp:000800", "Wolf Leather Armor"], ["LightWolfArmor.esp:000802", "Gauntlets"],
-      ["LightWolfArmor.esp:000801", "Boots"], ["LightWolfArmor.esp:000803", "Circlet"]],
+      ["LightWolfArmor.esp:000801", "Boots"]],
       "items": [["PrvtI_HeavyArmory.esp:013793", "Orcish Maul"], ["Skyrim.esm:01398D", "Orcish Bow"], ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
     {"name": "Morwen", "npc": "Dragonborn.esm:018FA9", "outfit": [
       ["[ELLE] Tribal Scout.esp:000800", "Upper"], ["[ELLE] Tribal Scout.esp:000801", "Lower"]],
