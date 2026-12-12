@@ -666,6 +666,50 @@ def nif_heel(path):
     return best
 
 
+def strip_heels(path):
+    """Neutralise RaceMenu high-heel markers in a .nif in place: HH_OFFSET / SDTA extra data lose their name
+    (string index -1) so nothing finds them, and HH_OFFSET is set to 0. Block sizes stay the same.
+    Returns the heel height that was removed (0.0 = nothing to do)."""
+    import niftex
+    try:
+        with open(path, "rb") as f:
+            up = f.read().upper()
+        if b"HH_OFFSET" not in up and b"SDTA" not in up:
+            return 0.0
+        h = nif_heel(path)
+        nif = niftex.Nif(path)
+    except (ValueError, OSError, struct.error):
+        return 0.0
+    changed = False
+    for i in range(len(nif.blocks)):
+        t = nif.type_of(i)
+        if t not in ("NiFloatExtraData", "NiStringExtraData"):
+            continue
+        name = (nif.string(struct.unpack_from("<i", nif.blocks[i], 0)[0]) or "").lower()
+        if (t, name) in (("NiFloatExtraData", "hh_offset"), ("NiStringExtraData", "sdta")):
+            struct.pack_into("<i", nif.blocks[i], 0, -1)
+            if t == "NiFloatExtraData":
+                struct.pack_into("<f", nif.blocks[i], 4, 0.0)
+            changed = True
+    if changed:
+        nif.save(path)
+    return h if changed else 0.0
+
+
+def strip_heels_tree(root, report):
+    """strip_heels on every .nif under root; one report line per mesh that had a heel."""
+    n = 0
+    for d, _, fs in os.walk(root):
+        for fn in fs:
+            if fn.lower().endswith(".nif"):
+                p = os.path.join(d, fn)
+                h = strip_heels(p)
+                if h:
+                    n += 1
+                    report.append(f"heel removed ({h:.2f}): {os.path.relpath(p, root)}")
+    return n
+
+
 def outfit_heels(merger, vfs, outfits):
     """[(outfit edid, piece edid, heel height)] for every merged piece whose female mesh lifts the actor."""
     out = []
