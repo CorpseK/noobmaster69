@@ -697,7 +697,7 @@ def nif_heel(path):
 def strip_heels(path):
     """Neutralise RaceMenu high-heel markers in a .nif in place. The header string "HH_OFFSET" / "SDTA" is renamed to
     "XX_OFFSET" / "XDTA" (same length, so nothing else moves) and HH_OFFSET values are set to 0. Blocks keep valid
-    names: an unnamed extra data block (string index -1) crashed the game while loading the mesh.
+    names: an unnamed extra data block (string index -1) is unusual and may not be safe in the game.
     Returns the heel height that was removed (0.0 = nothing to do)."""
     import re
     import niftex
