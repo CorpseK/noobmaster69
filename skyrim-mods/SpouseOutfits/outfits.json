@@ -51,11 +51,11 @@
       ["[ELLE] Tribal Scout.esp:000800", "Upper"], ["[ELLE] Tribal Scout.esp:000801", "Lower"]],
       "items": [["PrvtI_HeavyArmory.esp:030904", "Stalhrim Hatchet"], ["Immersive Weapons.esp:004340", "Black Mammoth Recurve Bow"],
                 ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
-    {"name": "Sylgja", "npc": "Skyrim.esm:0C3A3F", "_note": "Cold Foreigner bản quần áo. Bỏ Fur (FSMP) và Coat. Gót 0.37, tool xóa.", "outfit": [
+    {"name": "Sylgja", "npc": "Skyrim.esm:0C3A3F", "_note": "Cold Foreigner bản quần áo. Fur và Coat giữ, tắt file SMP (thử). Gót 0.37, tool xóa.", "outfit": [
       ["Cold Foreigner.esp:000812", "Cuirass (cloth)"], ["Cold Foreigner.esp:000814", "Pants (cloth)"],
       ["Cold Foreigner.esp:000819", "Boots (cloth)"], ["Cold Foreigner.esp:000816", "Gloves (cloth)"],
       ["Cold Foreigner.esp:000813", "Scarf (cloth)"], ["Cold Foreigner.esp:00081A", "Belts (cloth)"],
-      ["Cold Foreigner.esp:000815", "Neck (cloth)"]],
+      ["Cold Foreigner.esp:000815", "Neck (cloth)"], ["Cold Foreigner.esp:000818", "Coat (cloth)"], ["Cold Foreigner.esp:000817", "Fur (cloth, FSMP: tắt file SMP)"]],
       "items": [["Immersive Weapons.esp:084B83", "Nordic War Pick"], ["Dawnguard.esm:00B647", "Dwarven Crossbow"], ["Dawnguard.esm:00D099", "Dwarven Bolt", 30]]},
     {"name": "Ysolda", "npc": "Skyrim.esm:013BAB", "_note": "Publican (Ysolda muốn mua lại Bannered Mare).", "outfit": [
       ["kco_pub.esp:000802", "Publican's Green Tunic"], ["kco_pub.esp:000803", "Publican's Boots"]],
@@ -128,9 +128,9 @@
       ["Imp_Iron Battlemage.esp:000D62", "Iron Battlemage Armor"], ["Imp_Iron Battlemage.esp:000D64", "Boots"],
       ["Imp_Iron Battlemage.esp:000D65", "Gloves"]],
       "items": [["Skyrim.esm:05BF15", "Honed Ancient Nord War Axe"]]},
-    {"name": "Rayya", "npc": "HearthFires.esm:005215", "_note": "Sentinel Knight (giáp nặng sẵn). Chưa lấy Cape và Cloth (slot 57/53, có thể là vạt dài).", "outfit": [
+    {"name": "Rayya", "npc": "HearthFires.esm:005215", "_note": "Sentinel Knight (giáp nặng sẵn). Cape và Cloth ngắn, người dùng duyệt.", "outfit": [
       ["[FB] Sentinel Knight.esp:000D64", "Outfit Silver (kèm giày)"],
-      ["[FB] Sentinel Knight.esp:000D65", "Gloves Silver"], ["[FB] Sentinel Knight.esp:0022F1", "Circlet"]],
+      ["[FB] Sentinel Knight.esp:000D65", "Gloves Silver"], ["[FB] Sentinel Knight.esp:0022F1", "Circlet"], ["[FB] Sentinel Knight.esp:001D8D", "Cape Silver (ngắn)"], ["[FB] Sentinel Knight.esp:0022F5", "Cloth Silver (ngắn)"]],
       "items": [["[FB] Sentinel Knight.esp:003899", "Sentinel Sword (cùng mod)", 2], ["Skyrim.esm:0214ED", "Falkreath Guard's Shield"], ["Skyrim.esm:013841", "Imperial Bow"], ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
     {"name": "Jenassa", "npc": "Skyrim.esm:0B9982", "_note": "Obi's Wyrm Slayer (giáp nhẹ). Bỏ mũ.", "outfit": [
       ["WyrmSlayerArmor.esp:000D63", "Bodysuit (kèm giày)"], ["WyrmSlayerArmor.esp:000D65", "Gauntlets"]],
@@ -166,12 +166,12 @@
       ["[FB] Witch Slayer.esp:000804", "Armlets"], ["[FB] Witch Slayer.esp:00080B", "Leg Pads"],
       ["[FB] Witch Slayer.esp:000809", "Dropleg Right"], ["[FB] Witch Slayer.esp:000807", "Dropleg Left"]],
       "items": [["[FB] Witch Slayer.esp:000817", "Witchbane Sword (cùng mod, vũ khí phụ)"]]},
-    {"name": "Serana", "npc": "Dawnguard.esm:002B6C", "_note": "Dread Sovereign, giày Boots Flat. Bỏ mũ, mặt nạ, Cloth.", "outfit": [
+    {"name": "Serana", "npc": "Dawnguard.esm:002B6C", "_note": "Dread Sovereign, giày Boots Flat. Bỏ mũ, mặt nạ.", "outfit": [
       ["[FB] Dread Sovereign Armor.esp:000E9E", "Bodysuit"], ["[FB] Dread Sovereign Armor.esp:000E9B", "Armor"],
       ["[FB] Dread Sovereign Armor.esp:000EA3", "Gloves"], ["[FB] Dread Sovereign Armor.esp:000EBB", "Boots Flat"],
       ["[FB] Dread Sovereign Armor.esp:000EA5", "Arm Armor"], ["[FB] Dread Sovereign Armor.esp:000EA7", "Shoulders"],
       ["[FB] Dread Sovereign Armor.esp:000EA9", "Bracers"], ["[FB] Dread Sovereign Armor.esp:000EAB", "Elbows"],
-      ["[FB] Dread Sovereign Armor.esp:000EAD", "Leg Armor"], ["[FB] Dread Sovereign Armor.esp:000EAF", "Hip Armor"]],
+      ["[FB] Dread Sovereign Armor.esp:000EAD", "Leg Armor"], ["[FB] Dread Sovereign Armor.esp:000EAF", "Hip Armor"], ["[FB] Dread Sovereign Armor.esp:000EB1", "Cloth (ngắn)"]],
       "items": [["[FB] Dread Sovereign Armor.esp:000E16", "Soulbinder Sword (cùng mod)"]]},
     {"name": "Frea", "npc": "Dragonborn.esm:017934", "outfit": [
       ["DragonboneBarbarianArmor.esp:000D62", "Light Armor"], ["DragonboneBarbarianArmor.esp:000D64", "Light Boots"],

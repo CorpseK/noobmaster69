@@ -22,9 +22,9 @@ Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên 
 | Jordis | Ashtoreth Akatosh Paladin (gót 2.6, xóa) | nặng | giữ |
 | Uthgerd | Vindicator (Aokili), giữ Apron | nặng | giữ |
 | Hilund | Rookie Warrior (FafnyB) | nặng | giữ |
-| Rayya | Sentinel Knight (FafnyB) | nặng | 2× Sentinel Sword (thích song kiếm) + khiên Falkreath |
+| Rayya | Sentinel Knight (FafnyB, gồm Cape và Cloth ngắn) | nặng | 2× Sentinel Sword (thích song kiếm) + khiên Falkreath |
 | Jenassa | Obi's Wyrm Slayer | nhẹ | giữ |
-| Serana | Dread Sovereign (Boots Flat) | nhẹ | Soulbinder Sword (cùng mod) |
+| Serana | Dread Sovereign (Boots Flat, gồm Cloth ngắn) | nhẹ | Soulbinder Sword (cùng mod) |
 | Ugor | Kestrel (FafnyB) | nhẹ | Orcish Bow (Lacey Ranger Bow mất theo bộ cũ) |
 | Bagrak | Sellsword (FafnyB, gót 0.5) | nhẹ | thêm Hawk Dagger (cùng mod) |
 | Temba | Northgirl | nhẹ | Iron Hunter's Spear (IW) |
@@ -41,7 +41,7 @@ Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên 
 | Dravynea | ELLE October Seer | nhẹ | giữ |
 | Avrusa | Ashlander Apparel (bản quần áo) | quần áo | giữ |
 | Ghorza | Wolf Leather Armor | nhẹ | giữ |
-| Sylgja | Cold Foreigner (bản quần áo, bỏ Fur FSMP và Coat, gót 0.37) | quần áo | giữ |
+| Sylgja | Cold Foreigner (bản quần áo, giữ Fur và Coat, tắt file SMP của Fur, gót 0.37) | quần áo | giữ |
 
 Mod không ai dùng nữa sau đợt này: ELLE Warrior, Knight Winds, Goddess of War V2, Elven Assassin, Sparrows Mage,
 Mageali, Dark Rebel, ZK Rogue, Ginnungagap, J3 Elegant Explorer, Knight of the Village, Lacey Ranger, BDE, Obi's Skirt and
