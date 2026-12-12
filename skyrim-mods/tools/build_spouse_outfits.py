@@ -494,6 +494,9 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
             import rebind
             rn = rebind.cloth_step(a.out, rebind.Skeleton(skel[1]), m.get("cbpc_cloth", []), report)
             print(f"rebound cloth bones in {rn} mesh(es)")
+        if m.get("clip_fix"):
+            import clipfix
+            print(f"fixed clipping in {clipfix.clip_step(a.out, m['clip_fix'], report)} file(s)")
         sn = om.smp_meshes(a.out, report)
         if sn:
             print(f"WARNING: {sn} mesh(es) use SMP physics (see merge_report.txt)")

@@ -20,6 +20,12 @@ Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên 
 - **Texture**: thu nhỏ phải có `-sepalpha`. Thiếu nó, texconv nhân màu với alpha khi thu nhỏ: normal map có alpha (độ bóng)
   bằng 0 bị đen từng mảng, trong game thấy răng cưa.
 - **Bỏ Wolf Leather Circlet** của Ghorza (che mặt).
+- **Chống xuyên đồ** (`tools/clipfix.py`, khai trong `merge.clip_fix`, tự chạy trong `--merge`):
+  - Borgakh / Orcish Marauder: mặt giáp của tác giả thiếu slider ngực, OBody đổi dáng là ngực đâm ra. Tool chép slider thiếu từ body.
+  - Hilund / Rookie Warrior: ống quần to bằng giày ngay trong mesh gốc. Tool bỏ phần quần nằm trong giày, thu mép ở miệng giày.
+    Mesh quần này chỉ hợp khi mặc kèm giày của bộ.
+- **Khiên Hold**: đủ 8 housecarl. Thêm Hjaalmarch (0214EF) cho Valdimar, Pale (0214F7) cho Gregor (đeo lưng).
+- **Gregor**: người dùng thấy Sovngarde Steel quá hở, cần bộ giáp nặng khác (chưa chọn).
 - **Vũ khí** (2026-12-12): pháp sư chỉ cần một món 1 tay để dùng khi hết magicka (không nhất thiết dao găm).
   Ưu tiên vũ khí cùng mod; housecarl vẫn giữ khiên Hold. Nhờ Immersive Equipment Displays, khiên thừa đeo trên lưng cũng đẹp.
 

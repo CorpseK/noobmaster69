@@ -18,7 +18,12 @@
     "small_texture_words": ["necklace", "ring", "bracelet", "amulet", "circlet", "jewel", "nails", "emblem", "metalbuckle"],
     "bodyslide_skip_words": ["BHUNP", "UUNP", "UBE", "HIMBO"],
     "_cbpc_doc": "Vải SMP cần lắc: xương vải có tên bắt đầu bằng bones, trong mesh có đường dẫn chứa meshes, gắn vào xương váy XPMSSE và sinh cấu hình CBPC cho npc (tools/rebind.py). Xương SMP còn lại tự gắn cứng vào thân.",
-    "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]}]
+    "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]}],
+    "_clip_doc": "Chống xuyên đồ (tools/clipfix.py). morphs: mảnh giáp thiếu slider của body thì lấy slider từ below_shape (OBody đổi dáng là giáp đi theo). tuck: bỏ phần ống quần dưới cut (nằm trong giày), thu phần trên vào depth, giảm dần tới top.",
+    "clip_fix": {
+      "morphs": [{"mesh": "armor\\OrcMarauder\\OrcMarauderCuirassF", "below_shape": "3BA", "skip": ["3BA"]}],
+      "tuck": [{"mesh": "armor\\rookiewarrior\\rookiewarriorpants", "shape": "pants", "cut": 31, "top": 40, "depth": 2.2}]
+    }
   },
   "npcs": [
     {"name": "Anwen", "npc": "Skyrim.esm:013386", "outfit": [
@@ -126,12 +131,12 @@
       ["Sovngarde Steel Armor and Weapons.esp:000D88", "Cuirass"], ["Sovngarde Steel Armor and Weapons.esp:000D86", "Boots"],
       ["Sovngarde Steel Armor and Weapons.esp:000D84", "Gauntlets"], ["Sovngarde Steel Armor and Weapons.esp:000800", "Circlet"],
       ["Sovngarde Steel Armor and Weapons.esp:000801", "Amulet"]],
-      "items": [["Immersive Weapons.esp:0A1111", "Mighty Steel Greatsword"], ["Dawnguard.esm:000801", "Crossbow"],
+      "items": [["Immersive Weapons.esp:0A1111", "Mighty Steel Greatsword"], ["Skyrim.esm:0214F7", "Pale Guard's Shield"], ["Dawnguard.esm:000801", "Crossbow"],
                 ["Dawnguard.esm:000BB3", "Steel Bolt", 30]]},
     {"name": "Valdimar", "npc": "HearthFires.esm:00521B", "outfit": [
       ["Imp_Iron Battlemage.esp:000D62", "Iron Battlemage Armor"], ["Imp_Iron Battlemage.esp:000D64", "Boots"],
       ["Imp_Iron Battlemage.esp:000D65", "Gloves"]],
-      "items": [["Skyrim.esm:05BF15", "Honed Ancient Nord War Axe"]]},
+      "items": [["Skyrim.esm:05BF15", "Honed Ancient Nord War Axe"], ["Skyrim.esm:0214EF", "Hjaalmarch Guard's Shield"]]},
     {"name": "Rayya", "npc": "HearthFires.esm:005215", "_note": "Sentinel Knight (giáp nặng sẵn). Cape và Cloth ngắn, người dùng duyệt.", "outfit": [
       ["[FB] Sentinel Knight.esp:000D64", "Outfit Silver (kèm giày)"],
       ["[FB] Sentinel Knight.esp:000D65", "Gloves Silver"], ["[FB] Sentinel Knight.esp:0022F1", "Circlet"], ["[FB] Sentinel Knight.esp:001D8D", "Cape Silver (ngắn)"], ["[FB] Sentinel Knight.esp:0022F5", "Cloth Silver (ngắn)"]],
