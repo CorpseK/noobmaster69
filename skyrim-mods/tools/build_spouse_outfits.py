@@ -489,6 +489,11 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
         if m.get("strip_heels", True):
             hn = om.strip_heels_tree(a.out, report)
             print(f"removed heel markers from {hn} mesh(es)")
+        skel = vfs.find(r"meshes\actors\character\character assets female\skeleton_female.nif")
+        if m.get("rebind_cloth", True) and skel and not isinstance(skel[1], tuple):
+            import rebind
+            rn = rebind.cloth_step(a.out, rebind.Skeleton(skel[1]), m.get("cbpc_cloth", []), report)
+            print(f"rebound cloth bones in {rn} mesh(es)")
         sn = om.smp_meshes(a.out, report)
         if sn:
             print(f"WARNING: {sn} mesh(es) use SMP physics (see merge_report.txt)")

@@ -16,7 +16,9 @@
     "max_texture": 1024,
     "max_small_texture": 512,
     "small_texture_words": ["necklace", "ring", "bracelet", "amulet", "circlet", "jewel", "nails", "emblem", "metalbuckle"],
-    "bodyslide_skip_words": ["BHUNP", "UUNP", "UBE", "HIMBO"]
+    "bodyslide_skip_words": ["BHUNP", "UUNP", "UBE", "HIMBO"],
+    "_cbpc_doc": "Vải SMP cần lắc: xương vải có tên bắt đầu bằng bones, trong mesh có đường dẫn chứa meshes, gắn vào xương váy XPMSSE và sinh cấu hình CBPC cho npc (tools/rebind.py). Xương SMP còn lại tự gắn cứng vào thân.",
+    "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]}]
   },
   "npcs": [
     {"name": "Anwen", "npc": "Skyrim.esm:013386", "outfit": [

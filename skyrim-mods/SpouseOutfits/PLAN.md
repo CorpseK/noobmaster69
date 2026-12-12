@@ -11,6 +11,15 @@ Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên 
   ShapeData khi gộp, nên gót thấp (≤ ~3, mũi giày lún ≤ 3 đơn vị) chấp nhận được. Gót cao (Knight Winds 6, Knight of the
   Village 6, Elven Assassin 9) vẫn bị loại vì sẽ lún sàn. Đo: `nif_heel` + điểm thấp nhất của mesh giày.
 - **SMP**: tool ghi `SMP mesh:` vào `merge_report.txt`. Akatosh Paladin có "skirt" SMP ngắn (hông đến giữa đùi), giữ.
+- **SMP → CBPC / gắn cứng** (`tools/rebind.py`, tự chạy trong `--merge`): không có FSMP thì xương vải riêng của SMP không có
+  trong skeleton, vải dính thẳng xuống sàn. Tool gắn mọi xương đó vào xương thân gần nhất (cột sống, hông, đùi). Vải cần lắc
+  khai trong `merge.cbpc_cloth` của `outfits.json`: phần dưới eo gắn vào xương váy XPMSSE (`SkirtB/F/L/RBone01-03`) và sinh
+  `SKSE/Plugins/CBPCMasterConfig_SpouseOutfits.txt` + `CBPConfig_SpouseOutfits.txt`, chỉ áp cho NPC đã khai. Dùng bộ số "cơ bản"
+  (cứng): bản mềm làm vải lún vào người. Đang dùng cho Coat của Sylgja; Fur ở vai không có xương CBPC nên gắn theo lưng.
+  ShapeData của BodySlide được sửa cùng lúc, build lại vẫn giữ.
+- **Texture**: thu nhỏ phải có `-sepalpha`. Thiếu nó, texconv nhân màu với alpha khi thu nhỏ: normal map có alpha (độ bóng)
+  bằng 0 bị đen từng mảng, trong game thấy răng cưa.
+- **Bỏ Wolf Leather Circlet** của Ghorza (che mặt).
 - **Vũ khí** (2026-12-12): pháp sư chỉ cần một món 1 tay để dùng khi hết magicka (không nhất thiết dao găm).
   Ưu tiên vũ khí cùng mod; housecarl vẫn giữ khiên Hold. Nhờ Immersive Equipment Displays, khiên thừa đeo trên lưng cũng đẹp.
 

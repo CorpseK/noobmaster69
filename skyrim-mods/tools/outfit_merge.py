@@ -654,7 +654,8 @@ def shrink_textures(files, out_dir, texconv, limit, small_limit, small_words, re
         nw, nh = max(1, int(w * scale)), max(1, int(h * scale))
         mips = max(nw, nh).bit_length()  # texconv -m 0 fails on files that already have mips
         with tempfile.TemporaryDirectory() as tmp:
-            cmd = [texconv, "-nologo", "-y", "-w", str(nw), "-h", str(nh), "-m", str(mips), "-f", fmt,
+            # -sepalpha: resize alpha apart from color; otherwise color goes black where alpha (gloss) is near 0
+            cmd = [texconv, "-nologo", "-y", "-sepalpha", "-w", str(nw), "-h", str(nh), "-m", str(mips), "-f", fmt,
                    "-o", tmp, path]
             res = subprocess.run(cmd, capture_output=True, text=True)
             out = os.path.join(tmp, os.path.basename(path))
