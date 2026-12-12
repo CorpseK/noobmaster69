@@ -81,14 +81,15 @@ def sub(t, data):
     return t.encode() + struct.pack("<H", len(data)) + data
 
 
-def record(t, formid, data, flags=0):
-    return t.encode() + struct.pack("<IIIHHHH", len(data), flags & ~0x40000, formid, 0, 0, 44, 0) + data
+def record(t, formid, data, flags=0, version=44):
+    return t.encode() + struct.pack("<IIIHHHH", len(data), flags & ~0x40000, formid, 0, 0, version, 0) + data
 
 
 class Rec:
     """One record version: its plugin's master list says which plugin each FormID belongs to."""
 
-    def __init__(self, t, fid, flags, body, plugin, masters):
+    def __init__(self, t, fid, flags, body, plugin, masters, version=44):
+        self.version = version  # must be kept: the game reads MODT/BODT by the record's form version
         self.t, self.flags, self.plugin, self.masters = t, flags, plugin, masters
         self.subs = [[st, d] for st, d in esp.subrecords(body)]
         self.key = self.owner(fid)
@@ -133,10 +134,11 @@ class Plugins:
         readers = [p for p in self.order if p in self.paths and (p in merged or set(self.masters(p)) & merged)]
         for p in readers:
             masters, _, recs = esp.load(self.paths[p])
+            versions = esp.versions(self.paths[p])
             for t, fid, flags, body in recs:
                 if t not in SCAN_TYPES:
                     continue
-                r = Rec(t, fid, flags, body, p, [m.lower() for m in masters])
+                r = Rec(t, fid, flags, body, p, [m.lower() for m in masters], versions[fid])
                 if r.key[0] in merged:
                     self.records[r.key] = r  # later in load order wins
         return readers
@@ -315,7 +317,7 @@ class Merger:
                     if n:
                         s[1] = zstr(f"{e}_{n + 1}")
             data = b"".join(sub(st, d) for st, d in subs)
-            groups.setdefault(r.t, []).append(record(r.t, own | self.new_ids[key], data, flags))
+            groups.setdefault(r.t, []).append(record(r.t, own | self.new_ids[key], data, flags, r.version))
         return groups
 
     # ---- assets ----------------------------------------------------------------
@@ -388,6 +390,8 @@ def make_heavy(subs, light, heavy):
     for st, d in subs:
         if st == "BOD2" and len(d) >= 8:
             d = d[:4] + struct.pack("<I", 1) + d[8:]
+        elif st == "BODT" and len(d) >= 12:  # older layout: slots, flags, armor type
+            d = d[:8] + struct.pack("<I", 1) + d[12:]
         out.append([st, d])
     kw = next((s for s in out if s[0] == "KWDA"), None)
     ids = [x for x in (struct.unpack(f"<{len(kw[1]) // 4}I", kw[1]) if kw else ()) if x not in (light, heavy)]

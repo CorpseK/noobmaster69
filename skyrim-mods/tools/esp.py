@@ -16,6 +16,18 @@ def records(data):
         flags,fid=struct.unpack_from('<II',data,p+8); body=data[p+24:p+24+size]
         if flags & 0x40000: body=zlib.decompress(body[4:])
         yield t,fid,flags,body; p+=24+size
+def versions(path):
+    """FormID -> form version of every record (44 = SSE; older ones store model/body data in another layout)."""
+    data=open(path,'rb').read()
+    out={}
+    def walk(p,end):
+        while p<end:
+            size,=struct.unpack_from('<I',data,p+4)
+            if data[p:p+4]==b'GRUP': walk(p+24,p+size); p+=size; continue
+            fid,=struct.unpack_from('<I',data,p+12); out[fid],=struct.unpack_from('<H',data,p+20); p+=24+size
+    hsize,=struct.unpack_from('<I',data,4)
+    walk(24+hsize,len(data))
+    return out
 def load(path):
     data=open(path,'rb').read()
     hsize,=struct.unpack_from('<I',data,4)
