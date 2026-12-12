@@ -20,8 +20,7 @@
     "_only_used_doc": "Mod có quá nhiều biến thể: chỉ copy dự án BodySlide của mesh thật sự dùng.",
     "bodyslide_only_used": ["DD - Legend Iron Armor CBBE 3BA", "Improved Dwarven Armor and Dwemer Ebony Sentinel - 3BA Bosyslides"],
     "_cbpc_doc": "Vải SMP cần lắc: xương vải có tên bắt đầu bằng bones, trong mesh có đường dẫn chứa meshes, gắn vào xương váy XPMSSE và sinh cấu hình CBPC cho npc (tools/rebind.py). Xương SMP còn lại tự gắn cứng vào thân.",
-    "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]},
-      {"meshes": ["Cleric Dress"], "bones": ["Ash_B"], "npc": ["Skyrim.esm:013347"]}],
+    "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]}],
     "_texture_fix_doc": "Đường dẫn texture tác giả ghi nhầm trong mesh: thay phần đầu from bằng to.",
     "texture_fix": [{"mesh": "Armor\\Gigaduex\\Dwarven\\Ebony\\Dwarvenbootsf", "shape": "Joint", "from": "textures\\armor\\gigaduex\\dwarven\\f\\", "to": "textures\\armor\\gigaduex\\dwarven\\ebony\\"}],
     "_clip_doc": "Chống xuyên đồ (tools/clipfix.py). morphs: mảnh giáp thiếu slider của body thì lấy slider từ below_shape (OBody đổi dáng là giáp đi theo). tuck: bỏ phần ống quần dưới cut (nằm trong giày), thu phần trên vào depth, giảm dần tới top.",
@@ -220,10 +219,10 @@
       ["MM2K_Wayward_Ranger.esp:000858", "Gloves (Black)"]],
       "items": [["Skyrim.esm:01399E", "Elven Dagger"], ["Immersive Weapons.esp:002ABD", "Springsteel Bow"],
                 ["Skyrim.esm:01397F", "Steel Arrow", 30]]},
-    {"name": "Alessandra", "npc": "Skyrim.esm:013347", "_note": "Ashtoreth Cleric (áo liền yếm, vải SMP chuyển CBPC).", "outfit": [
-      ["[Ashtoreth] Cleric Armor.esp:000805", "Dress"], ["[Ashtoreth] Cleric Armor.esp:000807", "Gauntlets"],
-      ["[Ashtoreth] Cleric Armor.esp:000804", "Boots"], ["[Ashtoreth] Cleric Armor.esp:000806", "Circlet"]],
-      "items": [["PrvtI_HeavyArmory.esp:012730", "Silver Mace"]]},
+    {"name": "Alessandra", "npc": "Skyrim.esm:013347", "outfit": [
+      ["EGIL DHII Templar.esp:000800", "Templar Tabbard"], ["EGIL DHII Templar.esp:000806", "Pauldron"],
+      ["EGIL DHII Templar.esp:000804", "Gauntlets"], ["EGIL DHII Templar.esp:000805", "Sabatons"]],
+      "items": [["EGIL DHII Templar.esp:000812", "Templar Sword"]]},
     {"name": "Bagrak", "npc": "Skyrim.esm:019955", "_note": "Sellsword.", "outfit": [
       ["[FB] Sellsword Armor.esp:000D65", "Armor (kèm giày, gót 0.5)"], ["[FB] Sellsword Armor.esp:000801", "Gloves"],
       ["[FB] Sellsword Armor.esp:000844", "Pouches"], ["[FB] Sellsword Armor.esp:00084A", "Shoulders"]],
