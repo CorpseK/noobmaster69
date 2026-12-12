@@ -454,9 +454,10 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
     asset_mods = set(m.get("asset_mods", []))
     if m.get("asset_separator"):
         asset_mods |= set(vfs.separator_mods(m["asset_separator"]))
+    asset_mods |= set(vfs.plugin_mods(merged))  # a new outfit mod may still sit outside the separator
     asset_mods -= set(m.get("not_asset_mods", []))
     meshes, textures = mg.asset_paths()
-    files = om.collect_assets(vfs, meshes, textures, asset_mods, report)
+    files = om.collect_assets(vfs, meshes, textures, asset_mods, report, om.game_files(a.data))
     size = sum(f[1][2] & 0x3FFFFFFF if isinstance(f, tuple) else os.path.getsize(f) for f, _ in files.values())
     print(f"assets: {len(files)} file(s), {size / 2**20:.0f} MB before texture shrinking")
 

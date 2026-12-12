@@ -433,6 +433,10 @@ class VFS:
                 cur.append(line)
         raise MergeError(f"MO2 separator not found: {separator}")
 
+    def plugin_mods(self, plugins):
+        """Enabled mods that hold one of these plugins (lowercase names), wherever they sit in the mod list."""
+        return [name for name, root in self.mods if any(f.lower() in plugins for f in os.listdir(root))]
+
     def build(self, prefixes=("meshes", "textures")):
         """relative path (lowercase) -> (mod name, real path); highest priority wins."""
         self.index = {}
@@ -519,9 +523,24 @@ def with_prefix(rel, top):
     return rel if rel.startswith(top + "\\") else f"{top}\\{rel}"
 
 
-def collect_assets(vfs, mesh_paths, texture_paths, asset_mods, report):
-    """-> {relative path (lowercase, backslashes): (source file, path inside its mod)} to copy; reports the rest."""
-    copy, skipped, missing = {}, {}, set()
+def game_files(data):
+    """Relative paths (lowercase) packed in the game's own .bsa archives."""
+    out = set()
+    for f in sorted(os.listdir(data)):
+        if f.lower().endswith(".bsa"):
+            try:
+                entries = bsa.read_bsa(os.path.join(data, f))[3]
+            except (AssertionError, OSError, struct.error):
+                continue
+            out |= {norm(e[0] + "\\" + e[1]) for e in entries}
+    return out
+
+
+def collect_assets(vfs, mesh_paths, texture_paths, asset_mods, report, game=frozenset()):
+    """-> {relative path (lowercase, backslashes): (source file, path inside its mod)} to copy; reports the rest.
+    Paths in `game` (the game's own files: body, vanilla armor) are never copied: a copy would hide the user's
+    replacers and later BodySlide builds of them."""
+    copy, skipped, missing, own = {}, {}, set(), set()
 
     def take(rel):
         hit = vfs.find(rel)
@@ -531,6 +550,9 @@ def collect_assets(vfs, mesh_paths, texture_paths, asset_mods, report):
         mod, real = hit
         if mod not in asset_mods:
             skipped.setdefault(mod, set()).add(rel)
+            return None
+        if rel in game:
+            own.add(rel)
             return None
         copy[rel] = (real, vfs.real_rel(mod, real))
         return real
@@ -548,6 +570,8 @@ def collect_assets(vfs, mesh_paths, texture_paths, asset_mods, report):
         take(t)
     for mod, files in sorted(skipped.items()):
         report.append(f"assets from {mod} (not an asset mod) left out: {len(files)} file(s), e.g. {sorted(files)[0]}")
+    if own:
+        report.append(f"{len(own)} file(s) at a path of the base game left out: " + ", ".join(sorted(own)))
     if missing:
         report.append(f"{len(missing)} file(s) not found loose (vanilla/BSA, or missing): "
                       + ", ".join(sorted(missing)[:8]) + (" ..." if len(missing) > 8 else ""))

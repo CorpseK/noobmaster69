@@ -6,9 +6,11 @@
     "include_file": "SpouseOutfits_OBody.json"
   },
   "merge": {
-    "_doc": "Cho --merge (tools/outfit_merge.py): copy đồ + asset của mod trang phục vào SpouseOutfits.esp. asset_separator: mọi mod trong separator này của MO2 được copy asset (mesh, texture, BodySlide); thêm mod lẻ vào asset_mods, loại bằng not_asset_mods. keep_external: plugin không gộp (vẫn là master). Texture lớn hơn max_texture (tên có small_texture_words thì max_small_texture) được thu nhỏ bằng --texconv. bodyslide_skip_words: project BodySlide của body khác thì không copy.",
+    "_doc": "Cho --merge (tools/outfit_merge.py): copy đồ + asset của mod trang phục vào SpouseOutfits.esp. asset_separator: mọi mod trong separator này của MO2 được copy asset (mesh, texture, BodySlide), cùng mọi mod chứa plugin được gộp; thêm mod lẻ (vd. bản BodySlide 3BA rời) vào asset_mods, loại bằng not_asset_mods. keep_external: plugin không gộp (vẫn là master). Texture lớn hơn max_texture (tên có small_texture_words thì max_small_texture) được thu nhỏ bằng --texconv. bodyslide_skip_words: project BodySlide của body khác thì không copy.",
     "asset_separator": "NSFW Armory",
-    "asset_mods": ["Bodyslide & OutfitStudio Output"],
+    "asset_mods": ["Bodyslide & OutfitStudio Output", "Publican Outfits for Innkeepers - CBBE 3BA",
+      "Dwemer Researcher Armor and Outfit by Xtudo - Bodyslide - CBBE 3BA", "Colovian Leather Armors 3BA",
+      "Wolf Leather Armor for BHUNP HIMBO CBBE 3BA"],
     "not_asset_mods": ["SpouseOutfits", "SpouseOutfits - Clean Plugins", "SpouseOutfits Merged"],
     "keep_external": [],
     "max_texture": 1024,
