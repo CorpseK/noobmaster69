@@ -21,6 +21,7 @@ trong `Data/SKSE/Plugins/`, không có ESP/ESL/ESM → thêm/xóa giữa chừng
 | [ThunderchildNPCs](ThunderchildNPCs/) | Add-on Thunderchild: một số bandit/lính cấp cao và draugr/dragon priest học 1 shout Thunderchild, bỏ mọi shout có script, không ghi vào save | v0.1.0, chưa test in-game |
 | [AdamantNPCs](AdamantNPCs/) | Add-on Adamant: NPC nhận perk trong cây skill theo skill thật của họ (đủ skill + có perk cha), bỏ perk có script và perk chỉ dành cho player, không ghi vào save | v0.1.0, chưa test in-game |
 | [NoCharacterLight](NoCharacterLight/) | Tắt Character Light (`cl off`) mỗi lần load game: hết da chói khi không dùng ENB (thay `DisableFakeLights` của ENB) | v0.1.0, chưa test in-game |
+| [SkinToneFix](SkinToneFix/) | Patch riêng My Female Replacer: kéo màu da gần trắng (QNAM + FaceTint) về trung tính để da không chói khi bỏ ENB | v0.1.0, chưa test in-game |
 | [FollowerOutfitUnlock](FollowerOutfitUnlock/) | Outfit mặc định của follower thành đồ thường: trade được, mặc đúng bản enchant/temper bạn đưa, không bị game thay lại outfit cũ, vẫn mặc đồ sau khi cho nghỉ việc | v1.0.0 (Nexus: "Wear What I Gave You"; bản test nội bộ 1.1.0), đã test in-game (1.6.1170) |
 
 ## Tải file DLL đã build sẵn
