@@ -21,6 +21,8 @@
     "bodyslide_only_used": ["Improved Dwarven Armor and Dwemer Ebony Sentinel - 3BA Bosyslides"],
     "_cbpc_doc": "Vải SMP cần lắc: xương vải có tên bắt đầu bằng bones, trong mesh có đường dẫn chứa meshes, gắn vào xương váy XPMSSE và sinh cấu hình CBPC cho npc (tools/rebind.py). Xương SMP còn lại tự gắn cứng vào thân.",
     "cbpc_cloth": [{"meshes": ["Cold Foreigner\\F\\Coat", "Cold Foreigner\\F\\fur", "Cold Foreigner F\\Coat", "Cold Foreigner F\\fur"], "bones": ["_CF_"], "npc": ["Skyrim.esm:0C3A3F"]}],
+    "_slots_doc": "Slot tác giả quên khai ở món đồ. Thiếu 37 ở bộ liền giày thì game vẫn vẽ bàn chân trần, lòi qua giày.",
+    "add_slots": {"[Ashtoreth] Akatosh Paladin.esp:000D66": [37]},
     "_texture_fix_doc": "Đường dẫn texture tác giả ghi nhầm trong mesh: thay phần đầu from bằng to.",
     "texture_fix": [{"mesh": "Armor\\Gigaduex\\Dwarven\\Ebony\\Dwarvenbootsf", "shape": "Joint", "from": "textures\\armor\\gigaduex\\dwarven\\f\\", "to": "textures\\armor\\gigaduex\\dwarven\\ebony\\"}],
     "_clip_doc": "Chống xuyên đồ (tools/clipfix.py). morphs: mảnh giáp thiếu slider của body thì lấy slider từ below_shape (OBody đổi dáng là giáp đi theo). tuck: bỏ phần ống quần dưới cut (nằm trong giày), thu phần trên vào depth, giảm dần tới top.",

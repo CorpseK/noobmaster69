@@ -24,6 +24,8 @@ Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên 
   - Borgakh / Orcish Marauder: mặt giáp của tác giả thiếu slider ngực, OBody đổi dáng là ngực đâm ra. Tool chép slider thiếu từ body.
   - Hilund / Rookie Warrior: ống quần to bằng giày ngay trong mesh gốc. Tool bỏ phần quần nằm trong giày, thu mép ở miệng giày.
     Mesh quần này chỉ hợp khi mặc kèm giày của bộ.
+- **Jordis lòi bàn chân**: bộ Akatosh Paladin liền giày nhưng món đồ chỉ khai slot 32, nên game vẫn vẽ bàn chân trần. Thêm slot 37
+  qua `merge.add_slots`. Đã soát cả 50 bộ, không bộ nào khác bị.
 - **Khiên Hold**: đủ 8 housecarl. Thêm Hjaalmarch (0214EF) cho Valdimar, Pale (0214F7) cho Gregor (đeo lưng).
 - **Đổi bộ lần 3** (người dùng chọn): Argis, Gregor, xem bảng dưới. Gregor đã thử Legend Iron rồi bỏ: xóa dấu gót 3.0 thì lún hẳn bàn chân.
   Ebonscale cũng loại (gót nhọn 5.0).

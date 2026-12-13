@@ -438,7 +438,13 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
             raise om.MergeError("masters not found in MO2/Data: " + ", ".join(missing))
         masters = [os.path.basename(paths[x]) for x in masters]
         midx = {x.lower(): i for i, x in enumerate(masters)}
-        groups = mg.build_records(midx, heavy_keys)
+        slots = {}
+        for ref, add in m.get("add_slots", {}).items():
+            p, l = parse_ref(ref)
+            if (p.lower(), l) not in mg.keep:
+                raise om.MergeError(f"add_slots: {ref} is not in any outfit")
+            slots[p.lower(), l] = add
+        groups = mg.build_records(midx, heavy_keys, slots)
     except om.MergeError as ex:
         sys.exit(f"merge: {ex}")
     own = len(masters) << 24

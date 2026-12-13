@@ -309,8 +309,9 @@ class Merger:
             out = make_heavy(out, *armor_kw)
         return out, r.flags
 
-    def build_records(self, midx, heavy_keys):
-        """Bytes of every copied record, grouped by type. heavy_keys: ARMO keys to turn into heavy armor."""
+    def build_records(self, midx, heavy_keys, add_slots=None):
+        """Bytes of every copied record, grouped by type. heavy_keys: ARMO keys to turn into heavy armor.
+        add_slots: {ARMO key: [biped slots, 30-61]} the author forgot (e.g. 37 on armor with shoes: bare feet show)."""
         fix = self.mapper(midx)
         sky = midx["skyrim.esm"] << 24
         armor_kw = (sky | 0x06BBD3, sky | 0x06BBD2)  # ArmorLight, ArmorHeavy
@@ -322,6 +323,12 @@ class Merger:
                 continue
             subs, flags = res
             r = self.keep[key]
+            for s in subs:
+                if s[0] in ("BOD2", "BODT") and key in (add_slots or {}):
+                    bits = struct.unpack_from("<I", s[1])[0]
+                    for n in add_slots[key]:
+                        bits |= 1 << n - 30
+                    s[1] = struct.pack("<I", bits) + s[1][4:]
             for s in subs:  # editor IDs stay unique inside our plugin
                 if s[0] == "EDID":
                     e = s[1].rstrip(b"\0").decode("cp1252", "replace")
