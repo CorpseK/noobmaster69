@@ -20,9 +20,15 @@ Không đề xuất lại các mod/ý tưởng dưới đây.
 | 2026-12-11 | Modlist | Wintersun (22506) + artifact Daedric | Vigilant Watch: Vigilant of Stendarr cảnh báo rồi tấn công player thờ Daedra/cầm artifact Daedric (SKSE) |
 | 2026-12-11 | Modlist | Survival Mode CC + Nether's Follower Framework (55653) + Cloaks of Skyrim (6369) | Follower Chill: follower bị lạnh theo Survival Mode (SKSE) |
 | 2026-12-11 | Modlist | Wintersun (22506) + NFF + RDO + WintersunNPCs | Faithful Companions: follower có đức tin, relationship đổi khi player cầu nguyện shrine cùng/đối nghịch (SKSE) |
+| 2026-12-18 | Modlist | Legacy of the Dragonborn (11802) + artifact mods (Zim's 9138, Oblivion Artifact Pack, Artifacts of Boethiah…) + RelicHunter | Unknown Relics: artifact mới nhặt phải giám định ở Dragonborn Gallery/field station trước khi trang bị (SKSE) |
+| 2026-12-18 | Modlist | Survival Mode CC + Immersive Armors / Cloaks of Skyrim (găng tay) | Numb Fingers: lạnh trong Survival + không đeo găng → lockpick dễ gãy, móc túi khó hơn (SKSE, GMST) |
+| 2026-12-18 | Modlist | No Enchantment Restriction + Skill Uncapper; bản cũ ESP 43922 / 40279 | Fading Echoes: enchant cùng hiệu ứng xếp chồng giảm dần 100/50/25% (SKSE) |
+| 2026-12-18 | Modlist | Open Civil War (11076) + Civil War Aftermath + NFF (55653) + RDO (1187) | Partisan Followers: follower có phe Civil War, đổi relationship/bỏ đi theo lựa chọn phe của player (SKSE) |
 
 Đã kiểm tra và loại (có bản thay thế tốt): Simply Knock (14098), Keep it Clean (17846), The Eloquent Reader (16338), Wet and Cold (644), Wait Your Turn (65091), spell cho NPC của Apocalypse/Odin/Mysticism/Arcanum/Triumvirate, phân phối giáp Immersive Armors/Weapons/Forsworn/Cloaks.
 
 Đã kiểm tra và loại (2026-12-04): Unread Books Glow SSE (1296), Protect your People (10297), Death Alternative (13264), Footprints (3808), Ordinator perks cho NPC, Elemental Mastery Magic cho NPC. Dự phòng: Vokrii Perks For NPCs (47055).
 
 Đã kiểm tra và loại (2026-12-11): follower hunger Survival (đã có Follower Hunger NG 197338), KID warmth Survival cho Cloaks/IA (đã có 188358), phản ứng theo phe Civil War/đồ phe (đã có Disguise 133426, SDS 194152), nhân chứng cạy khóa.
+
+Đã kiểm tra và loại (2026-12-18): follower mệt/ngủ Survival và follower phản đối phạm tội (đã có Rulers of the Mind 201096), follower bị thương (38043, 155157), thời gian trôi khi đọc/chế tạo (Time Flies 39426), summon Daedra phản chủ (gần Magic Rebound).
