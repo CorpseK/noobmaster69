@@ -187,7 +187,7 @@ def remap_subs(subs, src_masters, src_plugin, midx):
 
 
 def build_plugin(outfits, masters, overrides=(), merged=None, fix_ids=(FIX_MGEF, FIX_SPEL), mapref=None,
-                 next_id=0):
+                 next_id=0, otft_ids=None):
     """outfits: list of (edid, [(plugin, local)]); overrides: [(plugin, local, (masters, flags, subs))].
     merged: {type: [record bytes]} copied from outfit mods (--merge); mapref: (plugin, local) -> FormID
     for outfit pieces (default: plugin must be a master). Returns plugin bytes."""
@@ -205,10 +205,11 @@ def build_plugin(outfits, masters, overrides=(), merged=None, fix_ids=(FIX_MGEF,
     recs = b""
     ids = []
     for i, (edid, pieces) in enumerate(outfits):
-        fid = (len(masters) << 24) | (0x800 + i)
+        local_id = otft_ids[i] if otft_ids else 0x800 + i
+        fid = (len(masters) << 24) | local_id
         inam = b"".join(struct.pack("<I", mapref(p, local)) for p, local in pieces)
         recs += record("OTFT", fid, sub("EDID", zstr(edid)) + sub("INAM", inam))
-        ids.append(0x800 + i)
+        ids.append(local_id)
     def group(label, data):
         return b"GRUP" + struct.pack("<I", 24 + len(data)) + label.encode() + struct.pack("<iHHI", 0, 0, 0, 0) + data
 
@@ -422,9 +423,18 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
             for t, f, _, d in esp.load(a.keep_ids)[2]:
                 old[t, dict(esp.subrecords(d)).get("EDID", b"").rstrip(b"\0").decode("cp1252").lower()] = f & 0xFFF
             was = [e for _, e in sorted((i, e) for (t, e), i in old.items() if t == "OTFT")]
-            if was != [e.lower() for e, _ in outfits]:
+            # outfits may only be added: the old ones keep their numbers, new ones go after every old record
+            if not set(was) <= {e.lower() for e, _ in outfits}:
                 raise om.MergeError("--keep-ids: the old plugin has other outfits, so its numbers do not fit")
         nxt = mg.allocate(0x800 + len(outfits), old)
+        if old:  # every old record (fix spell included) is below nxt, so appended outfits get fresh numbers
+            nxt = max([nxt - 1, *old.values()]) + 1
+            otft_ids = [old.get(("OTFT", e.lower())) for e, _ in outfits]
+        else:
+            otft_ids = [0x800 + i for i in range(len(outfits))]
+        for i, v in enumerate(otft_ids):
+            if v is None:
+                otft_ids[i], nxt = nxt, nxt + 1
         fix_ids = (old.get(("MGEF", "so_fixoutfiteffect"), nxt), old.get(("SPEL", "so_fixoutfitability"), nxt + 1))
         top = max(nxt - 1, *fix_ids)
         if top > 0xFFF:
@@ -457,7 +467,7 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
         k = (p.lower(), l)
         return (out_plugin, mg.new_ids[k]) if k in mg.new_ids else (p, l)
 
-    data, ids = build_plugin(outfits, masters, (), groups, fix_ids, mapref, top + 1)
+    data, ids = build_plugin(outfits, masters, (), groups, fix_ids, mapref, top + 1, otft_ids)
     counts = {t: len(v) for t, v in groups.items()}
     print(f"merged {len(merged)} plugin(s): " + ", ".join(sorted(pl.names.get(x, x) for x in merged)))
     extra = sorted(set(readers) - merged)

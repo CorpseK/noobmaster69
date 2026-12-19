@@ -1,5 +1,28 @@
 # SpouseOutfits: trang phục + vũ khí cho NPC nữ (bản CHỐT)
 
+## Thêm 2026-12-19: 17 follower của `MFR - House Followers.esp` (chưa test trong game)
+NPC phụ: người dùng chỉ cần hợp class và không SMP. 16 pháp sư (không giáp nặng, một dao găm làm vũ khí phụ, mỗi người
+một loại), Celestine là chiến binh giáp nặng. Bỏ mọi mũ trùm/khuyên tai/món SMP. Bộ có giày đế cao (đáy mesh < -3) thì
+thay giày phẳng của bộ khác. 14 thư mục mod được khôi phục từ Thùng rác để gộp (Dwemer Sentinel khôi phục nhưng không dùng); build dùng profile tạm
+(`_work\sobuild_mo2`, junction tới `MO2\mods`), không đụng profile thật. `--keep-ids` giờ cho thêm outfit mới: outfit cũ
+giữ số, outfit mới lấy số sau mọi record cũ. `--keep-fix-version 1141850126`: 50 NPC cũ không bị SetOutfit lại.
+
+| NPC (ID trong MFR - House Followers.esp) | Trang phục | Vũ khí |
+|---|---|---|
+| Nasira 000813 / Telvi Arano 00081B / Livia Marcella 000820 / Elise Jeanard 000827 / Hildrun 00082B | Arcane Mage theo trường: Destruction / Illusion / Restoration / Conjuration / Alteration (áo, găng, giày, đai, vòng cổ) | Steel / Ebony / Silver (HA) / Dwarven / Nordic Dagger |
+| Cassia Rufinia 000830 | Dwemer Researcher Outfit (vải) + giày, găng | Polished Silver Dagger (HA) |
+| Aurelia Vesuia 000835 / Margaux Belyn 00084B / Brynhild 000869 | Mageali màu 1 / 2 / 3, bỏ Belt (SMP) | Iron Dagger / Orgnum's Dagger (IW) / Stalhrim Dagger |
+| Zaira 00083D | Knight Winds đỏ (áo, quần, găng) + giày Noble Pathfinder | Wicked Dagger (IW) |
+| Tharwen 000844 | Noble Pathfinder (giáp, giày, bao tay, áo choàng) | Elven Dagger |
+| Sigrun 000853 | Simple Ancient Nord Dress + giày Dwemer Researcher | Orcish Dagger |
+| Aranwe 00085B | Sparrows Mage (áo, quần, jacket, găng) + giày Arcane Mage | Glass Dagger |
+| Celestine 000863 | Obi's Abyss (người dùng chọn; Dwemer Sentinel bị loại vì không nữ tính): Top, Arms, "Boots" (thật ra là cả giáp chân, đế cao -7.9: bỏ slot 37 bằng `merge.add_slots` [-37], ẩn shape `Leather_Heel` bằng `merge.clip_fix.hide`) + Volkihar Knight Boots (giáp nặng, tối màu, phẳng) | Dwarven Sword, Dwarven Shield, Dwarven Bow + 30 tên |
+| Faryne Dres 00086F | Wilderness Witch + giày Mageali 1 | Black Sting Dagger (IW) |
+| Amira 000872 | Obi's Leather Outfit bản giáp 41 (Bra & Jacket, bụng, chân, đai, găng, cổ) + giày Noble Pathfinder | Spearblade (IW) |
+| Nirelle 00087C | Elven Assasin màu 2 (váy, đai, vai, găng) + giày Noble Pathfinder | Elven Dagger |
+
+Test: console `bat sotesthf` (placeatme 17 người, FE18B = chỉ số ESL lúc tạo file).
+
 ## Thay đổi 2026-12-12 (đã chốt, chưa test trong game)
 Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên ở đây. Món cụ thể (FormID) xem `outfits.json`.
 - **Bỏ khỏi mod**: Annekke Crag-Jumper, Muiri, Mirabelle Ervine. **Bỏ toàn bộ mod Deze** (tắt 4 mod Deze trong MO2).

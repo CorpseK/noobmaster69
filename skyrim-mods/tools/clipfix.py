@@ -183,7 +183,9 @@ def tuck(nif, name, cut, top, depth):
 
 def clip_step(out, cfg, report):
     """cfg: {"morphs": [{"mesh", "below": mesh or null, "below_shape", "skip": [shape prefixes]}],
-             "tuck": [{"mesh", "shape", "cut": z, "top": z, "depth"}]}; mesh = path below meshes without _0/_1.nif"""
+             "tuck": [{"mesh", "shape", "cut": z, "top": z, "depth"}],
+             "hide": [{"mesh", "shape"}]}; mesh = path below meshes without _0/_1.nif
+    hide: every triangle of the shape is collapsed (e.g. the high-heel sole of leg armor worn with other boots)."""
     root, n = os.path.join(out, "meshes"), 0
     for c in cfg.get("morphs", []):
         path, under = os.path.join(root, c["mesh"]), os.path.join(root, c.get("below") or c["mesh"])
@@ -210,5 +212,21 @@ def clip_step(out, cfg, report):
             gone, total = tuck(nif, c["shape"], c["cut"], c["top"], c["depth"])
             nif.save(path)
             report.append(f"clip fix: {c['mesh']}{w}: {gone} of {total} hidden triangles removed")
+            n += 1
+    for c in cfg.get("hide", []):
+        for w in ("_0.nif", "_1.nif"):
+            path = os.path.join(root, c["mesh"] + w)
+            if not os.path.exists(path):
+                report.append(f"clip fix: no {c['mesh']}{w}")
+                continue
+            nif = niftex.Nif(path)
+            geo = geometry(nif)
+            if c["shape"] not in geo:
+                report.append(f"clip fix: {c['mesh']}{w}: no shape {c['shape']}")
+                continue
+            shape, _, tris = geo[c["shape"]]
+            gone = hide_triangles(nif, shape, set(tris))
+            nif.save(path)
+            report.append(f"clip fix: {c['mesh']}{w}: shape {c['shape']} hidden ({gone} triangles)")
             n += 1
     return n

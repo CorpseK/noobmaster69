@@ -12,102 +12,130 @@ Outfit Function OutfitFor(ActorBase b) global
 		Return Game.GetFormFromFile(0x803, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x1365F, "Skyrim.esm")  ; Dravynea
 		Return Game.GetFormFromFile(0x804, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1406B, "Skyrim.esm")  ; Muiri
-		Return Game.GetFormFromFile(0x805, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x19BFE, "Skyrim.esm")  ; Avrusa Sarethi
-		Return Game.GetFormFromFile(0x806, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x805, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x1339A, "Skyrim.esm")  ; Ghorza gra-Bagol
-		Return Game.GetFormFromFile(0x807, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x806, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x18FA9, "Dragonborn.esm")  ; Morwen
-		Return Game.GetFormFromFile(0x808, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x807, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0xC3A3F, "Skyrim.esm")  ; Sylgja
-		Return Game.GetFormFromFile(0x809, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x808, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x13BAB, "Skyrim.esm")  ; Ysolda
-		Return Game.GetFormFromFile(0x80A, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x809, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x1A515, "Dragonborn.esm")  ; Hilund
-		Return Game.GetFormFromFile(0x80B, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x80A, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x658D2, "Skyrim.esm")  ; Temba Wide-Arm
-		Return Game.GetFormFromFile(0x80C, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x80B, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x1347B, "Skyrim.esm")  ; Camilla Valerius
-		Return Game.GetFormFromFile(0x80D, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x80C, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x14129, "Skyrim.esm")  ; Viola Giordano
-		Return Game.GetFormFromFile(0x80E, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x80D, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x1360B, "Skyrim.esm")  ; Aeri
-		Return Game.GetFormFromFile(0x80F, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x80E, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x1367A, "Skyrim.esm")  ; Gilfre
-		Return Game.GetFormFromFile(0x810, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x80F, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0xA2C8E, "Skyrim.esm")  ; Lydia
-		Return Game.GetFormFromFile(0x811, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x810, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0xA2C8C, "Skyrim.esm")  ; Argis the Bulwark
-		Return Game.GetFormFromFile(0x812, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x811, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0xA2C91, "Skyrim.esm")  ; Iona
-		Return Game.GetFormFromFile(0x813, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x812, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0xA2C8F, "Skyrim.esm")  ; Jordis the Sword-Maiden
-		Return Game.GetFormFromFile(0x814, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x813, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0xA2C90, "Skyrim.esm")  ; Calder
-		Return Game.GetFormFromFile(0xD86, "SteelheartArmors.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x521E, "HearthFires.esm")  ; Gregor
-		Return Game.GetFormFromFile(0x815, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x521B, "HearthFires.esm")  ; Valdimar
-		Return Game.GetFormFromFile(0x816, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x5215, "HearthFires.esm")  ; Rayya
-		Return Game.GetFormFromFile(0x817, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0xB9982, "Skyrim.esm")  ; Jenassa
-		Return Game.GetFormFromFile(0x818, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1336B, "Skyrim.esm")  ; Mjoll the Lioness
-		Return Game.GetFormFromFile(0x819, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x918E2, "Skyrim.esm")  ; Uthgerd the Unbroken
-		Return Game.GetFormFromFile(0x81A, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x13666, "Skyrim.esm")  ; Annekke Crag-Jumper
-		Return Game.GetFormFromFile(0x81B, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1990F, "Skyrim.esm")  ; Eola
-		Return Game.GetFormFromFile(0x81C, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x28AD0, "Skyrim.esm")  ; Aranea Ienith
-		Return Game.GetFormFromFile(0x81D, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x48C2F, "Skyrim.esm")  ; Illia
-		Return Game.GetFormFromFile(0x81E, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x2B6C, "Dawnguard.esm")  ; Serana
-		Return Game.GetFormFromFile(0x81F, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x17934, "Dragonborn.esm")  ; Frea
-		Return Game.GetFormFromFile(0x820, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x19959, "Skyrim.esm")  ; Borgakh the Steel Heart
-		Return Game.GetFormFromFile(0x821, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x19E1A, "Skyrim.esm")  ; Ugor
-		Return Game.GetFormFromFile(0x822, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x14126, "Skyrim.esm")  ; Bolfrida Brandy-Mug
-		Return Game.GetFormFromFile(0x823, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1365D, "Skyrim.esm")  ; Ganna Uriel
-		Return Game.GetFormFromFile(0x80E, "[J3] Elegant Explorer.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x133C0, "Skyrim.esm")  ; Voada
-		Return Game.GetFormFromFile(0x824, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x13347, "Skyrim.esm")  ; Alessandra
-		Return Game.GetFormFromFile(0x825, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x19955, "Skyrim.esm")  ; Bagrak
-		Return Game.GetFormFromFile(0x826, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1B077, "Skyrim.esm")  ; Yatul
-		Return Game.GetFormFromFile(0x827, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x13271, "Skyrim.esm")  ; Erdi
-		Return Game.GetFormFromFile(0x828, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x19BFF, "Skyrim.esm")  ; Aduri Sarethi
-		Return Game.GetFormFromFile(0x829, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x14040, "Skyrim.esm")  ; Gemma Uriel
-		Return Game.GetFormFromFile(0x82A, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1326F, "Skyrim.esm")  ; Endarie
-		Return Game.GetFormFromFile(0x82B, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1411D, "Skyrim.esm")  ; Adelaisa Vendicci
-		Return Game.GetFormFromFile(0x82C, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1C196, "Skyrim.esm")  ; Brelyna Maryon
-		Return Game.GetFormFromFile(0x82D, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1C197, "Skyrim.esm")  ; Faralda
-		Return Game.GetFormFromFile(0x82E, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1C19A, "Skyrim.esm")  ; Colette Marence
-		Return Game.GetFormFromFile(0x82F, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x1C1A0, "Skyrim.esm")  ; Mirabelle Ervine
-		Return Game.GetFormFromFile(0x830, "SpouseOutfits.esp") as Outfit
-	ElseIf b == Game.GetFormFromFile(0x13BA2, "Skyrim.esm")  ; Saadia
 		Return Game.GetFormFromFile(0x831, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x521E, "HearthFires.esm")  ; Gregor
+		Return Game.GetFormFromFile(0x814, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x521B, "HearthFires.esm")  ; Valdimar
+		Return Game.GetFormFromFile(0x815, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x5215, "HearthFires.esm")  ; Rayya
+		Return Game.GetFormFromFile(0x816, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0xB9982, "Skyrim.esm")  ; Jenassa
+		Return Game.GetFormFromFile(0x817, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1336B, "Skyrim.esm")  ; Mjoll the Lioness
+		Return Game.GetFormFromFile(0x818, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x918E2, "Skyrim.esm")  ; Uthgerd the Unbroken
+		Return Game.GetFormFromFile(0x819, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1990F, "Skyrim.esm")  ; Eola
+		Return Game.GetFormFromFile(0x81A, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x28AD0, "Skyrim.esm")  ; Aranea Ienith
+		Return Game.GetFormFromFile(0x81B, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x48C2F, "Skyrim.esm")  ; Illia
+		Return Game.GetFormFromFile(0x81C, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x2B6C, "Dawnguard.esm")  ; Serana
+		Return Game.GetFormFromFile(0x81D, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x17934, "Dragonborn.esm")  ; Frea
+		Return Game.GetFormFromFile(0x81E, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x19959, "Skyrim.esm")  ; Borgakh the Steel Heart
+		Return Game.GetFormFromFile(0x81F, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x19E1A, "Skyrim.esm")  ; Ugor
+		Return Game.GetFormFromFile(0x820, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x14126, "Skyrim.esm")  ; Bolfrida Brandy-Mug
+		Return Game.GetFormFromFile(0x821, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1365D, "Skyrim.esm")  ; Ganna Uriel
+		Return Game.GetFormFromFile(0x822, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x133C0, "Skyrim.esm")  ; Voada
+		Return Game.GetFormFromFile(0x823, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x13347, "Skyrim.esm")  ; Alessandra
+		Return Game.GetFormFromFile(0x824, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x19955, "Skyrim.esm")  ; Bagrak
+		Return Game.GetFormFromFile(0x825, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1B077, "Skyrim.esm")  ; Yatul
+		Return Game.GetFormFromFile(0x826, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x13271, "Skyrim.esm")  ; Erdi
+		Return Game.GetFormFromFile(0x827, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x19BFF, "Skyrim.esm")  ; Aduri Sarethi
+		Return Game.GetFormFromFile(0x828, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x14040, "Skyrim.esm")  ; Gemma Uriel
+		Return Game.GetFormFromFile(0x829, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1326F, "Skyrim.esm")  ; Endarie
+		Return Game.GetFormFromFile(0x82A, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1411D, "Skyrim.esm")  ; Adelaisa Vendicci
+		Return Game.GetFormFromFile(0x82B, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1C196, "Skyrim.esm")  ; Brelyna Maryon
+		Return Game.GetFormFromFile(0x82C, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1C197, "Skyrim.esm")  ; Faralda
+		Return Game.GetFormFromFile(0x82D, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x1C19A, "Skyrim.esm")  ; Colette Marence
+		Return Game.GetFormFromFile(0x82E, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x13BA2, "Skyrim.esm")  ; Saadia
+		Return Game.GetFormFromFile(0x82F, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0xCAB2F, "Skyrim.esm")  ; Angi
-		Return Game.GetFormFromFile(0x832, "SpouseOutfits.esp") as Outfit
+		Return Game.GetFormFromFile(0x830, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x813, "MFR - House Followers.esp")  ; Nasira
+		Return Game.GetFormFromFile(0xC36, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x81B, "MFR - House Followers.esp")  ; Telvi Arano
+		Return Game.GetFormFromFile(0xC37, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x820, "MFR - House Followers.esp")  ; Livia Marcella
+		Return Game.GetFormFromFile(0xC38, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x827, "MFR - House Followers.esp")  ; Elise Jeanard
+		Return Game.GetFormFromFile(0xC39, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x82B, "MFR - House Followers.esp")  ; Hildrun
+		Return Game.GetFormFromFile(0xC3A, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x830, "MFR - House Followers.esp")  ; Cassia Rufinia
+		Return Game.GetFormFromFile(0xC3B, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x835, "MFR - House Followers.esp")  ; Aurelia Vesuia
+		Return Game.GetFormFromFile(0xC3C, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x83D, "MFR - House Followers.esp")  ; Zaira
+		Return Game.GetFormFromFile(0xC3D, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x844, "MFR - House Followers.esp")  ; Tharwen
+		Return Game.GetFormFromFile(0xC3E, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x84B, "MFR - House Followers.esp")  ; Margaux Belyn
+		Return Game.GetFormFromFile(0xC3F, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x853, "MFR - House Followers.esp")  ; Sigrun
+		Return Game.GetFormFromFile(0xC40, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x85B, "MFR - House Followers.esp")  ; Aranwe
+		Return Game.GetFormFromFile(0xC41, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x863, "MFR - House Followers.esp")  ; Celestine
+		Return Game.GetFormFromFile(0xC42, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x869, "MFR - House Followers.esp")  ; Brynhild
+		Return Game.GetFormFromFile(0xC43, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x86F, "MFR - House Followers.esp")  ; Faryne Dres
+		Return Game.GetFormFromFile(0xC44, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x872, "MFR - House Followers.esp")  ; Amira
+		Return Game.GetFormFromFile(0xC45, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x87C, "MFR - House Followers.esp")  ; Nirelle
+		Return Game.GetFormFromFile(0xC46, "SpouseOutfits.esp") as Outfit
 	EndIf
 	Return None
 EndFunction
