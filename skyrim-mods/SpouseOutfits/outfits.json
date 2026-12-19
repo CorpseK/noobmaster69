@@ -55,7 +55,7 @@
       ["[ELLE] October Seer.esp:000867", "Corset 1"], ["[ELLE] October Seer.esp:00087B", "Skirt 1"],
       ["[ELLE] October Seer.esp:00086C", "Legs 1"], ["[ELLE] October Seer.esp:00085D", "Arms 1"],
       ["[ELLE] October Seer.esp:000801", "Belt 1"], ["[ELLE] October Seer.esp:000876", "Necklace 1"]],
-      "items": [["Skyrim.esm:0139B6", "Ebony Dagger"]]},
+      "items": [["Skyrim.esm:0139AE", "Ebony Dagger"]]},
     {"name": "Avrusa Sarethi", "npc": "Skyrim.esm:019BFE", "_note": "Ashlander Apparel, bản quần áo. Bỏ mũ trùm.", "outfit": [
       ["Ashlander Apparel.esp:00080C", "Dress Zainab (cloth)"],
       ["Ashlander Apparel.esp:000806", "Boots and Leg Wraps (cloth)"],
@@ -177,7 +177,7 @@
     {"name": "Aranea Ienith", "npc": "Skyrim.esm:028AD0", "_note": "Obi's Common Outfit, bỏ mũ (2026-11-28): giày Hood & Steel nâng 12.", "outfit": [
       ["ObiCommonOutfit.esp:000D66", "Common Top"], ["ObiCommonOutfit.esp:000D67", "Common Pants"],
       ["ObiCommonOutfit.esp:000801", "Common Boots"]],
-      "items": [["Skyrim.esm:0139B6", "Ebony Dagger"]]},
+      "items": [["Skyrim.esm:0139AE", "Ebony Dagger"]]},
     {"name": "Illia", "npc": "Skyrim.esm:048C2F", "_note": "Witch Slayer.", "outfit": [
       ["[FB] Witch Slayer.esp:000811", "Outfit Black"], ["[FB] Witch Slayer.esp:000805", "Boots"],
       ["[FB] Witch Slayer.esp:000804", "Armlets"], ["[FB] Witch Slayer.esp:00080B", "Leg Pads"],
