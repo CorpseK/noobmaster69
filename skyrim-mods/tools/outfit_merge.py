@@ -692,6 +692,34 @@ def dds_info(path):
     return width, height, max(mips, 1), fmt
 
 
+CACHE_NAME = "asset_cache.json"
+
+
+def source_ident(src, vfs):
+    """What a copied file was made from: loose path + size + mtime, or the archive it sits in + its entry."""
+    if isinstance(src, tuple):
+        arc = src[0] if isinstance(src[0], str) and os.path.exists(src[0]) else None
+        st = os.stat(arc) if arc else None
+        return ["bsa", repr(src), st.st_size if st else 0, st.st_mtime_ns if st else 0]
+    st = os.stat(src)
+    return [os.path.normcase(os.path.abspath(src)), st.st_size, st.st_mtime_ns]
+
+
+def load_asset_cache(folder, cfg):
+    """{inside path lowercase: source ident} of an earlier build, if its texture settings were the same."""
+    import json
+    try:
+        d = json.load(open(os.path.join(folder, CACHE_NAME), encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return d.get("files", {}) if d.get("texture_settings") == cfg else {}
+
+
+def save_asset_cache(folder, cfg, files):
+    import json
+    json.dump({"texture_settings": cfg, "files": files}, open(os.path.join(folder, CACHE_NAME), "w", encoding="utf-8"))
+
+
 def shrink_textures(files, out_dir, texconv, limit, small_limit, small_words, report):
     """Shrink copied .dds files bigger than the limit (keeps format, full mip chain)."""
     done = 0

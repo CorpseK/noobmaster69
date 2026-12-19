@@ -57,7 +57,11 @@ py -I skyrim-mods\tools\build_spouse_outfits.py --mo2 "E:\Skyrim Modding\MO2" --
    --texconv "<SSEEdit>\Edit Scripts\texconv.exe" --out "E:\Skyrim Modding\MO2\mods\SpouseOutfits Merged"
 ```
 
-Chạy `--check` trước (không ghi gì, in report). Kết quả trong `--out` (tạo mod MO2 mới, đừng trỏ vào mod cũ):
+Chạy `--check` trước (không ghi gì, in report). **Build tăng dần**: build ghi `asset_cache.json` (nguồn của từng texture);
+lần sau với `--keep-ids <thư mục build cũ>\SpouseOutfits.esp` (hoặc `--reuse <thư mục build cũ>`), texture có nguồn không đổi
+(cùng đường dẫn, cỡ, giờ sửa, cùng cấu hình thu nhỏ) được chép thẳng bản đã thu nhỏ, không chạy texconv lại. Mesh vẫn chép
+và xử lý lại từ nguồn (rẻ, và tuck/hide không được chạy hai lần lên cùng file). Bản build có sẵn mà chưa có cache:
+`--cache-only --out <thư mục đó>` chỉ ghi cache. Kết quả trong `--out` (tạo mod MO2 mới, đừng trỏ vào mod cũ):
 - `SpouseOutfits.esp`: Outfit + bản copy (FormID mới) của mọi món trong `outfits.json`, ARMA, TXST, KYWD mod tự định
   nghĩa, vũ khí đi kèm bộ đồ, công thức temper. Bản override cuối cùng trong load order thắng (plugin 3BA).
   Tham chiếu tới record không copy được (ENCH, sound, ...) của mod bị gộp thì bỏ, ghi vào report.

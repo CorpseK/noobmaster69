@@ -491,12 +491,35 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
         report.append(f"high heels: {o} {piece} lifts {h:.1f} (wants Heels Fix / RaceMenu HH)")
     print(f"{len(heels)} outfit piece(s) with high heels" + "".join(f"\n  {o}: {pc} {h:.1f}" for o, pc, h in heels))
 
+    if a.cache_only:  # mark an existing build (made before the cache existed) as the source of its textures
+        cfg = [m.get("max_texture", 1024), m.get("max_small_texture", 512), m.get("small_texture_words", [])]
+        om.save_asset_cache(a.out, cfg, {inside.lower(): om.source_ident(src, vfs)
+                                         for rel, (src, inside) in files.items() if rel.endswith(".dds")
+                                         and os.path.exists(os.path.join(a.out, inside))})
+        print(f"written {om.CACHE_NAME} to {a.out}")
+        return
     ok = write_outputs(a, spec, paths, outfits, lines, out_plugin, ids, data, masters, len(heavy_keys),
                        item_ref, fix_ids[1])
     if ok:
         out_real = os.path.realpath(a.out)
+        # incremental: a texture whose source did not change since the last build is taken already shrunk from it
+        tex_cfg = [m.get("max_texture", 1024), m.get("max_small_texture", 512), m.get("small_texture_words", [])]
+        reuse_dir = a.reuse
+        if reuse_dir is None and a.keep_ids and os.path.exists(os.path.join(os.path.dirname(a.keep_ids), om.CACHE_NAME)):
+            reuse_dir = os.path.dirname(a.keep_ids)
+        cache = om.load_asset_cache(reuse_dir, tex_cfg) if reuse_dir and a.texconv else {}
+        reused, new_cache = set(), {}
         for rel, (src, inside) in sorted(files.items()):
             dst = os.path.join(a.out, inside)
+            ident = om.source_ident(src, vfs)
+            if rel.endswith(".dds"):
+                new_cache[inside.lower()] = ident
+                old = cache.get(inside.lower())
+                if old and old == ident and os.path.realpath(os.path.join(reuse_dir, inside)) != os.path.realpath(dst):
+                    os.makedirs(os.path.dirname(dst), exist_ok=True)
+                    shutil.copy2(os.path.join(reuse_dir, inside), dst)
+                    reused.add(rel)
+                    continue
             if isinstance(src, tuple):  # packed in a .bsa
                 os.makedirs(os.path.dirname(dst), exist_ok=True)
                 with open(dst, "wb") as f:
@@ -506,7 +529,7 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
                 continue
             os.makedirs(os.path.dirname(dst), exist_ok=True)
             shutil.copy2(src, dst)
-        print(f"copied {len(files)} asset file(s) to {a.out}")
+        print(f"copied {len(files)} asset file(s) to {a.out}" + (f", {len(reused)} texture(s) taken already shrunk from {reuse_dir}" if reused else ""))
         if any(os.path.realpath(d) == out_real for _, d in vfs.mods if _ in asset_mods):
             print("WARNING: --out is one of the asset mods")
         n = om.copy_bodyslide(vfs, asset_mods, a.out, m.get("bodyslide_skip_words", []),
@@ -528,9 +551,11 @@ def main_merge(a, spec, paths, index, outfits, lines, order, out_plugin):
         if sn:
             print(f"WARNING: {sn} mesh(es) use SMP physics (see merge_report.txt)")
         if a.texconv:
-            done = om.shrink_textures(files, a.out, a.texconv, m.get("max_texture", 1024),
-                                      m.get("max_small_texture", 512), m.get("small_texture_words", []), report)
+            done = om.shrink_textures({k: v for k, v in files.items() if k not in reused}, a.out, a.texconv,
+                                      m.get("max_texture", 1024), m.get("max_small_texture", 512),
+                                      m.get("small_texture_words", []), report)
             print(f"shrunk {done} texture(s)")
+            om.save_asset_cache(a.out, tex_cfg, new_cache)
         with open(os.path.join(a.out, "merge_report.txt"), "w", encoding="utf-8") as f:
             f.write("\n".join(report) + "\n")
     print(f"{len(report)} note(s)" + (" (merge_report.txt)" if ok else ":"))
@@ -552,6 +577,11 @@ def main():
                     help="copy the outfit mods' records and assets into the output (one plugin, outfit mods can be "
                          "disabled); see outfit_merge.py and the 'merge' block of outfits.json")
     ap.add_argument("--texconv", help="texconv.exe: with --merge, shrink copied textures (merge.max_texture)")
+    ap.add_argument("--cache-only", action="store_true",
+                    help="--merge: only write asset_cache.json into --out (an existing build of the same outfits.json)")
+    ap.add_argument("--reuse", help="--merge: an earlier build folder; textures whose source is unchanged are copied "
+                                    "from it already shrunk (default: the folder of --keep-ids, if it has "
+                                    "asset_cache.json)")
     ap.add_argument("--keep-fix-version", type=int, metavar="N",
                     help="write this fix version instead of the computed one, so the outfit fix does not run again")
     a = ap.parse_args()

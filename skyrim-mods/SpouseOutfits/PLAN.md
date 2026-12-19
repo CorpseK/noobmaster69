@@ -15,12 +15,13 @@ giữ số, outfit mới lấy số sau mọi record cũ. `--keep-fix-version 11
 | Zaira 00083D | Knight Winds đỏ (áo, quần, găng) + giày Noble Pathfinder | Wicked Dagger (IW) |
 | Tharwen 000844 | Noble Pathfinder (giáp, giày, bao tay, áo choàng) | Elven Dagger |
 | Sigrun 000853 | Simple Ancient Nord Dress + giày Dwemer Researcher | Orcish Dagger |
-| Aranwe 00085B | Sparrows Mage (áo, quần, jacket, găng) + giày Arcane Mage | Glass Dagger |
+| Aranwe 00085B | Sparrows Mage (áo, quần, jacket, găng) + giày Arcane Mage; ống quần thu vào giày (`clip_fix.tuck`, cắt z 26) | Glass Dagger |
 | Celestine 000863 | Obi's Abyss (người dùng chọn; Dwemer Sentinel bị loại vì không nữ tính): Top, Arms, "Boots" (thật ra là cả giáp chân, đế cao -7.9: bỏ slot 37 bằng `merge.add_slots` [-37], ẩn shape `Leather_Heel` bằng `merge.clip_fix.hide`) + Volkihar Knight Boots (giáp nặng, tối màu, phẳng) | Dwarven Sword, Dwarven Shield, Dwarven Bow + 30 tên |
-| Faryne Dres 00086F | Wilderness Witch + giày Mageali 1 | Black Sting Dagger (IW) |
-| Amira 000872 | Obi's Leather Outfit bản giáp 41 (Bra & Jacket, bụng, chân, đai, găng, cổ) + giày Noble Pathfinder | Spearblade (IW) |
+| Faryne Dres 00086F | Elven Assasin màu 5 (váy, đai, vai, găng) + giày Noble Pathfinder. Wilderness Witch bị loại sau test: body trong mesh váy thiếu ống chân | Black Sting Dagger (IW) |
+| Amira 000872 | Obi's Leather Outfit bản giáp 41 (Bra & Jacket, bụng, chân, đai, găng, cổ) + giày Dwemer Researcher (giày Noble cao tới giáp gối, xuyên); tất Legs V1 thu vào giày (`clip_fix.tuck`) | Spearblade (IW) |
 | Nirelle 00087C | Elven Assasin màu 2 (váy, đai, vai, găng) + giày Noble Pathfinder | Elven Dagger |
 
+Test lần 1 (2026-12-19): ổn trừ Faryne (thiếu ống chân), Amira và Aranwe (giày xuyên quần/tất), đã sửa như bảng.
 Test: console `bat sotesthf` (placeatme 17 người, FE18B = chỉ số ESL lúc tạo file).
 
 ## Thay đổi 2026-12-12 (đã chốt, chưa test trong game)
