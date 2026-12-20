@@ -128,6 +128,8 @@ Outfit Function OutfitFor(ActorBase b) global
 		Return Game.GetFormFromFile(0xC41, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x863, "MFR - House Followers.esp")  ; Celestine
 		Return Game.GetFormFromFile(0xC42, "SpouseOutfits.esp") as Outfit
+	ElseIf b == Game.GetFormFromFile(0x8F4, "MFR - House Followers.esp")  ; Solveig
+		Return Game.GetFormFromFile(0xD4C, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x869, "MFR - House Followers.esp")  ; Brynhild
 		Return Game.GetFormFromFile(0xC43, "SpouseOutfits.esp") as Outfit
 	ElseIf b == Game.GetFormFromFile(0x86F, "MFR - House Followers.esp")  ; Faryne Dres

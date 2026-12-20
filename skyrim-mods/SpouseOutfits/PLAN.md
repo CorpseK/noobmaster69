@@ -22,7 +22,8 @@ giữ số, outfit mới lấy số sau mọi record cũ. `--keep-fix-version 11
 | Tharwen 000844 (Bosmer) | ELLE ZK Rogue (bodysuit, armlets, găng, vai, dây đùi); bỏ mũ trùm SMP + giày Roca 2 | Elven Dagger |
 | Sigrun 000853 (Nord) | ELLE Embla (váy, đai, găng, dải đùi); váy SMP → CBPC + giày Obi's Rogue Dark | Orcish Dagger |
 | Aranwe 00085B | giữ Sparrows Mage + giày Arcane Mage | Glass Dagger |
-| Celestine 000863 | ELLE Necromant (bodysuit, giáp ngực, giáp đùi, vai, bracers, claws, giày của bộ); bỏ mũ, đai SMP, mặt nạ. Obi's Abyss bị loại sau test 3 (giáp chân không có quần) | như cũ |
+| Celestine 000863 (ma cà rồng, pháp sư từ 2026-12-20) | Obi's Vampire Clothing (áo, áo khoác, găng, vòng cổ) + giày Master Thief (FB); trước đó: Abyss (không có quần), Necromant (chuyển cho Solveig) | Daedric Dagger |
+| Solveig 0008F4 (Nord, NPC mới, chiến binh giáp nặng thay Celestine) | ELLE Necromant (bodysuit, giáp ngực, giáp đùi, vai, bracers, claws, giày của bộ); bỏ mũ, đai SMP, mặt nạ | Dwarven Sword, Shield, Bow + 30 tên |
 | Faryne Dres 00086F | Elven Assasin màu 5 + giày Viper (FB) | Black Sting Dagger (IW) |
 | Amira 000872 (Redguard) | ELLE Warrior màu 1 (áo, quần ngắn, giáp ngực, vai, găng + giáp găng, đai, băng tay, khăn); bỏ giáp ống chân + giày Roca 1 | Spearblade (IW) |
 | Nirelle 00087C | Elven Assasin màu 2 + giày Master Thief nâu (FB) | Elven Dagger |
@@ -46,7 +47,7 @@ Bảng dưới là bản đầu (2026-12-19), giữ để tra lịch sử.
 | Nirelle 00087C | Elven Assasin màu 2 (váy, đai, vai, găng) + giày Noble Pathfinder | Elven Dagger |
 
 Test lần 1 (2026-12-19): ổn trừ Faryne (thiếu ống chân), Amira và Aranwe (giày xuyên quần/tất), đã sửa như bảng.
-Test: console `bat sotesthf` (placeatme 17 người, FE18B = chỉ số ESL lúc tạo file).
+Test: console `bat sotesthf` (placeatme 18 người; tiền tố FE1B5 = chỉ số ESL [FE:437] trong skse64.log ngày 2026-12-20, trước đó FE18B).
 
 ## Thay đổi 2026-12-12 (đã chốt, chưa test trong game)
 Bảng này **đè lên** các bảng cũ bên dưới cho những NPC có tên ở đây. Món cụ thể (FormID) xem `outfits.json`.
