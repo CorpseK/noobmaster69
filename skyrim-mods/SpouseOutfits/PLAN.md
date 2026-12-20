@@ -30,6 +30,8 @@ giữ số, outfit mới lấy số sau mọi record cũ. `--keep-fix-version 11
 
 Test lần 2 (2026-12-20): Hildrun/Telvi quá hở (đổi như bảng); Celestine mất bàn chân + giày: `add_slots` [-37] chỉ bỏ slot trên ARMO, ARMA giáp chân Abyss vẫn giữ 37 nên giày Volkihar không hiện; tool giờ bỏ cả trên ARMA. Đai Apothecary dính sàn: **mod `Bodyslide & OutfitStudio Output` xếp ưu tiên cao hơn `SpouseOutfits Merged` trong MO2 nên mesh gốc (chưa gắn xương, chưa tuck, còn gót) đè bản đã sửa**; SpouseOutfits Merged phải nằm dưới BodySlide Output.
 
+**Vũ khí (2026-12-20, người dùng yêu cầu):** mỗi pháp sư đúng một món 1 tay, đa dạng (kiếm, rìu, chùy, chỉ 1 dao), đồ thường (vanilla / Heavy Armory / Immersive Weapons), không đồ unique (bỏ Orgnum's Dagger, Spearblade, Black Sting...). Nasira Steel Scimitar (IW), Telvi Ebony Shortsword (HA), Livia Imperial Mace (HA), Elise Forsworn Hatchet (HA), Hildrun Nordic Sword, Cassia Polished Silver Dagger (HA), Aurelia Steel Hatchet (HA), Zaira Redguard Shortsword (HA), Tharwen Elven Hatchet (HA), Margaux Silver Mace (HA), Sigrun Nordic Hatchet (HA), Aranwe Glass Sword, Celestine Daedric Shortsword (HA), Brynhild Steel Mace, Faryne Steel Shortsword (HA), Amira Redguard War Axe (HA), Nirelle Elven Sword; Solveig bộ Ebony (kiếm, khiên, cung, 30 tên). Cột vũ khí trong bảng trên là cũ.
+
 Bảng dưới là bản đầu (2026-12-19), giữ để tra lịch sử.
 
 | NPC (ID trong MFR - House Followers.esp) | Trang phục | Vũ khí |
