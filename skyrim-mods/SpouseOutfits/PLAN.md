@@ -12,10 +12,10 @@ giữ số, outfit mới lấy số sau mọi record cũ. `--keep-fix-version 11
 | NPC (ID trong MFR - House Followers.esp) | Trang phục | Vũ khí |
 |---|---|---|
 | Nasira 000813 (Redguard) | Obi's Crimson (áo, quần, găng, giày của bộ); bỏ áo choàng SMP, mũ | Steel Dagger |
-| Telvi Arano 00081B (Dunmer) | Nightshade Mistress (Obi: áo, găng, vai); bỏ mặt nạ + giày Master Thief (FB) | Ebony Dagger |
+| Telvi Arano 00081B (Dunmer) | FB Master Thief (giáp, găng, vai, túi, giày của bộ); bỏ mũ trùm. Nightshade Mistress bị loại sau test (quá hở) | Ebony Dagger |
 | Livia Marcella 000820 | Arcane Mage Restoration (FB), chỉ còn cô mặc bộ này | Silver Dagger (HA) |
 | Elise Jeanard 000827 (Breton) | ELLE Dremorn Witch màu 1 (bodysuit, bracers, vai, khăn vai, tay áo, đai); bỏ váy/váy lót/cổ/nón/dải đùi (SMP) + giày Apothecary White (ELLE) | Dwarven Dagger |
-| Hildrun 00082B (Nord) | ELLE Dark Assassin màu 1 + giày Obi's Rogue Dark | Nordic Dagger |
+| Hildrun 00082B (Nord) | ELLE Knight Elaine màu 1 (váy, giáp ngực, corset, vai, tay, găng, đai, dải đùi, cổ); váy SMP → CBPC; bỏ Leg Armour (liền giày gót) + giày Viper đen (FB). Dark Assassin bị loại sau test (quá hở) | Nordic Dagger |
 | Cassia Rufinia 000830 | ELLE Apothecary (áo, quần, đai, giày); áo + đai SMP → CBPC; bỏ mũ trùm | Polished Silver Dagger (HA) |
 | Aurelia / Margaux / Brynhild | giữ Mageali màu 1 / 2 / 3 | như cũ |
 | Zaira 00083D | ELLE Knight Winds đỏ + giày Roca 1 (ELLE, thấp); ống quần thu vào giày (`clip_fix.tuck`, cắt z 13) | Wicked Dagger (IW) |
@@ -26,6 +26,8 @@ giữ số, outfit mới lấy số sau mọi record cũ. `--keep-fix-version 11
 | Faryne Dres 00086F | Elven Assasin màu 5 + giày Viper (FB) | Black Sting Dagger (IW) |
 | Amira 000872 (Redguard) | ELLE Warrior màu 1 (áo, quần ngắn, giáp ngực, vai, găng + giáp găng, đai, băng tay, khăn); bỏ giáp ống chân + giày Roca 1 | Spearblade (IW) |
 | Nirelle 00087C | Elven Assasin màu 2 + giày Master Thief nâu (FB) | Elven Dagger |
+
+Test lần 2 (2026-12-20): Hildrun/Telvi quá hở (đổi như bảng); Celestine mất bàn chân + giày: `add_slots` [-37] chỉ bỏ slot trên ARMO, ARMA giáp chân Abyss vẫn giữ 37 nên giày Volkihar không hiện; tool giờ bỏ cả trên ARMA. Đai Apothecary dính sàn: **mod `Bodyslide & OutfitStudio Output` xếp ưu tiên cao hơn `SpouseOutfits Merged` trong MO2 nên mesh gốc (chưa gắn xương, chưa tuck, còn gót) đè bản đã sửa**; SpouseOutfits Merged phải nằm dưới BodySlide Output.
 
 Bảng dưới là bản đầu (2026-12-19), giữ để tra lịch sử.
 

@@ -318,6 +318,17 @@ class Merger:
         armor_kw = (sky | 0x06BBD3, sky | 0x06BBD2)  # ArmorLight, ArmorHeavy
         groups, seen_edid = {}, {}
         own = len(midx) << 24
+        add_slots = dict(add_slots or {})
+        for key, nums in list(add_slots.items()):  # a slot taken away goes off the piece's models (ARMA) too,
+            r = self.keep.get(key)                  # else the model still fills it and hides other boots; give such
+            #                                         a piece another free slot as well: a model with no slot is not drawn
+            if r is None or r.t != "ARMO" or not any(n < 0 for n in nums):
+                continue
+            for st, d in r.subs:
+                if st == "MODL" and len(d) == 4:
+                    ak = r.owner(struct.unpack("<I", d)[0])
+                    if ak in self.keep and self.keep[ak].t == "ARMA":
+                        add_slots[ak] = add_slots.get(ak, []) + list(nums)  # the moved-to slot too
         for key in self.keep:
             res = self.write_record(key, fix, heavy_keys, armor_kw)
             if res is None:
