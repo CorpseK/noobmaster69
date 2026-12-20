@@ -7,6 +7,28 @@ thay giày phẳng của bộ khác. 14 thư mục mod được khôi phục t�
 (`_work\sobuild_mo2`, junction tới `MO2\mods`), không đụng profile thật. `--keep-ids` giờ cho thêm outfit mới: outfit cũ
 giữ số, outfit mới lấy số sau mọi record cũ. `--keep-fix-version 1141850126`: 50 NPC cũ không bị SetOutfit lại.
 
+**Đổi lần 2 (2026-12-20, người dùng chốt):** chỉ dùng mod trong separator NSFW Armory của profile 131226, ưu tiên ELLE, rồi Obi / FafnyB; mọi món của 17 người là của 3 tác giả này. Bộ mà 50 NPC cũ đang mặc không đụng. Váy/áo SMP ngắn (Embla, Apothecary) chuyển CBPC (`merge.cbpc_cloth`). Giày ghép từ bộ khác được đo trên mesh (`_work\house_followers\boot_clip_check.py`: đếm điểm quần/tất lòi ra ngoài giày) và chọn đôi không xuyên.
+
+| NPC (ID trong MFR - House Followers.esp) | Trang phục | Vũ khí |
+|---|---|---|
+| Nasira 000813 (Redguard) | Obi's Crimson (áo, quần, găng, giày của bộ); bỏ áo choàng SMP, mũ | Steel Dagger |
+| Telvi Arano 00081B (Dunmer) | Nightshade Mistress (Obi: áo, găng, vai); bỏ mặt nạ + giày Master Thief (FB) | Ebony Dagger |
+| Livia Marcella 000820 | Arcane Mage Restoration (FB), chỉ còn cô mặc bộ này | Silver Dagger (HA) |
+| Elise Jeanard 000827 (Breton) | ELLE Dremorn Witch màu 1 (bodysuit, bracers, vai, khăn vai, tay áo, đai); bỏ váy/váy lót/cổ/nón/dải đùi (SMP) + giày Apothecary White (ELLE) | Dwarven Dagger |
+| Hildrun 00082B (Nord) | ELLE Dark Assassin màu 1 + giày Obi's Rogue Dark | Nordic Dagger |
+| Cassia Rufinia 000830 | ELLE Apothecary (áo, quần, đai, giày); áo + đai SMP → CBPC; bỏ mũ trùm | Polished Silver Dagger (HA) |
+| Aurelia / Margaux / Brynhild | giữ Mageali màu 1 / 2 / 3 | như cũ |
+| Zaira 00083D | ELLE Knight Winds đỏ + giày Roca 1 (ELLE, thấp); ống quần thu vào giày (`clip_fix.tuck`, cắt z 13) | Wicked Dagger (IW) |
+| Tharwen 000844 (Bosmer) | ELLE ZK Rogue (bodysuit, armlets, găng, vai, dây đùi); bỏ mũ trùm SMP + giày Roca 2 | Elven Dagger |
+| Sigrun 000853 (Nord) | ELLE Embla (váy, đai, găng, dải đùi); váy SMP → CBPC + giày Obi's Rogue Dark | Orcish Dagger |
+| Aranwe 00085B | giữ Sparrows Mage + giày Arcane Mage | Glass Dagger |
+| Celestine 000863 | giữ Obi's Abyss (người dùng chọn) | như cũ |
+| Faryne Dres 00086F | Elven Assasin màu 5 + giày Viper (FB) | Black Sting Dagger (IW) |
+| Amira 000872 (Redguard) | ELLE Warrior màu 1 (áo, quần ngắn, giáp ngực, vai, găng + giáp găng, đai, băng tay, khăn); bỏ giáp ống chân + giày Roca 1 | Spearblade (IW) |
+| Nirelle 00087C | Elven Assasin màu 2 + giày Master Thief nâu (FB) | Elven Dagger |
+
+Bảng dưới là bản đầu (2026-12-19), giữ để tra lịch sử.
+
 | NPC (ID trong MFR - House Followers.esp) | Trang phục | Vũ khí |
 |---|---|---|
 | Nasira 000813 / Telvi Arano 00081B / Livia Marcella 000820 / Elise Jeanard 000827 / Hildrun 00082B | Arcane Mage theo trường: Destruction / Illusion / Restoration / Conjuration / Alteration (áo, găng, giày, đai, vòng cổ) | Steel / Ebony / Silver (HA) / Dwarven / Nordic Dagger |
