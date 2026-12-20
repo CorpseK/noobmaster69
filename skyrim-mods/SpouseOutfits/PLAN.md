@@ -18,11 +18,11 @@ giữ số, outfit mới lấy số sau mọi record cũ. `--keep-fix-version 11
 | Hildrun 00082B (Nord) | ELLE Knight Elaine màu 1 (váy, giáp ngực, corset, vai, tay, găng, đai, dải đùi, cổ); váy SMP → CBPC; bỏ Leg Armour (liền giày gót) + giày Viper đen (FB). Dark Assassin bị loại sau test (quá hở) | Nordic Dagger |
 | Cassia Rufinia 000830 | ELLE Apothecary (áo, quần, đai, giày); áo + đai SMP → CBPC; bỏ mũ trùm | Polished Silver Dagger (HA) |
 | Aurelia / Margaux / Brynhild | giữ Mageali màu 1 / 2 / 3 | như cũ |
-| Zaira 00083D | ELLE Knight Winds đỏ + giày Roca 1 (ELLE, thấp); ống quần thu vào giày (`clip_fix.tuck`, cắt z 13) | Wicked Dagger (IW) |
+| Zaira 00083D (Redguard, hầu gái) | ELLE Dangerous Gladiator (áo, váy, vai, tay, tất, quần lót); bỏ Greaves + giày Obi's Rogue, tất thu vào giày. Knight Winds bị loại sau test 3 (ống quần thu vào xăng-đan Roca bị thắt vào chân) | Wicked Dagger (IW) |
 | Tharwen 000844 (Bosmer) | ELLE ZK Rogue (bodysuit, armlets, găng, vai, dây đùi); bỏ mũ trùm SMP + giày Roca 2 | Elven Dagger |
 | Sigrun 000853 (Nord) | ELLE Embla (váy, đai, găng, dải đùi); váy SMP → CBPC + giày Obi's Rogue Dark | Orcish Dagger |
 | Aranwe 00085B | giữ Sparrows Mage + giày Arcane Mage | Glass Dagger |
-| Celestine 000863 | giữ Obi's Abyss (người dùng chọn) | như cũ |
+| Celestine 000863 | ELLE Necromant (bodysuit, giáp ngực, giáp đùi, vai, bracers, claws, giày của bộ); bỏ mũ, đai SMP, mặt nạ. Obi's Abyss bị loại sau test 3 (giáp chân không có quần) | như cũ |
 | Faryne Dres 00086F | Elven Assasin màu 5 + giày Viper (FB) | Black Sting Dagger (IW) |
 | Amira 000872 (Redguard) | ELLE Warrior màu 1 (áo, quần ngắn, giáp ngực, vai, găng + giáp găng, đai, băng tay, khăn); bỏ giáp ống chân + giày Roca 1 | Spearblade (IW) |
 | Nirelle 00087C | Elven Assasin màu 2 + giày Master Thief nâu (FB) | Elven Dagger |
