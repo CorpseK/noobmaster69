@@ -12,6 +12,7 @@ Thiết kế đầy đủ: Claude Doc "Thiết kế mod: Giọng nữ vanilla b�
   (theo bản vanilla; cần kiểm tra lại trong load order vì MFR có thể đổi voice type).
 
 ## Thoại
+Bản 2 (2026-12-21) viết lại theo thống kê thoại vanilla của 3 giọng (đọc từ Skyrim.esm): khoảng 1/3 câu trung tính, cảm xúc đa dạng, gần một nửa câu nói về bản thân, có câu hỏi người chơi. Kho thoại vanilla trích ra không để trong repo (repo public).
 `lines.csv`: id, tình huống, voice type, câu, cảm xúc (cho F5), ghi chú điều kiện.
 Bản thử: 15 tình huống (9 hold, Dwemer ruin, 5 đền) × 3 giọng × 3 câu = 135 câu.
 Câu viết theo tính cách giọng, không dựa vào lý lịch riêng của Lydia/Ysolda/Saadia, vì mọi NPC cùng giọng đều dùng chung.
