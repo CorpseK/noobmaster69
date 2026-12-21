@@ -1,0 +1,28 @@
+# LocationCommentary (bản thử, chưa build)
+
+Follower nữ dùng giọng vanilla bình luận khi đi qua hold, tàn tích Dwemer, đền thờ. Kiểu RDO/VFE nhưng theo voice type.
+Thiết kế đầy đủ: Claude Doc "Thiết kế mod: Giọng nữ vanilla bình luận khu vực".
+
+## Đã chốt (2026-12-21)
+- Chỉ follower nói (IsPlayerTeammate, nữ, voice type có trong mod).
+- Tần suất: sau khi một follower bình luận, bỏ qua 2 lần đổi location tiếp theo (tức tối đa 1 câu mỗi 3 lần đổi).
+  Cùng một câu không lặp lại trong 3 ngày game (72 giờ).
+- Chưa đăng Nexus.
+- Bản thử dùng 3 giọng: Lydia = FemaleEvenToned, Ysolda = FemaleYoungEager, Saadia = FemaleSultry
+  (theo bản vanilla; cần kiểm tra lại trong load order vì MFR có thể đổi voice type).
+
+## Thoại
+`lines.csv`: id, tình huống, voice type, câu, cảm xúc (cho F5), ghi chú điều kiện.
+Bản thử: 15 tình huống (9 hold, Dwemer ruin, 5 đền) × 3 giọng × 3 câu = 135 câu.
+Câu viết theo tính cách giọng, không dựa vào lý lịch riêng của Lydia/Ysolda/Saadia, vì mọi NPC cùng giọng đều dùng chung.
+Câu có ghi chú `not Altmer` sẽ thêm điều kiện chủng tộc.
+
+## Việc tiếp theo
+- Script Python: CSV → ESL (quest, topic, INFO + điều kiện), Papyrus player alias, file batch xVASynth, danh sách tên .fuz.
+- Âm thanh làm ở máy nhà (xVASynth + F5), rồi tạo lip/fuz.
+
+## Cần test in-game
+- [ ] Vào từng hold / Dwemer ruin / đền với follower của từng giọng, có câu đúng chỗ.
+- [ ] Không nói khi đang đánh nhau hoặc đang trong hội thoại.
+- [ ] Đổi location liên tục: tối đa 1 câu mỗi 3 lần đổi.
+- [ ] Câu đã nói không lặp lại trong 3 ngày game.
