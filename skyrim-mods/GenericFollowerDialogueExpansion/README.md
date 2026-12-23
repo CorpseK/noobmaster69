@@ -24,6 +24,13 @@ Thêm sau đó (tổng 678 câu):
 - Câu quest chỉ nói một lần, không tính vào giới hạn 3 lần đổi location.
 
 Quy tắc viết (sau góp ý 22/12): tránh lặp từ (so, look at, do you think, stay close), tránh câu thơ thẩn, câu hỏi tối đa khoảng 15% mỗi giọng. Không gọi người chơi là "my Thane" hay nói "I swore to serve" vì nhiều NPC không phải housecarl cũng dùng chung giọng.
+Quy tắc viết bản 3 (chốt 23/12 sau khi nghe thử giọng, ưu tiên hơn các quy tắc trên):
+- 5 đến 12 từ, mỗi câu một ý, giản dị như follower vanilla nhận xét về địa điểm.
+- Tránh câu đùa, câu liệt kê cụt lủn, câu dài và câu cần diễn nhiều: F5 đọc các câu đó vừa nhanh vừa đều đều. Cảm xúc để Neutral.
+- Câu mẫu đã ưng: "Riverwood. We could stop at the inn for a while." / "The College is near here. I've heard so many stories."
+- 48 câu trong `test50.txt` đã viết lại theo bản 3. 630 câu còn lại vẫn theo kiểu cũ, cần viết lại.
+- Tạo giọng ở máy nhà bằng `mfr-lib\voice\f5vanilla.py` (thay `f5gen.py`), cứ 10 câu nghỉ 5 phút.
+
 Keyword vanilla đã kiểm tra trong Skyrim.esm: LocTypeDraugrCrypt 0x130E2, FalmerHive 0x130E4, VampireLair 0x130EB, ForswornCamp 0x130EE, HagravenNest 0x130E6, BanditCamp 0x130DF, WarlockLair 0x130EC, DragonLair 0x130E0, Mine 0x18EF1, MilitaryFort 0x130E7, AnimalDen 0x130DE, DwarvenAutomatons 0x130E3.
 Boss = actor có LocRefType `Boss` (LCRT 0x130F7). Gặp boss: lúc vào combat với boss (câu ngắn). Hạ boss: khi boss chết. Không tính cooldown 3 lần đổi location.
 Câu viết theo tính cách giọng, không dựa vào lý lịch riêng của Lydia/Ysolda/Saadia, vì mọi NPC cùng giọng đều dùng chung.
