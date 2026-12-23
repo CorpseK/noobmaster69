@@ -15,6 +15,15 @@ Thiết kế đầy đủ: Claude Doc "Thiết kế mod: Giọng nữ vanilla b�
 Bản 2 (2026-12-21) viết lại theo thống kê thoại vanilla của 3 giọng (đọc từ Skyrim.esm): khoảng 1/3 câu trung tính, cảm xúc đa dạng, gần một nửa câu nói về bản thân, có câu hỏi người chơi. Kho thoại vanilla trích ra không để trong repo (repo public).
 `lines.csv`: id, tình huống, voice type, câu, cảm xúc (cho F5), ghi chú điều kiện.
 Bản thử: 15 tình huống (9 hold, Dwemer ruin, 5 đền) + 11 loại dungeon + gặp/hạ boss = 28 tình huống × 3 giọng × 3 câu = 252 câu.
+
+Thêm sau đó (tổng 678 câu):
+- Thời tiết, giờ giấc, Survival Mode (lạnh, sưởi ấm, đói, mệt): 9 tình huống × 9 câu. Điều kiện Survival cần đọc từ ccqdrsse001-survivalmode.esl.
+- 5 thành phố, 4 thị trấn, 8 địa điểm đặc biệt: 17 × 9 câu.
+- Hoàn thành quest Daedric: 21 kết quả (tính cả từng lựa chọn) × 6 câu. Kết quả nhận qua stage đã xong (cột condition_note), Vaermina phân biệt bằng Erandur còn sống hay không.
+- Hoàn thành questline lớn: 11 kết quả × 6 câu (Main, Companions, College, Thieves Guild, Dark Brotherhood / phá Dark Brotherhood, Civil War hai phe, Dawnguard hai phe, Dragonborn). ID quest DLC chưa kiểm tra.
+- Câu quest chỉ nói một lần, không tính vào giới hạn 3 lần đổi location.
+
+Quy tắc viết (sau góp ý 22/12): tránh lặp từ (so, look at, do you think, stay close), tránh câu thơ thẩn, câu hỏi tối đa khoảng 15% mỗi giọng. Không gọi người chơi là "my Thane" hay nói "I swore to serve" vì nhiều NPC không phải housecarl cũng dùng chung giọng.
 Keyword vanilla đã kiểm tra trong Skyrim.esm: LocTypeDraugrCrypt 0x130E2, FalmerHive 0x130E4, VampireLair 0x130EB, ForswornCamp 0x130EE, HagravenNest 0x130E6, BanditCamp 0x130DF, WarlockLair 0x130EC, DragonLair 0x130E0, Mine 0x18EF1, MilitaryFort 0x130E7, AnimalDen 0x130DE, DwarvenAutomatons 0x130E3.
 Boss = actor có LocRefType `Boss` (LCRT 0x130F7). Gặp boss: lúc vào combat với boss (câu ngắn). Hạ boss: khi boss chết. Không tính cooldown 3 lần đổi location.
 Câu viết theo tính cách giọng, không dựa vào lý lịch riêng của Lydia/Ysolda/Saadia, vì mọi NPC cùng giọng đều dùng chung.
