@@ -38,3 +38,34 @@ Câu có ghi chú `not Altmer` sẽ thêm điều kiện chủng tộc.
 - [ ] Không nói khi đang đánh nhau hoặc đang trong hội thoại.
 - [ ] Đổi location liên tục: tối đa 1 câu mỗi 3 lần đổi.
 - [ ] Câu đã nói không lặp lại trong 3 ngày game.
+
+## Build (ESL + script + voice jobs)
+
+```
+py -3 build_esl.py build
+```
+
+Writes into `build/`:
+- `LocationCommentary.esp` (ESL flag, only master Skyrim.esm): quest `LocComm` (start game enabled, player alias
+  with `LocComm_PlayerAlias`), one topic per context, one INFO per line (condition GetIsVoiceType, Random flag,
+  emotion from the CSV). Lines marked "not Altmer"/"not Dunmer" also check the player's race.
+- `Seq/LocationCommentary.seq`
+- `Scripts/Source/LocComm_PlayerAlias.psc`: compile it with the Creation Kit's PapyrusCompiler (imports: vanilla
+  sources, SKSE sources, powerofthree's Papyrus Extender sources) into `Scripts/LocComm_PlayerAlias.pex`.
+- `jobs.json` for `f5gen.py`: `py -3 f5gen.py build\jobs.json <mfr-lib\voice> <workdir> build` makes
+  `build/sound/voice/locationcommentary.esp/<voicetype>/*.fuz`.
+- `fuz_names.csv`: line id -> voice file name.
+
+Requirements in game: SKSE, powerofthree's Papyrus Extender (follower list). Survival Mode, Dawnguard and
+Dragonborn forms are read at run time, so the plugin has no extra masters.
+
+What the script does:
+- Place comments only after 3 location changes since the last comment; each context then rests 3 game days.
+  Order of checks on a location change: finished quests, temple/special place/city/town being entered,
+  dungeon type keyword, new hold.
+- Boss: in a location with alive refs of type Boss it checks every 2 s; first follower fighting a Boss ref says
+  Boss_Start, Boss_Defeated when none are alive. No cooldown for these.
+- Every 30 game minutes: finished quests, Survival Mode needs (cold/hunger/exhaustion stage 3+, warm after
+  being cold), then weather change outdoors (rain, snow, clear after rain/snow) and night/dawn.
+- Quests done before the mod was installed stay silent. Alternative endings of one quest give one comment.
+- At least 1 game hour between two comments (bosses and quests excepted).
