@@ -1,679 +1,679 @@
 id,context,voice,line,emotion,condition_note
 Hold_Whiterun_ET1,Hold_Whiterun,FemaleEvenToned,The plains of Whiterun. You can see for miles out here.,Neutral,
-Hold_Whiterun_ET2,Hold_Whiterun,FemaleEvenToned,"Giants don't care for visitors. If you see a mammoth, give it a wide berth.",Fear,
-Hold_Whiterun_ET3,Hold_Whiterun,FemaleEvenToned,"Good soil, hard-working folk. A person could do worse than settle down in Whiterun.",Happy,
+Hold_Whiterun_ET2,Hold_Whiterun,FemaleEvenToned,"Whiterun Hold. Good farmland, and giants in the hills.",Neutral,
+Hold_Whiterun_ET3,Hold_Whiterun,FemaleEvenToned,Keep away from the giants. They mind their own herds.,Neutral,
 Hold_Whiterun_YE1,Hold_Whiterun,FemaleYoungEager,It's so open out here. I like it.,Neutral,
-Hold_Whiterun_YE2,Hold_Whiterun,FemaleYoungEager,"If we pass through Whiterun, I want to stop at the market. Just to look. Well, mostly to look.",Happy,
-Hold_Whiterun_YE3,Hold_Whiterun,FemaleYoungEager,On a clear day you can see High Hrothgar from the plains. Today is not that day.,Neutral,
+Hold_Whiterun_YE2,Hold_Whiterun,FemaleYoungEager,I've heard the Companions hunt near here.,Neutral,
+Hold_Whiterun_YE3,Hold_Whiterun,FemaleYoungEager,All these farms. Somebody has to feed Skyrim.,Neutral,
 Hold_Whiterun_SU1,Hold_Whiterun,FemaleSultry,Nothing but grass and wind. I prefer the city.,Neutral,
-Hold_Whiterun_SU2,Hold_Whiterun,FemaleSultry,The Bannered Mare keeps a warm fire and strong mead. I'd hate for us to pass it by.,Happy,
-Hold_Whiterun_SU3,Hold_Whiterun,FemaleSultry,Farmers and giants as far as the eye can see. Is there anything here worth stopping for?,Neutral,
+Hold_Whiterun_SU2,Hold_Whiterun,FemaleSultry,The tundra goes on forever. I'll take a warm inn.,Neutral,
+Hold_Whiterun_SU3,Hold_Whiterun,FemaleSultry,Whiterun Hold. Nobody comes out here for the scenery.,Neutral,
 Hold_Haafingar_ET1,Hold_Haafingar,FemaleEvenToned,The Legion keeps a close watch on these roads.,Neutral,
-Hold_Haafingar_ET2,Hold_Haafingar,FemaleEvenToned,"Thalmor ride these roads. If one stops us, let me do the talking.",Fear,
-Hold_Haafingar_ET3,Hold_Haafingar,FemaleEvenToned,My mother always wanted to see the Blue Palace. She never made it past the gate.,Sad,
+Hold_Haafingar_ET2,Hold_Haafingar,FemaleEvenToned,Haafingar. The Empire's grip is strongest here.,Neutral,
+Hold_Haafingar_ET3,Hold_Haafingar,FemaleEvenToned,Watch the cliffs near the coast. It's a long fall.,Neutral,
 Hold_Haafingar_YE1,Hold_Haafingar,FemaleYoungEager,I've always wanted to visit the Bards College.,Neutral,
-Hold_Haafingar_YE2,Hold_Haafingar,FemaleYoungEager,Salt in the air. We must be getting close to the docks.,Neutral,
-Hold_Haafingar_YE3,Hold_Haafingar,FemaleYoungEager,They hold executions right in Solitude's square. I don't think I could ever watch one.,Fear,
+Hold_Haafingar_YE2,Hold_Haafingar,FemaleYoungEager,I can smell the sea from here.,Neutral,
+Hold_Haafingar_YE3,Hold_Haafingar,FemaleYoungEager,Ships from all over Tamriel come to Solitude.,Neutral,
 Hold_Haafingar_SU1,Hold_Haafingar,FemaleSultry,Solitude isn't far. I've always liked it there.,Neutral,
-Hold_Haafingar_SU2,Hold_Haafingar,FemaleSultry,The nobles here throw the loveliest parties. Shame they'd sooner die than invite us.,Disgust,
-Hold_Haafingar_SU3,Hold_Haafingar,FemaleSultry,"Legion patrols everywhere. Either Solitude is very safe, or very nervous.",Puzzled,
+Hold_Haafingar_SU2,Hold_Haafingar,FemaleSultry,Solitude has the best wine in Skyrim.,Neutral,
+Hold_Haafingar_SU3,Hold_Haafingar,FemaleSultry,Haafingar. Rich people and their rich problems.,Neutral,
 Hold_Eastmarch_ET1,Hold_Eastmarch,FemaleEvenToned,Watch your step near the hot springs.,Neutral,
-Hold_Eastmarch_ET2,Hold_Eastmarch,FemaleEvenToned,"Windhelm's the oldest city in Skyrim. Some of the people there act like it, too.",Neutral,
-Hold_Eastmarch_ET3,Hold_Eastmarch,FemaleEvenToned,I bathed in one of these springs once. Best night's sleep I've ever had.,Happy,
+Hold_Eastmarch_ET2,Hold_Eastmarch,FemaleEvenToned,Eastmarch. Stormcloak country. Mind what you say here.,Neutral,
+Hold_Eastmarch_ET3,Hold_Eastmarch,FemaleEvenToned,The snow gets deep in these parts. Keep moving.,Neutral,
 Hold_Eastmarch_YE1,Hold_Eastmarch,FemaleYoungEager,They say there are hot springs all over Eastmarch.,Neutral,
-Hold_Eastmarch_YE2,Hold_Eastmarch,FemaleYoungEager,"Ysgramor himself founded Windhelm, you know. I wonder what he'd think of it now.",Neutral,
-Hold_Eastmarch_YE3,Hold_Eastmarch,FemaleYoungEager,"Brr. When we reach Windhelm, I'm sitting by the fire at Candlehearth Hall.",Neutral,
+Hold_Eastmarch_YE2,Hold_Eastmarch,FemaleYoungEager,"Windhelm is the oldest city in Skyrim, you know.",Neutral,
+Hold_Eastmarch_YE3,Hold_Eastmarch,FemaleYoungEager,I wouldn't mind a bath in one of those springs.,Neutral,
 Hold_Eastmarch_SU1,Hold_Eastmarch,FemaleSultry,The people of Eastmarch don't care much for outsiders.,Neutral,
-Hold_Eastmarch_SU2,Hold_Eastmarch,FemaleSultry,"In Windhelm, the walls are old and the grudges are older. Don't mention where you're from.",Fear,
-Hold_Eastmarch_SU3,Hold_Eastmarch,FemaleSultry,Those springs do look inviting. Pity about the trolls. And the giants. And the smell.,Happy,
+Hold_Eastmarch_SU2,Hold_Eastmarch,FemaleSultry,"All this snow, and the people are colder still.",Neutral,
+Hold_Eastmarch_SU3,Hold_Eastmarch,FemaleSultry,I hear Windhelm is lovely. If you like snow.,Neutral,
 Hold_Rift_ET1,Hold_Rift,FemaleEvenToned,Keep an eye on your purse if we stop in Riften.,Neutral,
-Hold_Rift_ET2,Hold_Rift,FemaleEvenToned,"Best hunting in Skyrim, these woods. Bears too. Keep your eyes open.",Neutral,
-Hold_Rift_ET3,Hold_Rift,FemaleEvenToned,"Black-Briar mead comes from here. So does most of the trouble, from what I hear.",Disgust,
+Hold_Rift_ET2,Hold_Rift,FemaleEvenToned,The Rift. Plenty of bandits hide in these woods.,Neutral,
+Hold_Rift_ET3,Hold_Rift,FemaleEvenToned,Keep to the road. Riften's guards rarely come out this far.,Neutral,
 Hold_Rift_YE1,Hold_Rift,FemaleYoungEager,I love the trees here. They're always gold.,Neutral,
-Hold_Rift_YE2,Hold_Rift,FemaleYoungEager,Is it true Riften is full of thieves? Should I be holding on to my coin purse?,Fear,
-Hold_Rift_YE3,Hold_Rift,FemaleYoungEager,I'd love to go fishing on Lake Honrich someday. I've never caught anything bigger than my hand.,Happy,
+Hold_Rift_YE2,Hold_Rift,FemaleYoungEager,It's warmer here than the rest of Skyrim.,Neutral,
+Hold_Rift_YE3,Hold_Rift,FemaleYoungEager,I'd like to see Lake Honrich before we go.,Neutral,
 Hold_Rift_SU1,Hold_Rift,FemaleSultry,Riften is close. Be careful who you trust there.,Neutral,
-Hold_Rift_SU2,Hold_Rift,FemaleSultry,Such pretty trees. It's almost enough to make you forget what's rotting under them.,Neutral,
-Hold_Rift_SU3,Hold_Rift,FemaleSultry,Maven Black-Briar owns half of this hold. The other half just doesn't know it yet.,Neutral,
+Hold_Rift_SU2,Hold_Rift,FemaleSultry,The trees are lovely. I can't say the same for the people.,Neutral,
+Hold_Rift_SU3,Hold_Rift,FemaleSultry,The Rift. Everyone here owes someone something.,Neutral,
 Hold_Reach_ET1,Hold_Reach,FemaleEvenToned,Keep to the road. This is Forsworn country.,Neutral,
-Hold_Reach_ET2,Hold_Reach,FemaleEvenToned,Markarth's built on Dwemer stone. The Nords just moved in and called it theirs.,Neutral,
-Hold_Reach_ET3,Hold_Reach,FemaleEvenToned,I've heard the Forsworn let Hagravens cut out their hearts. I'd rather not find out if it's true.,Fear,
+Hold_Reach_ET2,Hold_Reach,FemaleEvenToned,The Reach is dangerous. Keep your weapon close.,Neutral,
+Hold_Reach_ET3,Hold_Reach,FemaleEvenToned,Markarth sits on old Dwarven stone. You can see it from here.,Neutral,
 Hold_Reach_YE1,Hold_Reach,FemaleYoungEager,I've never seen so many cliffs.,Neutral,
-Hold_Reach_YE2,Hold_Reach,FemaleYoungEager,Markarth is carved right into the mountain. I wonder how far down it goes.,Happy,
-Hold_Reach_YE3,Hold_Reach,FemaleYoungEager,Those are Forsworn markings on that rock. Let's keep moving.,Fear,
+Hold_Reach_YE2,Hold_Reach,FemaleYoungEager,The Reach doesn't look like anywhere else in Skyrim.,Neutral,
+Hold_Reach_YE3,Hold_Reach,FemaleYoungEager,I've heard the Forsworn have their own magic.,Neutral,
 Hold_Reach_SU1,Hold_Reach,FemaleSultry,There's a lot of silver in these hills. People kill for it.,Neutral,
-Hold_Reach_SU2,Hold_Reach,FemaleSultry,"In Markarth, the Silver-Bloods own the mines, the guards, and probably the weather.",Happy,
-Hold_Reach_SU3,Hold_Reach,FemaleSultry,Every rock out here looks like it's hiding someone with a knife.,Fear,
+Hold_Reach_SU2,Hold_Reach,FemaleSultry,"Markarth is close. Silver and secrets, all of it.",Neutral,
+Hold_Reach_SU3,Hold_Reach,FemaleSultry,I'd rather not meet the Forsworn out here.,Neutral,
 Hold_Pale_ET1,Hold_Pale,FemaleEvenToned,The Pale. It only gets colder from here.,Neutral,
-Hold_Pale_ET2,Hold_Pale,FemaleEvenToned,Could you swing a pick in this cold all day? Dawnstar's miners do. I don't envy them.,Neutral,
-Hold_Pale_ET3,Hold_Pale,FemaleEvenToned,Wrap up. The wind off the Sea of Ghosts goes straight through any cloak I've ever owned.,Neutral,
+Hold_Pale_ET2,Hold_Pale,FemaleEvenToned,Not much grows out here. Just snow and stone.,Neutral,
+Hold_Pale_ET3,Hold_Pale,FemaleEvenToned,Dawnstar is on the coast. We can rest there.,Neutral,
 Hold_Pale_YE1,Hold_Pale,FemaleYoungEager,It's so cold here. I should have worn something warmer.,Neutral,
-Hold_Pale_YE2,Hold_Pale,FemaleYoungEager,"I heard people in Dawnstar have been having terrible nightmares. The same ones, every night.",Fear,
-Hold_Pale_YE3,Hold_Pale,FemaleYoungEager,Snow everywhere! I can't even tell where the road ends.,Puzzled,
+Hold_Pale_YE2,Hold_Pale,FemaleYoungEager,I can barely feel my fingers.,Neutral,
+Hold_Pale_YE3,Hold_Pale,FemaleYoungEager,Who would want to live this far north?,Neutral,
 Hold_Pale_SU1,Hold_Pale,FemaleSultry,The Pale. Not a place I'd choose to live.,Neutral,
-Hold_Pale_SU2,Hold_Pale,FemaleSultry,I knew a man from Dawnstar once. Never smiled. Now I understand why.,Neutral,
-Hold_Pale_SU3,Hold_Pale,FemaleSultry,All this cold. You'll have to stand a little closer if you want me to keep up.,Happy,flirty
+Hold_Pale_SU2,Hold_Pale,FemaleSultry,Nothing but miners and snow out here.,Neutral,
+Hold_Pale_SU3,Hold_Pale,FemaleSultry,I'd give anything for a warm fire right now.,Neutral,flirty
 Hold_Falkreath_ET1,Hold_Falkreath,FemaleEvenToned,Falkreath Hold. Nothing but trees in every direction.,Neutral,
-Hold_Falkreath_ET2,Hold_Falkreath,FemaleEvenToned,"The road south leads to Cyrodiil. I walked it once, years ago. Never again.",Disgust,
-Hold_Falkreath_ET3,Hold_Falkreath,FemaleEvenToned,Falkreath's graveyard is bigger than the town. That says something about this place.,Sad,
+Hold_Falkreath_ET2,Hold_Falkreath,FemaleEvenToned,Falkreath is quiet. The dead keep it that way.,Neutral,
+Hold_Falkreath_ET3,Hold_Falkreath,FemaleEvenToned,"Good hunting in these woods, if you're careful.",Neutral,
 Hold_Falkreath_YE1,Hold_Falkreath,FemaleYoungEager,These trees are so tall. It's beautiful here.,Neutral,
-Hold_Falkreath_YE2,Hold_Falkreath,FemaleYoungEager,I wouldn't walk through Falkreath's graveyard at night. Not for all the gold in Skyrim.,Fear,
-Hold_Falkreath_YE3,Hold_Falkreath,FemaleYoungEager,I love watching the deer out here. Right up until they bolt.,Happy,
+Hold_Falkreath_YE2,Hold_Falkreath,FemaleYoungEager,I like the forest here. It's always green.,Neutral,
+Hold_Falkreath_YE3,Hold_Falkreath,FemaleYoungEager,I keep seeing deer in these woods.,Neutral,
 Hold_Falkreath_SU1,Hold_Falkreath,FemaleSultry,Falkreath. They say the graveyard is bigger than the town.,Neutral,
-Hold_Falkreath_SU2,Hold_Falkreath,FemaleSultry,Quiet woods like these always make me wonder who's watching.,Fear,
-Hold_Falkreath_SU3,Hold_Falkreath,FemaleSultry,There's a certain dark charm to this place. I can't say I mind it.,Happy,
+Hold_Falkreath_SU2,Hold_Falkreath,FemaleSultry,Nothing but trees here. I miss the city.,Neutral,
+Hold_Falkreath_SU3,Hold_Falkreath,FemaleSultry,Falkreath. Not the liveliest place in Skyrim.,Neutral,
 Hold_Hjaalmarch_ET1,Hold_Hjaalmarch,FemaleEvenToned,Stay on the road. The marsh isn't safe.,Neutral,
-Hold_Hjaalmarch_ET2,Hold_Hjaalmarch,FemaleEvenToned,"Morthal keeps to itself. Folk there don't trust strangers, and I can't say I blame them.",Neutral,
-Hold_Hjaalmarch_ET3,Hold_Hjaalmarch,FemaleEvenToned,"Fog this thick, you could walk right past a draugr and never know it.",Fear,
+Hold_Hjaalmarch_ET2,Hold_Hjaalmarch,FemaleEvenToned,Hjaalmarch. Watch for mudcrabs along the water.,Neutral,
+Hold_Hjaalmarch_ET3,Hold_Hjaalmarch,FemaleEvenToned,Morthal isn't far. We can rest there.,Neutral,
 Hold_Hjaalmarch_YE1,Hold_Hjaalmarch,FemaleYoungEager,I don't like this marsh. It's too quiet.,Neutral,
-Hold_Hjaalmarch_YE2,Hold_Hjaalmarch,FemaleYoungEager,Everyone in Morthal is scared of the wizard who lives there. I'd like to meet him. From a distance.,Puzzled,
-Hold_Hjaalmarch_YE3,Hold_Hjaalmarch,FemaleYoungEager,Ugh. The marsh smells like old fish and wet boots.,Disgust,
+Hold_Hjaalmarch_YE2,Hold_Hjaalmarch,FemaleYoungEager,I can't see anything in this fog.,Neutral,
+Hold_Hjaalmarch_YE3,Hold_Hjaalmarch,FemaleYoungEager,They say strange things happen in Morthal.,Neutral,
 Hold_Hjaalmarch_SU1,Hold_Hjaalmarch,FemaleSultry,I've never cared for the marsh.,Neutral,
-Hold_Hjaalmarch_SU2,Hold_Hjaalmarch,FemaleSultry,A place like this keeps its secrets well. I almost admire that.,Neutral,
-Hold_Hjaalmarch_SU3,Hold_Hjaalmarch,FemaleSultry,"If I lose a boot to this swamp, you're buying me a new pair.",Anger,playful
+Hold_Hjaalmarch_SU2,Hold_Hjaalmarch,FemaleSultry,Mud everywhere. My boots will never be the same.,Neutral,
+Hold_Hjaalmarch_SU3,Hold_Hjaalmarch,FemaleSultry,Morthal keeps to itself. I don't blame them.,Neutral,playful
 Hold_Winterhold_ET1,Hold_Winterhold,FemaleEvenToned,There isn't much left of Winterhold these days.,Neutral,
-Hold_Winterhold_ET2,Hold_Winterhold,FemaleEvenToned,The townsfolk blame the College for the Great Collapse. I wouldn't bring it up at the inn.,Neutral,
-Hold_Winterhold_ET3,Hold_Winterhold,FemaleEvenToned,Nobody comes to Winterhold without a reason. I hope ours is a good one.,Puzzled,
+Hold_Winterhold_ET2,Hold_Winterhold,FemaleEvenToned,The cold here is no joke. Keep moving.,Neutral,
+Hold_Winterhold_ET3,Hold_Winterhold,FemaleEvenToned,The mages keep to their College. The townsfolk don't trust them.,Neutral,
 Hold_Winterhold_YE1,Hold_Winterhold,FemaleYoungEager,The College is near here. I've heard so many stories.,Neutral,
-Hold_Winterhold_YE2,Hold_Winterhold,FemaleYoungEager,I'd give anything to see inside the College. Just for a little while.,Happy,
-Hold_Winterhold_YE3,Hold_Winterhold,FemaleYoungEager,This is all that's left of Winterhold. Half the city must be under the sea.,Sad,
+Hold_Winterhold_YE2,Hold_Winterhold,FemaleYoungEager,I wonder what the mages are studying up there.,Neutral,
+Hold_Winterhold_YE3,Hold_Winterhold,FemaleYoungEager,Half the city fell into the sea. That's terrible.,Neutral,
 Hold_Winterhold_SU1,Hold_Winterhold,FemaleSultry,Winterhold was a great city once. You'd never know it now.,Neutral,
-Hold_Winterhold_SU2,Hold_Winterhold,FemaleSultry,The mages have their warm library. The rest of Winterhold has snow and resentment.,Neutral,
-Hold_Winterhold_SU3,Hold_Winterhold,FemaleSultry,I've always liked a little magic. Just not enough to freeze for it.,Happy,
+Hold_Winterhold_SU2,Hold_Winterhold,FemaleSultry,"Winterhold. Snow, mages, and not much else.",Neutral,
+Hold_Winterhold_SU3,Hold_Winterhold,FemaleSultry,I hear the Jarl here has very little to rule.,Neutral,
 Loc_DwemerRuin_ET1,Loc_DwemerRuin,FemaleEvenToned,Dwarven ruins. Be careful what you touch.,Neutral,
-Loc_DwemerRuin_ET2,Loc_DwemerRuin,FemaleEvenToned,"Strange. The Dwemer built all this, then vanished. Not a single body left behind.",Puzzled,
-Loc_DwemerRuin_ET3,Loc_DwemerRuin,FemaleEvenToned,Their machines still guard these halls. No one ever told them their masters were gone.,Sad,
+Loc_DwemerRuin_ET2,Loc_DwemerRuin,FemaleEvenToned,Watch for traps. The Dwemer built them everywhere.,Neutral,
+Loc_DwemerRuin_ET3,Loc_DwemerRuin,FemaleEvenToned,Their machines still guard these halls.,Neutral,
 Loc_DwemerRuin_YE1,Loc_DwemerRuin,FemaleYoungEager,The dwarves built all of this? It's incredible.,Neutral,
-Loc_DwemerRuin_YE2,Loc_DwemerRuin,FemaleYoungEager,Do you hear that hissing? It's just the pipes... right?,Fear,
-Loc_DwemerRuin_YE3,Loc_DwemerRuin,FemaleYoungEager,A single Dwemer gear could fetch a fortune at market. I'm only saying.,Happy,
+Loc_DwemerRuin_YE2,Loc_DwemerRuin,FemaleYoungEager,I can hear something moving down there.,Neutral,
+Loc_DwemerRuin_YE3,Loc_DwemerRuin,FemaleYoungEager,Where did the dwarves go? Nobody knows.,Neutral,
 Loc_DwemerRuin_SU1,Loc_DwemerRuin,FemaleSultry,The Dwemer left so much behind. I wonder why.,Neutral,
-Loc_DwemerRuin_SU2,Loc_DwemerRuin,FemaleSultry,"A whole race, gone in a day. Makes my own troubles seem rather small.",Sad,
-Loc_DwemerRuin_SU3,Loc_DwemerRuin,FemaleSultry,Their machines still work after all these centuries. I can't say the same for most men.,Happy,
-Temple_Kynareth_ET1,Temple_Kynareth,FemaleEvenToned,"If you're hurt, the priestesses here will tend to you. They don't ask questions.",Neutral,
-Temple_Kynareth_ET2,Temple_Kynareth,FemaleEvenToned,"The Gildergreen's a cutting from the Eldergleam, they say. Older than any family in Whiterun.",Neutral,
-Temple_Kynareth_ET3,Temple_Kynareth,FemaleEvenToned,I always leave a coin at Kynareth's shrine before a long road. Hasn't failed me yet.,Happy,
-Temple_Kynareth_YE1,Temple_Kynareth,FemaleYoungEager,I always feel calmer when I walk past the Gildergreen.,Happy,
-Temple_Kynareth_YE2,Temple_Kynareth,FemaleYoungEager,"The priestesses here heal anyone who comes in, even people who can't pay. That's real kindness.",Happy,
-Temple_Kynareth_YE3,Temple_Kynareth,FemaleYoungEager,Kynareth gave the world its sky and its winds. I like to think she watches over travelers like us.,Neutral,
-Temple_Kynareth_SU1,Temple_Kynareth,FemaleSultry,"Herbs, healing, and gentle hands. Kynareth's priestesses have all the luck.",Happy,
-Temple_Kynareth_SU2,Temple_Kynareth,FemaleSultry,"A temple to the goddess of the wind, in a city built on open plains. Fitting.",Neutral,
-Temple_Kynareth_SU3,Temple_Kynareth,FemaleSultry,I imagine the priestesses spend half their days patching up brawlers from the Bannered Mare.,Disgust,
-Temple_Dibella_ET1,Temple_Dibella,FemaleEvenToned,The priestesses here keep to themselves. Best not to wander where we're not wanted.,Neutral,
-Temple_Dibella_ET2,Temple_Dibella,FemaleEvenToned,They say the Sybil of Dibella is chosen as a child. That's a heavy thing to carry that young.,Sad,
-Temple_Dibella_ET3,Temple_Dibella,FemaleEvenToned,Dibella's followers take beauty very seriously. I feel underdressed just standing here.,Puzzled,
-Temple_Dibella_YE1,Temple_Dibella,FemaleYoungEager,Even the walls in here are decorated. I'm afraid to touch anything.,Surprise,
-Temple_Dibella_YE2,Temple_Dibella,FemaleYoungEager,I wonder if Dibella cares about ordinary people. Or only the pretty ones.,Puzzled,
-Temple_Dibella_YE3,Temple_Dibella,FemaleYoungEager,The priestesses say beauty can be found in anything. I'd like to believe that.,Happy,
-Temple_Dibella_SU1,Temple_Dibella,FemaleSultry,Beauty as worship. Can you think of an easier prayer?,Happy,
-Temple_Dibella_SU2,Temple_Dibella,FemaleSultry,Love and beauty in a city of stone and silver. Dibella must have a sense of humor.,Neutral,
-Temple_Dibella_SU3,Temple_Dibella,FemaleSultry,They keep the inner sanctum closed to visitors. Such a waste.,Disgust,
-Temple_Mara_ET1,Temple_Mara,FemaleEvenToned,"People come here to be married, or to find some comfort. Sometimes both.",Neutral,
-Temple_Mara_ET2,Temple_Mara,FemaleEvenToned,"If you ever think of marrying, you'll need an Amulet of Mara. The priest here sells them.",Neutral,
-Temple_Mara_ET3,Temple_Mara,FemaleEvenToned,"Mara's priests preach compassion, even in Riften. I don't envy them the task.",Neutral,
-Temple_Mara_YE1,Temple_Mara,FemaleYoungEager,The Temple of Mara. This is where people come to be married.,Happy,
-Temple_Mara_YE2,Temple_Mara,FemaleYoungEager,Mara is the goddess of love. I think that's the nicest thing a goddess could be.,Happy,
-Temple_Mara_YE3,Temple_Mara,FemaleYoungEager,"Someday maybe someone will... no. Never mind. It's a lovely temple, that's all.",Sad,shy
-Temple_Mara_SU1,Temple_Mara,FemaleSultry,"Vows, rings, and promises. Some people even keep them.",Disgust,
-Temple_Mara_SU2,Temple_Mara,FemaleSultry,"Love blessed by a goddess, in the middle of Riften. How romantic. And how unlikely.",Neutral,
-Temple_Mara_SU3,Temple_Mara,FemaleSultry,"If you're thinking about an Amulet of Mara, I'd want to see how you wear it first.",Happy,flirty
-Temple_Divines_ET1,Temple_Divines,FemaleEvenToned,"The Temple of the Divines. The largest in Skyrim, I believe.",Neutral,
-Temple_Divines_ET2,Temple_Divines,FemaleEvenToned,Eight shrines where there used to be nine. The Thalmor made sure of that.,Anger,not Altmer
-Temple_Divines_ET3,Temple_Divines,FemaleEvenToned,"Whatever trouble you've got, there's a Divine here for it. That's the idea, anyway.",Neutral,
-Temple_Divines_YE1,Temple_Divines,FemaleYoungEager,"A shrine for each of the Divines. Well, almost each.",Puzzled,
-Temple_Divines_YE2,Temple_Divines,FemaleYoungEager,This place is enormous. I keep wanting to whisper.,Surprise,
-Temple_Divines_YE3,Temple_Divines,FemaleYoungEager,Is it true the priests here won't even say Talos's name?,Puzzled,
-Temple_Divines_SU1,Temple_Divines,FemaleSultry,"All the gods under one roof, and the Empire keeping an eye on every one of them.",Neutral,
-Temple_Divines_SU2,Temple_Divines,FemaleSultry,"Eight Divines, neatly arranged. The Thalmor do like things tidy.",Disgust,
-Temple_Divines_SU3,Temple_Divines,FemaleSultry,Marble and candlelight everywhere. Faith in Solitude certainly doesn't come cheap.,Neutral,
-Temple_Talos_ET1,Temple_Talos,FemaleEvenToned,"A temple to Talos, out in the open. Not many of these left, with the Thalmor about.",Surprise,
-Temple_Talos_ET2,Temple_Talos,FemaleEvenToned,My father prayed to Talos every morning. He'd have liked this place.,Happy,not Altmer
-Temple_Talos_ET3,Temple_Talos,FemaleEvenToned,Nords honored Talos long before the Thalmor told them to stop.,Anger,not Altmer
-Temple_Talos_YE1,Temple_Talos,FemaleYoungEager,Talos! I didn't think anyone was allowed to worship him anymore.,Surprise,not Altmer
-Temple_Talos_YE2,Temple_Talos,FemaleYoungEager,"It feels a little dangerous just standing in here. In a good way, I mean.",Happy,
-Temple_Talos_YE3,Temple_Talos,FemaleYoungEager,The Thalmor can ban his worship. They can't stop people from praying.,Anger,
-Temple_Talos_SU1,Temple_Talos,FemaleSultry,"In Windhelm, they wear their defiance like armor. I find that rather attractive.",Happy,
-Temple_Talos_SU2,Temple_Talos,FemaleSultry,Worshipping a banned god right under the Thalmor's noses. I do admire the nerve.,Happy,not Altmer
-Temple_Talos_SU3,Temple_Talos,FemaleSultry,A god the elves want forgotten. That alone makes him worth remembering.,Anger,"not Altmer, not Thalmor"
+Loc_DwemerRuin_SU2,Loc_DwemerRuin,FemaleSultry,Dwarven metal sells well. Keep an eye out.,Neutral,
+Loc_DwemerRuin_SU3,Loc_DwemerRuin,FemaleSultry,"All this work, and nobody left to use it.",Neutral,
+Temple_Kynareth_ET1,Temple_Kynareth,FemaleEvenToned,The Temple of Kynareth. The priestesses here can heal us.,Neutral,
+Temple_Kynareth_ET2,Temple_Kynareth,FemaleEvenToned,Kynareth watches over the sky and the wind.,Neutral,
+Temple_Kynareth_ET3,Temple_Kynareth,FemaleEvenToned,We should make an offering while we're here.,Neutral,
+Temple_Kynareth_YE1,Temple_Kynareth,FemaleYoungEager,I always feel calm in Kynareth's temple.,Neutral,
+Temple_Kynareth_YE2,Temple_Kynareth,FemaleYoungEager,The Gildergreen is right outside. It's lovely.,Neutral,
+Temple_Kynareth_YE3,Temple_Kynareth,FemaleYoungEager,Kynareth gave us the sky. I'm grateful for that.,Neutral,
+Temple_Kynareth_SU1,Temple_Kynareth,FemaleSultry,"The priestesses here are kind. Too kind, maybe.",Neutral,
+Temple_Kynareth_SU2,Temple_Kynareth,FemaleSultry,A temple to the wind. How fitting for Whiterun.,Neutral,
+Temple_Kynareth_SU3,Temple_Kynareth,FemaleSultry,I prefer my shrines a little less drafty.,Neutral,
+Temple_Dibella_ET1,Temple_Dibella,FemaleEvenToned,The Temple of Dibella. Keep your voice down in here.,Neutral,
+Temple_Dibella_ET2,Temple_Dibella,FemaleEvenToned,The priestesses don't like strangers wandering about.,Neutral,
+Temple_Dibella_ET3,Temple_Dibella,FemaleEvenToned,Dibella's followers are very devoted. Show some respect.,Neutral,
+Temple_Dibella_YE1,Temple_Dibella,FemaleYoungEager,It smells sweet in here. Like flowers.,Neutral,
+Temple_Dibella_YE2,Temple_Dibella,FemaleYoungEager,I've heard Dibella's priestesses are very devoted.,Neutral,
+Temple_Dibella_YE3,Temple_Dibella,FemaleYoungEager,I'd love to see the inner sanctum one day.,Neutral,
+Temple_Dibella_SU1,Temple_Dibella,FemaleSultry,Dibella. Now there's a goddess I understand.,Neutral,
+Temple_Dibella_SU2,Temple_Dibella,FemaleSultry,Beauty and love. Every city needs a temple like this.,Neutral,
+Temple_Dibella_SU3,Temple_Dibella,FemaleSultry,I could stay here for a while.,Neutral,
+Temple_Mara_ET1,Temple_Mara,FemaleEvenToned,The Temple of Mara. People come here to be married.,Neutral,
+Temple_Mara_ET2,Temple_Mara,FemaleEvenToned,Mara watches over families. A good thing to remember.,Neutral,
+Temple_Mara_ET3,Temple_Mara,FemaleEvenToned,The priests here help the poor. Not many do in Riften.,Neutral,
+Temple_Mara_YE1,Temple_Mara,FemaleYoungEager,I'd like to be married here someday.,Neutral,
+Temple_Mara_YE2,Temple_Mara,FemaleYoungEager,Mara's temple always feels warm and safe.,Neutral,
+Temple_Mara_YE3,Temple_Mara,FemaleYoungEager,The priests here are kind to everyone.,Neutral,shy
+Temple_Mara_SU1,Temple_Mara,FemaleSultry,A wedding temple. How romantic.,Neutral,
+Temple_Mara_SU2,Temple_Mara,FemaleSultry,Mara's priests have married half of Riften.,Neutral,
+Temple_Mara_SU3,Temple_Mara,FemaleSultry,"I've been to a few weddings here. Lovely, every time.",Neutral,flirty
+Temple_Divines_ET1,Temple_Divines,FemaleEvenToned,The Temple of the Divines. Eight gods under one roof.,Neutral,
+Temple_Divines_ET2,Temple_Divines,FemaleEvenToned,The Thalmor keep watch over this temple now.,Neutral,not Altmer
+Temple_Divines_ET3,Temple_Divines,FemaleEvenToned,Say a prayer while we're here. It can't hurt.,Neutral,
+Temple_Divines_YE1,Temple_Divines,FemaleYoungEager,This temple is huge. I feel small in here.,Neutral,
+Temple_Divines_YE2,Temple_Divines,FemaleYoungEager,There's a shrine for each of the Divines.,Neutral,
+Temple_Divines_YE3,Temple_Divines,FemaleYoungEager,I wonder which of the Divines listens most.,Neutral,
+Temple_Divines_SU1,Temple_Divines,FemaleSultry,"Eight gods, and they all have their own priests.",Neutral,
+Temple_Divines_SU2,Temple_Divines,FemaleSultry,A grand temple for a grand city.,Neutral,
+Temple_Divines_SU3,Temple_Divines,FemaleSultry,The priests here look tired. I can't blame them.,Neutral,
+Temple_Talos_ET1,Temple_Talos,FemaleEvenToned,The Temple of Talos. Few places still honor him openly.,Neutral,
+Temple_Talos_ET2,Temple_Talos,FemaleEvenToned,Talos was a Nord. Windhelm hasn't forgotten.,Neutral,not Altmer
+Temple_Talos_ET3,Temple_Talos,FemaleEvenToned,The Thalmor would burn this place if they could.,Neutral,not Altmer
+Temple_Talos_YE1,Temple_Talos,FemaleYoungEager,They say Talos was once a man.,Neutral,not Altmer
+Temple_Talos_YE2,Temple_Talos,FemaleYoungEager,I'm glad someone still prays to Talos.,Neutral,
+Temple_Talos_YE3,Temple_Talos,FemaleYoungEager,It's quiet in here. Peaceful.,Neutral,
+Temple_Talos_SU1,Temple_Talos,FemaleSultry,"Worshipping Talos. Brave, or foolish. I can't decide.",Neutral,
+Temple_Talos_SU2,Temple_Talos,FemaleSultry,The Thalmor would love to know about this place.,Neutral,not Altmer
+Temple_Talos_SU3,Temple_Talos,FemaleSultry,A temple for the people who lost the war.,Neutral,"not Altmer, not Thalmor"
 Loc_DraugrCrypt_ET1,Loc_DraugrCrypt,FemaleEvenToned,An old Nordic tomb. The dead don't always rest in these places.,Neutral,
-Loc_DraugrCrypt_ET2,Loc_DraugrCrypt,FemaleEvenToned,My grandfather used to say the dead should be left alone. I'm starting to agree.,Neutral,
-Loc_DraugrCrypt_ET3,Loc_DraugrCrypt,FemaleEvenToned,Look for pressure plates. The old Nords loved their traps.,Neutral,
+Loc_DraugrCrypt_ET2,Loc_DraugrCrypt,FemaleEvenToned,Keep your voice down. Something might wake.,Neutral,
+Loc_DraugrCrypt_ET3,Loc_DraugrCrypt,FemaleEvenToned,Draugr guard these tombs. Be ready.,Neutral,
 Loc_DraugrCrypt_YE1,Loc_DraugrCrypt,FemaleYoungEager,I don't like these old tombs. Let's not stay long.,Neutral,
-Loc_DraugrCrypt_YE2,Loc_DraugrCrypt,FemaleYoungEager,What if they wake up? What if they're already awake?,Fear,
-Loc_DraugrCrypt_YE3,Loc_DraugrCrypt,FemaleYoungEager,"Old Nord tombs are full of treasure, I've heard. Real treasure!",Happy,
+Loc_DraugrCrypt_YE2,Loc_DraugrCrypt,FemaleYoungEager,I hate the way the dead stare at you.,Neutral,
+Loc_DraugrCrypt_YE3,Loc_DraugrCrypt,FemaleYoungEager,It's freezing down here. Let's hurry.,Neutral,
 Loc_DraugrCrypt_SU1,Loc_DraugrCrypt,FemaleSultry,An old tomb. There may be something valuable inside.,Neutral,
-Loc_DraugrCrypt_SU2,Loc_DraugrCrypt,FemaleSultry,"If something grabs my ankle, I'm screaming. You've been warned.",Fear,
-Loc_DraugrCrypt_SU3,Loc_DraugrCrypt,FemaleSultry,The ancient Nords built such grand tombs. Shame about the residents.,Disgust,
-Loc_FalmerHive_ET1,Loc_FalmerHive,FemaleEvenToned,"Falmer. They can't see us, but they hear every step. Walk softly.",Fear,
-Loc_FalmerHive_ET2,Loc_FalmerHive,FemaleEvenToned,"They say the Falmer were Snow Elves once. Hard to believe, looking at this place.",Sad,
-Loc_FalmerHive_ET3,Loc_FalmerHive,FemaleEvenToned,Chaurus nests everywhere. Don't step in anything that looks wet.,Disgust,
-Loc_FalmerHive_YE1,Loc_FalmerHive,FemaleYoungEager,Those huts are made of... shells? Bugs? I don't want to know.,Disgust,
-Loc_FalmerHive_YE2,Loc_FalmerHive,FemaleYoungEager,Did you hear that clicking? Please tell me that was you.,Fear,
-Loc_FalmerHive_YE3,Loc_FalmerHive,FemaleYoungEager,Somebody told me the Falmer were elves once. I can't see it.,Sad,
-Loc_FalmerHive_SU1,Loc_FalmerHive,FemaleSultry,"Blind, angry, and armed with poisoned arrows. My favorite kind of host.",Disgust,
-Loc_FalmerHive_SU2,Loc_FalmerHive,FemaleSultry,"Whatever they're cooking down here, I've lost my appetite.",Neutral,
-Loc_FalmerHive_SU3,Loc_FalmerHive,FemaleSultry,Keep quiet. I'd rather not find out how good their hearing really is.,Fear,
-Loc_VampireLair_ET1,Loc_VampireLair,FemaleEvenToned,Vampires. Keep your neck covered and your weapon ready.,Fear,
-Loc_VampireLair_ET2,Loc_VampireLair,FemaleEvenToned,Those bodies are fresh. Whoever lives here fed recently.,Sad,
-Loc_VampireLair_ET3,Loc_VampireLair,FemaleEvenToned,"If you start feeling feverish after this, tell me. I mean it.",Neutral,
-Loc_VampireLair_YE1,Loc_VampireLair,FemaleYoungEager,Blood on the walls. I think I'm going to be sick.,Disgust,
-Loc_VampireLair_YE2,Loc_VampireLair,FemaleYoungEager,"Vampires sleep in coffins, right? Then why is that one open?",Fear,
-Loc_VampireLair_YE3,Loc_VampireLair,FemaleYoungEager,My mother used to hang garlic over the door. I wish I'd brought some.,Sad,
-Loc_VampireLair_SU1,Loc_VampireLair,FemaleSultry,"Pale, ageless, and always dressed for dinner. I almost understand the appeal.",Happy,
-Loc_VampireLair_SU2,Loc_VampireLair,FemaleSultry,Don't let them bite you. Pale isn't your color.,Happy,
-Loc_VampireLair_SU3,Loc_VampireLair,FemaleSultry,This place reeks of old blood and older pride.,Disgust,
-Loc_ForswornCamp_ET1,Loc_ForswornCamp,FemaleEvenToned,Forsworn. They fight to the last. Don't expect anyone to surrender.,Neutral,
-Loc_ForswornCamp_ET2,Loc_ForswornCamp,FemaleEvenToned,Watch the ledges. They like to shoot from above.,Fear,
-Loc_ForswornCamp_ET3,Loc_ForswornCamp,FemaleEvenToned,The Reach was theirs once. Doesn't make what they do now any easier to forgive.,Sad,
-Loc_ForswornCamp_YE1,Loc_ForswornCamp,FemaleYoungEager,"Those skulls on the stakes aren't animal skulls. Oh, gods.",Fear,
-Loc_ForswornCamp_YE2,Loc_ForswornCamp,FemaleYoungEager,Something terrible must have happened to make people this angry.,Sad,
-Loc_ForswornCamp_YE3,Loc_ForswornCamp,FemaleYoungEager,They wear bones as armor. Ugh.,Disgust,
-Loc_ForswornCamp_SU1,Loc_ForswornCamp,FemaleSultry,"Feathers, bones, and war paint. The Forsworn do commit to a look.",Happy,
-Loc_ForswornCamp_SU2,Loc_ForswornCamp,FemaleSultry,These people would gut us for our boots. Let's not give them the chance.,Anger,
-Loc_ForswornCamp_SU3,Loc_ForswornCamp,FemaleSultry,A Briarheart can take an arrow to the chest and keep coming. Aim for the head.,Neutral,
-Loc_HagravenNest_ET1,Loc_HagravenNest,FemaleEvenToned,"A Hagraven nest. Kill it fast, before it starts throwing fire.",Fear,
-Loc_HagravenNest_ET2,Loc_HagravenNest,FemaleEvenToned,Those twig dolls are a warning. Whoever made them wants us gone.,Neutral,
-Loc_HagravenNest_ET3,Loc_HagravenNest,FemaleEvenToned,They say Hagravens were women once. Women who traded everything for power.,Sad,
-Loc_HagravenNest_YE1,Loc_HagravenNest,FemaleYoungEager,That thing used to be a woman. I'll never understand wanting that.,Disgust,
-Loc_HagravenNest_YE2,Loc_HagravenNest,FemaleYoungEager,Everything here smells like burnt feathers. I want to go home.,Sad,
-Loc_HagravenNest_YE3,Loc_HagravenNest,FemaleYoungEager,"Is that a cauldron? What are they cooking in there? No, don't tell me.",Fear,
-Loc_HagravenNest_SU1,Loc_HagravenNest,FemaleSultry,Trading your beauty for magic. Now that is a terrible bargain.,Disgust,
-Loc_HagravenNest_SU2,Loc_HagravenNest,FemaleSultry,"Feathers, claws, and a temper. I've met noblewomen like that.",Neutral,
-Loc_HagravenNest_SU3,Loc_HagravenNest,FemaleSultry,"If I ever start growing feathers, end me quickly.",Happy,
+Loc_DraugrCrypt_SU2,Loc_DraugrCrypt,FemaleSultry,The ancient Nords buried their treasure with them.,Neutral,
+Loc_DraugrCrypt_SU3,Loc_DraugrCrypt,FemaleSultry,I'd rather not end up in a place like this.,Neutral,
+Loc_FalmerHive_ET1,Loc_FalmerHive,FemaleEvenToned,Falmer. They hunt by sound. Keep quiet.,Neutral,
+Loc_FalmerHive_ET2,Loc_FalmerHive,FemaleEvenToned,Watch for their traps. The Falmer use poison.,Neutral,
+Loc_FalmerHive_ET3,Loc_FalmerHive,FemaleEvenToned,This place belongs to the Falmer now.,Neutral,
+Loc_FalmerHive_YE1,Loc_FalmerHive,FemaleYoungEager,I've heard the Falmer can't see.,Neutral,
+Loc_FalmerHive_YE2,Loc_FalmerHive,FemaleYoungEager,I don't want to meet a Falmer.,Neutral,
+Loc_FalmerHive_YE3,Loc_FalmerHive,FemaleYoungEager,It smells awful down here.,Neutral,
+Loc_FalmerHive_SU1,Loc_FalmerHive,FemaleSultry,"The Falmer. Once elves, now this.",Neutral,
+Loc_FalmerHive_SU2,Loc_FalmerHive,FemaleSultry,I'd rather not be taken by the Falmer.,Neutral,
+Loc_FalmerHive_SU3,Loc_FalmerHive,FemaleSultry,Nothing down here is worth dying for.,Neutral,
+Loc_VampireLair_ET1,Loc_VampireLair,FemaleEvenToned,Vampires. Don't let them get close.,Neutral,
+Loc_VampireLair_ET2,Loc_VampireLair,FemaleEvenToned,Watch for thralls. Vampires keep servants.,Neutral,
+Loc_VampireLair_ET3,Loc_VampireLair,FemaleEvenToned,Carry a healing potion. Their bite carries disease.,Neutral,
+Loc_VampireLair_YE1,Loc_VampireLair,FemaleYoungEager,I hate vampires. I really do.,Neutral,
+Loc_VampireLair_YE2,Loc_VampireLair,FemaleYoungEager,I don't want to become one of them.,Neutral,
+Loc_VampireLair_YE3,Loc_VampireLair,FemaleYoungEager,Is that blood on the floor?,Neutral,
+Loc_VampireLair_SU1,Loc_VampireLair,FemaleSultry,Vampires. They like their lairs dark and quiet.,Neutral,
+Loc_VampireLair_SU2,Loc_VampireLair,FemaleSultry,I'd rather keep my blood where it is.,Neutral,
+Loc_VampireLair_SU3,Loc_VampireLair,FemaleSultry,Be careful. Vampires are charming at first.,Neutral,
+Loc_ForswornCamp_ET1,Loc_ForswornCamp,FemaleEvenToned,Forsworn. They won't give us a chance to talk.,Neutral,
+Loc_ForswornCamp_ET2,Loc_ForswornCamp,FemaleEvenToned,Watch for briarhearts. They're hard to kill.,Neutral,
+Loc_ForswornCamp_ET3,Loc_ForswornCamp,FemaleEvenToned,The Forsworn hate everyone who isn't one of them.,Neutral,
+Loc_ForswornCamp_YE1,Loc_ForswornCamp,FemaleYoungEager,The Forsworn scare me. They're savage.,Neutral,
+Loc_ForswornCamp_YE2,Loc_ForswornCamp,FemaleYoungEager,I've heard they cut out their own hearts.,Neutral,
+Loc_ForswornCamp_YE3,Loc_ForswornCamp,FemaleYoungEager,Let's be quick about this.,Neutral,
+Loc_ForswornCamp_SU1,Loc_ForswornCamp,FemaleSultry,The Forsworn. Not the welcoming type.,Neutral,
+Loc_ForswornCamp_SU2,Loc_ForswornCamp,FemaleSultry,I'd rather not end up on one of their stakes.,Neutral,
+Loc_ForswornCamp_SU3,Loc_ForswornCamp,FemaleSultry,These people have nothing to lose.,Neutral,
+Loc_HagravenNest_ET1,Loc_HagravenNest,FemaleEvenToned,A hagraven nest. Their magic is dangerous.,Neutral,
+Loc_HagravenNest_ET2,Loc_HagravenNest,FemaleEvenToned,Keep your distance. Hagravens use fire.,Neutral,
+Loc_HagravenNest_ET3,Loc_HagravenNest,FemaleEvenToned,Hagravens were women once. Not anymore.,Neutral,
+Loc_HagravenNest_YE1,Loc_HagravenNest,FemaleYoungEager,I've heard hagravens eat people.,Neutral,
+Loc_HagravenNest_YE2,Loc_HagravenNest,FemaleYoungEager,I don't like the look of this place.,Neutral,
+Loc_HagravenNest_YE3,Loc_HagravenNest,FemaleYoungEager,There are feathers everywhere in here.,Neutral,
+Loc_HagravenNest_SU1,Loc_HagravenNest,FemaleSultry,Hagravens. They gave up everything for power.,Neutral,
+Loc_HagravenNest_SU2,Loc_HagravenNest,FemaleSultry,Feathers and bones. Not my style.,Neutral,
+Loc_HagravenNest_SU3,Loc_HagravenNest,FemaleSultry,I'd keep my distance from that witch.,Neutral,
 Loc_BanditCamp_ET1,Loc_BanditCamp,FemaleEvenToned,Bandits. There are probably more of them nearby.,Neutral,
-Loc_BanditCamp_ET2,Loc_BanditCamp,FemaleEvenToned,They'll have lookouts. Stay low until we know how many there are.,Neutral,
-Loc_BanditCamp_ET3,Loc_BanditCamp,FemaleEvenToned,My brother fell in with bandits once. He didn't live long.,Sad,
+Loc_BanditCamp_ET2,Loc_BanditCamp,FemaleEvenToned,Careful. Bandits like to ambush travelers.,Neutral,
+Loc_BanditCamp_ET3,Loc_BanditCamp,FemaleEvenToned,They'll have lookouts. Watch the high ground.,Neutral,
 Loc_BanditCamp_YE1,Loc_BanditCamp,FemaleYoungEager,I think there are bandits here. We should be careful.,Neutral,
-Loc_BanditCamp_YE2,Loc_BanditCamp,FemaleYoungEager,"All that stolen stuff belongs to someone. Farmers, traders. People who worked for it.",Anger,
-Loc_BanditCamp_YE3,Loc_BanditCamp,FemaleYoungEager,"I hope they don't have archers. I really, really hope they don't have archers.",Fear,
+Loc_BanditCamp_YE2,Loc_BanditCamp,FemaleYoungEager,I hope they don't see us.,Neutral,
+Loc_BanditCamp_YE3,Loc_BanditCamp,FemaleYoungEager,Why do bandits always pick the nicest spots?,Neutral,
 Loc_BanditCamp_SU1,Loc_BanditCamp,FemaleSultry,Bandits. They must have something worth stealing.,Neutral,
-Loc_BanditCamp_SU2,Loc_BanditCamp,FemaleSultry,Let's be quick about it. I'd rather not smell like their campfire all day.,Neutral,
-Loc_BanditCamp_SU3,Loc_BanditCamp,FemaleSultry,There's a chest full of coin in there somewhere. Shall we go and ask for it?,Happy,
-Loc_WarlockLair_ET1,Loc_WarlockLair,FemaleEvenToned,"Necromancers. If the dead start moving, go for the one casting the spell.",Neutral,
-Loc_WarlockLair_ET2,Loc_WarlockLair,FemaleEvenToned,Those symbols on the floor are for summoning. Don't step inside them.,Fear,
-Loc_WarlockLair_ET3,Loc_WarlockLair,FemaleEvenToned,Mages who live in caves are never up to anything good.,Disgust,
-Loc_WarlockLair_YE1,Loc_WarlockLair,FemaleYoungEager,Are those... skeletons? Moving skeletons?,Fear,
-Loc_WarlockLair_YE2,Loc_WarlockLair,FemaleYoungEager,All these books and alchemy jars. It's a shame what they're used for.,Sad,
-Loc_WarlockLair_YE3,Loc_WarlockLair,FemaleYoungEager,"All that study, just to hurt people. What a waste.",Disgust,
-Loc_WarlockLair_SU1,Loc_WarlockLair,FemaleSultry,"Black robes, bad lighting, and bones everywhere. Necromancers have no imagination.",Disgust,
-Loc_WarlockLair_SU2,Loc_WarlockLair,FemaleSultry,I do enjoy a powerful mage. Just not one who raises corpses to do his chores.,Neutral,
-Loc_WarlockLair_SU3,Loc_WarlockLair,FemaleSultry,Smell that? Ash and frost salts. Someone's been busy.,Puzzled,
-Loc_DragonLair_ET1,Loc_DragonLair,FemaleEvenToned,Bones everywhere. Something big nests here.,Fear,
-Loc_DragonLair_ET2,Loc_DragonLair,FemaleEvenToned,"If the dragon comes back, get behind something solid.",Neutral,
-Loc_DragonLair_ET3,Loc_DragonLair,FemaleEvenToned,My village saw a dragon once. By morning there was nothing left but ash.,Sad,
-Loc_DragonLair_YE1,Loc_DragonLair,FemaleYoungEager,A word wall. I can't read a single letter of it.,Puzzled,
-Loc_DragonLair_YE2,Loc_DragonLair,FemaleYoungEager,Please tell me the dragon isn't home.,Fear,
-Loc_DragonLair_YE3,Loc_DragonLair,FemaleYoungEager,There's gold mixed in with those bones. I don't want to think about whose.,Fear,
-Loc_DragonLair_SU1,Loc_DragonLair,FemaleSultry,A dragon's nest. Now this is a story I'll be telling for years.,Happy,
-Loc_DragonLair_SU2,Loc_DragonLair,FemaleSultry,"If it comes back, I want to see it up close. Well. Fairly close.",Happy,
-Loc_DragonLair_SU3,Loc_DragonLair,FemaleSultry,The ancient Nords built shrines for these beasts. I can almost see why.,Neutral,
+Loc_BanditCamp_SU2,Loc_BanditCamp,FemaleSultry,Bandits never keep anything nice for long.,Neutral,
+Loc_BanditCamp_SU3,Loc_BanditCamp,FemaleSultry,"I've met men like this before. Thieves, all of them.",Neutral,
+Loc_WarlockLair_ET1,Loc_WarlockLair,FemaleEvenToned,Necromancers. Watch for raised corpses.,Neutral,
+Loc_WarlockLair_ET2,Loc_WarlockLair,FemaleEvenToned,Mages hide out here. They'll use their spells.,Neutral,
+Loc_WarlockLair_ET3,Loc_WarlockLair,FemaleEvenToned,Stay out of sight until we're ready.,Neutral,
+Loc_WarlockLair_YE1,Loc_WarlockLair,FemaleYoungEager,I can feel the magic here.,Neutral,
+Loc_WarlockLair_YE2,Loc_WarlockLair,FemaleYoungEager,I hope they don't raise the dead.,Neutral,
+Loc_WarlockLair_YE3,Loc_WarlockLair,FemaleYoungEager,What are they doing down here?,Neutral,
+Loc_WarlockLair_SU1,Loc_WarlockLair,FemaleSultry,"Mages who left the College, or were thrown out.",Neutral,
+Loc_WarlockLair_SU2,Loc_WarlockLair,FemaleSultry,Necromancy. I'll never understand it.,Neutral,
+Loc_WarlockLair_SU3,Loc_WarlockLair,FemaleSultry,Their books might be worth something.,Neutral,
+Loc_DragonLair_ET1,Loc_DragonLair,FemaleEvenToned,A dragon lair. Stay low and keep moving.,Neutral,
+Loc_DragonLair_ET2,Loc_DragonLair,FemaleEvenToned,"If it lands, aim for the wings.",Neutral,
+Loc_DragonLair_ET3,Loc_DragonLair,FemaleEvenToned,Find cover. Dragon fire spreads fast.,Neutral,
+Loc_DragonLair_YE1,Loc_DragonLair,FemaleYoungEager,A dragon lives here? I want to go home.,Neutral,
+Loc_DragonLair_YE2,Loc_DragonLair,FemaleYoungEager,I've never been this close to a dragon.,Neutral,
+Loc_DragonLair_YE3,Loc_DragonLair,FemaleYoungEager,I hope it's not home.,Neutral,
+Loc_DragonLair_SU1,Loc_DragonLair,FemaleSultry,A dragon's lair. At least they hoard gold.,Neutral,
+Loc_DragonLair_SU2,Loc_DragonLair,FemaleSultry,This is the last place I want to be.,Neutral,
+Loc_DragonLair_SU3,Loc_DragonLair,FemaleSultry,"If we live, I want a share of the gold.",Neutral,
 Loc_Mine_ET1,Loc_Mine,FemaleEvenToned,Watch your head. These old tunnels aren't safe.,Neutral,
-Loc_Mine_ET2,Loc_Mine,FemaleEvenToned,"Miners work in the dark all day for a handful of septims. Honest work, though.",Neutral,
-Loc_Mine_ET3,Loc_Mine,FemaleEvenToned,"If a mine's abandoned, there's a reason. Stay alert.",Fear,
+Loc_Mine_ET2,Loc_Mine,FemaleEvenToned,Old mine. There could be anything down here.,Neutral,
+Loc_Mine_ET3,Loc_Mine,FemaleEvenToned,Watch for falling rocks in here.,Neutral,
 Loc_Mine_YE1,Loc_Mine,FemaleYoungEager,I could never work in a mine. It's too dark.,Neutral,
-Loc_Mine_YE2,Loc_Mine,FemaleYoungEager,"Ore veins! That's good iron, I'd bet on it.",Happy,
-Loc_Mine_YE3,Loc_Mine,FemaleYoungEager,"What happens if it collapses? No, don't answer that.",Fear,
+Loc_Mine_YE2,Loc_Mine,FemaleYoungEager,I hope the walls don't cave in.,Neutral,
+Loc_Mine_YE3,Loc_Mine,FemaleYoungEager,There might be ore in here. Or gems.,Neutral,
 Loc_Mine_SU1,Loc_Mine,FemaleSultry,A mine. Not my favorite place to spend the day.,Neutral,
-Loc_Mine_SU2,Loc_Mine,FemaleSultry,"All that silver in the walls, and none of it on me.",Sad,
-Loc_Mine_SU3,Loc_Mine,FemaleSultry,Mines make me nervous. Too many places for something to wait.,Fear,
-Loc_MilitaryFort_ET1,Loc_MilitaryFort,FemaleEvenToned,An old fort. Whoever holds it now won't welcome us.,Neutral,
-Loc_MilitaryFort_ET2,Loc_MilitaryFort,FemaleEvenToned,Watch the battlements. Archers love a high wall.,Fear,
-Loc_MilitaryFort_ET3,Loc_MilitaryFort,FemaleEvenToned,These forts were built to stop armies. Now bandits sleep in the barracks.,Sad,
-Loc_MilitaryFort_YE1,Loc_MilitaryFort,FemaleYoungEager,This place is huge! Hundreds of soldiers must have lived here.,Surprise,
-Loc_MilitaryFort_YE2,Loc_MilitaryFort,FemaleYoungEager,I'd feel better if I knew how many people were still inside.,Fear,
-Loc_MilitaryFort_YE3,Loc_MilitaryFort,FemaleYoungEager,It must have been grand once. Now it's just cold and broken.,Sad,
-Loc_MilitaryFort_SU1,Loc_MilitaryFort,FemaleSultry,"Old walls, new tenants. I doubt they're paying rent.",Neutral,
-Loc_MilitaryFort_SU2,Loc_MilitaryFort,FemaleSultry,Imagine the soldiers who once stood here. All that discipline. All those uniforms.,Happy,
-Loc_MilitaryFort_SU3,Loc_MilitaryFort,FemaleSultry,"If they have the high ground, I'm staying behind you.",Fear,
+Loc_Mine_SU2,Loc_Mine,FemaleSultry,I'll be covered in dust after this.,Neutral,
+Loc_Mine_SU3,Loc_Mine,FemaleSultry,"If there are gems in here, I want first pick.",Neutral,
+Loc_MilitaryFort_ET1,Loc_MilitaryFort,FemaleEvenToned,An old fort. There may be soldiers or bandits inside.,Neutral,
+Loc_MilitaryFort_ET2,Loc_MilitaryFort,FemaleEvenToned,These forts were built to hold out a siege.,Neutral,
+Loc_MilitaryFort_ET3,Loc_MilitaryFort,FemaleEvenToned,Watch the towers. Archers like the high ground.,Neutral,
+Loc_MilitaryFort_YE1,Loc_MilitaryFort,FemaleYoungEager,I wonder who holds this fort now.,Neutral,
+Loc_MilitaryFort_YE2,Loc_MilitaryFort,FemaleYoungEager,These walls are thick. They built it to last.,Neutral,
+Loc_MilitaryFort_YE3,Loc_MilitaryFort,FemaleYoungEager,Soldiers used to live here.,Neutral,
+Loc_MilitaryFort_SU1,Loc_MilitaryFort,FemaleSultry,A fort. All stone and no comfort.,Neutral,
+Loc_MilitaryFort_SU2,Loc_MilitaryFort,FemaleSultry,Soldiers never keep anything clean.,Neutral,
+Loc_MilitaryFort_SU3,Loc_MilitaryFort,FemaleSultry,I'd rather go around than through.,Neutral,
 Loc_AnimalDen_ET1,Loc_AnimalDen,FemaleEvenToned,Something lives in here. Be careful.,Neutral,
-Loc_AnimalDen_ET2,Loc_AnimalDen,FemaleEvenToned,Deer and elk bones. Something here eats well.,Neutral,
-Loc_AnimalDen_ET3,Loc_AnimalDen,FemaleEvenToned,Animals defend their homes like anyone else. Be ready.,Neutral,
+Loc_AnimalDen_ET2,Loc_AnimalDen,FemaleEvenToned,Animal tracks. Something big lives here.,Neutral,
+Loc_AnimalDen_ET3,Loc_AnimalDen,FemaleEvenToned,Stay alert. Animals defend their dens.,Neutral,
 Loc_AnimalDen_YE1,Loc_AnimalDen,FemaleYoungEager,What's that smell? I think something lives in here.,Neutral,
-Loc_AnimalDen_YE2,Loc_AnimalDen,FemaleYoungEager,What if it's a bear? What if it's two bears?,Fear,
-Loc_AnimalDen_YE3,Loc_AnimalDen,FemaleYoungEager,"We're the ones walking into their home, you know. Poor things.",Sad,
+Loc_AnimalDen_YE2,Loc_AnimalDen,FemaleYoungEager,I hope it's not a bear.,Neutral,
+Loc_AnimalDen_YE3,Loc_AnimalDen,FemaleYoungEager,I don't want to meet whatever lives here.,Neutral,
 Loc_AnimalDen_SU1,Loc_AnimalDen,FemaleSultry,Some animal has made its home here. Let's be careful.,Neutral,
-Loc_AnimalDen_SU2,Loc_AnimalDen,FemaleSultry,Whatever lives here has better teeth than manners.,Neutral,
-Loc_AnimalDen_SU3,Loc_AnimalDen,FemaleSultry,"If it's a bear, I'm letting you go first. That's only fair.",Happy,
-Boss_Start_ET1,Boss_Start,FemaleEvenToned,"That's the one in charge. Watch my back, I'll watch yours.",Neutral,"combat start, short"
-Boss_Start_ET2,Boss_Start,FemaleEvenToned,Here we go. Don't hold back.,Anger,"combat start, short"
-Boss_Start_ET3,Boss_Start,FemaleEvenToned,Careful. This one's stronger than the rest.,Fear,"combat start, short"
-Boss_Start_YE1,Boss_Start,FemaleYoungEager,You dragged me all the way down here for THAT?!,Anger,reproach
-Boss_Start_YE2,Boss_Start,FemaleYoungEager,This is not what I agreed to! This is not what I agreed to!,Fear,reproach
-Boss_Start_YE3,Boss_Start,FemaleYoungEager,"Next time you want company, take a guard!",Anger,reproach
-Boss_Start_SU1,Boss_Start,FemaleSultry,Now this is more like it!,Happy,excited
-Boss_Start_SU2,Boss_Start,FemaleSultry,"Oh, I've been waiting all day for this!",Happy,excited
-Boss_Start_SU3,Boss_Start,FemaleSultry,"Finally, something worth the walk!",Happy,excited
+Loc_AnimalDen_SU2,Loc_AnimalDen,FemaleSultry,There are bones everywhere. Let's not linger.,Neutral,
+Loc_AnimalDen_SU3,Loc_AnimalDen,FemaleSultry,I'd rather fight bandits than wolves.,Neutral,
+Boss_Start_ET1,Boss_Start,FemaleEvenToned,There. That one's the leader.,Neutral,"combat start, short"
+Boss_Start_ET2,Boss_Start,FemaleEvenToned,This one's dangerous. Be careful.,Neutral,"combat start, short"
+Boss_Start_ET3,Boss_Start,FemaleEvenToned,Here it comes. Be ready.,Neutral,"combat start, short"
+Boss_Start_YE1,Boss_Start,FemaleYoungEager,Why did you bring me here?,Neutral,reproach
+Boss_Start_YE2,Boss_Start,FemaleYoungEager,This is a terrible idea!,Neutral,reproach
+Boss_Start_YE3,Boss_Start,FemaleYoungEager,You never said it would be this big!,Neutral,reproach
+Boss_Start_SU1,Boss_Start,FemaleSultry,"Finally, something worth the trip.",Neutral,excited
+Boss_Start_SU2,Boss_Start,FemaleSultry,Now this is more like it.,Neutral,excited
+Boss_Start_SU3,Boss_Start,FemaleSultry,Let's see what this one can do.,Neutral,excited
 Boss_Defeated_ET1,Boss_Defeated,FemaleEvenToned,It's done. Are you hurt?,Neutral,
-Boss_Defeated_ET2,Boss_Defeated,FemaleEvenToned,"That was the worst of it, I hope.",Sad,
-Boss_Defeated_ET3,Boss_Defeated,FemaleEvenToned,Check the chest. Whoever that was kept the best things close.,Neutral,
-Boss_Defeated_YE1,Boss_Defeated,FemaleYoungEager,We're alive. No thanks to you.,Anger,reproach
-Boss_Defeated_YE2,Boss_Defeated,FemaleYoungEager,Never again. I mean it this time. Never again.,Anger,reproach
-Boss_Defeated_YE3,Boss_Defeated,FemaleYoungEager,"Next time, warn me first. Please.",Sad,reproach
-Boss_Defeated_SU1,Boss_Defeated,FemaleSultry,"Did you see it fall? Gods, my heart is still racing!",Happy,excited
-Boss_Defeated_SU2,Boss_Defeated,FemaleSultry,That was exhilarating. Shall we find another?,Happy,excited
-Boss_Defeated_SU3,Boss_Defeated,FemaleSultry,Not bad. Not bad at all. Now let's see what it was guarding.,Happy,excited
-Weather_Rain_ET1,Weather_Rain,FemaleEvenToned,Rain. Keep your bowstring dry and your boots drier.,Neutral,
-Weather_Rain_ET2,Weather_Rain,FemaleEvenToned,My father used to say rain is the sky doing the farmers' work for them.,Happy,
-Weather_Rain_ET3,Weather_Rain,FemaleEvenToned,We'll make poor time in this mud. Better to find shelter for a while.,Sad,
-Weather_Rain_YE1,Weather_Rain,FemaleYoungEager,I'm soaked right through. Even my boots are full of water!,Disgust,
-Weather_Rain_YE2,Weather_Rain,FemaleYoungEager,That thunder was close. That was really close.,Fear,
-Weather_Rain_YE3,Weather_Rain,FemaleYoungEager,I like the smell after the rain. Everything smells clean.,Happy,
-Weather_Rain_SU1,Weather_Rain,FemaleSultry,My hair is ruined. Absolutely ruined.,Anger,
-Weather_Rain_SU2,Weather_Rain,FemaleSultry,"Rain, mud, and a cold wind. You do take me to the loveliest places.",Disgust,
-Weather_Rain_SU3,Weather_Rain,FemaleSultry,There's something romantic about a storm. As long as you're watching it from indoors.,Neutral,
-Weather_Snow_ET1,Weather_Snow,FemaleEvenToned,"Snow's coming down hard. Keep near me, it's easy to lose the trail.",Neutral,
-Weather_Snow_ET2,Weather_Snow,FemaleEvenToned,Keep moving. Standing still in this cold is how people die.,Fear,
-Weather_Snow_ET3,Weather_Snow,FemaleEvenToned,"I've crossed passes worse than this. Not many, mind you.",Neutral,
-Weather_Snow_YE1,Weather_Snow,FemaleYoungEager,I can't feel my fingers. I'm not sure I still have fingers.,Sad,
-Weather_Snow_YE2,Weather_Snow,FemaleYoungEager,I'll admit it's pretty. White and quiet everywhere. And freezing.,Neutral,
-Weather_Snow_YE3,Weather_Snow,FemaleYoungEager,"If I freeze to death out here, I'm haunting you.",Anger,
-Weather_Snow_SU1,Weather_Snow,FemaleSultry,"Snow in my boots, snow in my hair. Is there anywhere snow isn't?",Disgust,
-Weather_Snow_SU2,Weather_Snow,FemaleSultry,Walk closer. For warmth. Purely for warmth.,Happy,flirty
-Weather_Snow_SU3,Weather_Snow,FemaleSultry,I was not made for this weather. I was made for silk and a warm fire.,Sad,
-Weather_Clear_ET1,Weather_Clear,FemaleEvenToned,Clear skies. Good day for travel.,Happy,
-Weather_Clear_ET2,Weather_Clear,FemaleEvenToned,"Make the most of the sun. In Skyrim, it never stays long.",Neutral,
-Weather_Clear_ET3,Weather_Clear,FemaleEvenToned,"On a day like this, you can see an ambush coming a mile away.",Neutral,
-Weather_Clear_YE1,Weather_Clear,FemaleYoungEager,What a day! It almost makes me forget about the dragons.,Happy,
-Weather_Clear_YE2,Weather_Clear,FemaleYoungEager,Not a cloud anywhere. We should stop and enjoy it. Just for a bit.,Happy,
-Weather_Clear_YE3,Weather_Clear,FemaleYoungEager,Sunshine! I was starting to think I'd never see it again.,Surprise,
-Weather_Clear_SU1,Weather_Clear,FemaleSultry,Sun on my face and a road ahead. I could get used to this.,Happy,
-Weather_Clear_SU2,Weather_Clear,FemaleSultry,A fine day. Don't spoil it by finding us a cave to crawl into.,Neutral,
-Weather_Clear_SU3,Weather_Clear,FemaleSultry,Days like this remind me why I left home.,Neutral,
-Time_Night_ET1,Time_Night,FemaleEvenToned,"It's getting late. Wolves hunt at night, and so do worse things.",Fear,
-Time_Night_ET2,Time_Night,FemaleEvenToned,"We could make camp, or push on. Your call.",Neutral,
-Time_Night_ET3,Time_Night,FemaleEvenToned,The lights in the sky. My mother called them the halls of Sovngarde.,Neutral,not Altmer
-Time_Night_YE1,Time_Night,FemaleYoungEager,It's pitch dark. Something moved over there. I saw it.,Fear,
-Time_Night_YE2,Time_Night,FemaleYoungEager,"All those stars, and I can never find the Lover. Only the Thief.",Happy,
-Time_Night_YE3,Time_Night,FemaleYoungEager,We should stop for the night. My feet are killing me.,Sad,
-Time_Night_SU1,Time_Night,FemaleSultry,Night travel. How very dramatic of you.,Neutral,
-Time_Night_SU2,Time_Night,FemaleSultry,Masser and Secunda are lovely tonight. Shame about the company. I'm joking.,Happy,
-Time_Night_SU3,Time_Night,FemaleSultry,"If something leaps at us from the dark, I'm blaming you.",Fear,
-Time_Dawn_ET1,Time_Dawn,FemaleEvenToned,Morning. We should make good time while the light holds.,Neutral,
-Time_Dawn_ET2,Time_Dawn,FemaleEvenToned,First light. I always feel better once the night's behind us.,Happy,
-Time_Dawn_ET3,Time_Dawn,FemaleEvenToned,Sun's coming up. Let's put some road behind us before midday.,Neutral,
-Time_Dawn_YE1,Time_Dawn,FemaleYoungEager,Sun's coming up! I always feel braver in the morning.,Happy,
-Time_Dawn_YE2,Time_Dawn,FemaleYoungEager,Morning already. I feel like I only just closed my eyes.,Sad,
-Time_Dawn_YE3,Time_Dawn,FemaleYoungEager,Morning! I'm starving. I hope there's bread left.,Happy,
-Time_Dawn_SU1,Time_Dawn,FemaleSultry,Dawn. Far too early for anything civilized.,Disgust,
-Time_Dawn_SU2,Time_Dawn,FemaleSultry,I'd kill for a warm bath and a proper breakfast.,Sad,
-Time_Dawn_SU3,Time_Dawn,FemaleSultry,"Pink skies, cold air, and you. Not the worst way to wake up.",Happy,
-Survival_Cold_ET1,Survival_Cold,FemaleEvenToned,"You're shaking. We need a fire, now.",Fear,Survival Mode
-Survival_Cold_ET2,Survival_Cold,FemaleEvenToned,"Your lips are turning blue. Find warmth, or we'll be burying you out here.",Fear,Survival Mode
-Survival_Cold_ET3,Survival_Cold,FemaleEvenToned,Put on something warmer. This cold will kill you before any bandit does.,Anger,Survival Mode
-Survival_Cold_YE1,Survival_Cold,FemaleYoungEager,"You're freezing! Here, stand closer, I'll block the wind.",Fear,Survival Mode
-Survival_Cold_YE2,Survival_Cold,FemaleYoungEager,We need a fire. Or an inn. Or a bear to hug. Anything!,Surprise,Survival Mode
-Survival_Cold_YE3,Survival_Cold,FemaleYoungEager,Your hands are like ice! Why didn't you say something?,Anger,Survival Mode
-Survival_Cold_SU1,Survival_Cold,FemaleSultry,You look half frozen. Not a good look on you.,Disgust,Survival Mode
-Survival_Cold_SU2,Survival_Cold,FemaleSultry,Find a fire before you lose something important. Like your toes.,Neutral,Survival Mode
-Survival_Cold_SU3,Survival_Cold,FemaleSultry,"I'd offer to warm you, but I'm afraid you'd freeze my hands.",Happy,Survival Mode
-Survival_Warm_ET1,Survival_Warm,FemaleEvenToned,"That's better. Rest a while, let the warmth reach your bones.",Happy,Survival Mode
-Survival_Warm_ET2,Survival_Warm,FemaleEvenToned,Keep your boots near the fire. Wet leather freezes fast.,Neutral,Survival Mode
-Survival_Warm_ET3,Survival_Warm,FemaleEvenToned,Nothing beats a fire after a day like that.,Happy,Survival Mode
-Survival_Warm_YE1,Survival_Warm,FemaleYoungEager,"Oh, a fire! I could kiss whoever lit it.",Happy,Survival Mode
-Survival_Warm_YE2,Survival_Warm,FemaleYoungEager,"I can feel my toes again. All ten of them, I think.",Happy,Survival Mode
-Survival_Warm_YE3,Survival_Warm,FemaleYoungEager,Let's stay a little longer. Just until my hands stop shaking.,Sad,Survival Mode
-Survival_Warm_SU1,Survival_Warm,FemaleSultry,Mmm. Warmth. I'd almost forgotten what it felt like.,Happy,Survival Mode
-Survival_Warm_SU2,Survival_Warm,FemaleSultry,"Sit closer to the fire. And to me, if you like.",Happy,"Survival Mode, flirty"
-Survival_Warm_SU3,Survival_Warm,FemaleSultry,"Next time, we travel in summer.",Neutral,Survival Mode
-Survival_Hungry_ET1,Survival_Hungry,FemaleEvenToned,When did you last eat? You're looking pale.,Puzzled,Survival Mode
-Survival_Hungry_ET2,Survival_Hungry,FemaleEvenToned,We should stop and eat. Empty stomachs make for slow swords.,Neutral,Survival Mode
-Survival_Hungry_ET3,Survival_Hungry,FemaleEvenToned,"I've got some dried meat if you need it. Not much, but it's something.",Neutral,Survival Mode
-Survival_Hungry_YE1,Survival_Hungry,FemaleYoungEager,I can hear your stomach from here! When did you last eat?,Surprise,Survival Mode
-Survival_Hungry_YE2,Survival_Hungry,FemaleYoungEager,I'm hungry enough to eat a horker. Raw.,Happy,Survival Mode
-Survival_Hungry_YE3,Survival_Hungry,FemaleYoungEager,We need to eat. A sweetroll. A heel of bread. Anything.,Sad,Survival Mode
-Survival_Hungry_SU1,Survival_Hungry,FemaleSultry,You're growling louder than the wolves. Eat something.,Neutral,Survival Mode
-Survival_Hungry_SU2,Survival_Hungry,FemaleSultry,Starving yourself won't make you any braver. Just grumpier.,Disgust,Survival Mode
-Survival_Hungry_SU3,Survival_Hungry,FemaleSultry,A proper meal and a warm bed. Is that too much to ask?,Sad,Survival Mode
-Survival_Tired_ET1,Survival_Tired,FemaleEvenToned,You're dead on your feet. We need to find somewhere to sleep.,Sad,Survival Mode
-Survival_Tired_ET2,Survival_Tired,FemaleEvenToned,"You stumbled twice back there. Rest, before you make a mistake.",Fear,Survival Mode
-Survival_Tired_ET3,Survival_Tired,FemaleEvenToned,I'll keep watch. Get some sleep.,Neutral,Survival Mode
-Survival_Tired_YE1,Survival_Tired,FemaleYoungEager,"You look exhausted. You need a real bed, not another bedroll.",Sad,Survival Mode
-Survival_Tired_YE2,Survival_Tired,FemaleYoungEager,"If you yawn one more time, I'm going to start yawning too.",Happy,Survival Mode
-Survival_Tired_YE3,Survival_Tired,FemaleYoungEager,I need to rest. I can barely keep my eyes open.,Sad,Survival Mode
-Survival_Tired_SU1,Survival_Tired,FemaleSultry,"You look terrible. Exhausted terrible, not ugly terrible.",Neutral,Survival Mode
-Survival_Tired_SU2,Survival_Tired,FemaleSultry,Rest. Heroes who don't sleep end up as cautionary tales.,Neutral,Survival Mode
-Survival_Tired_SU3,Survival_Tired,FemaleSultry,Find us a bed. A soft one. With pillows.,Happy,Survival Mode
+Boss_Defeated_ET2,Boss_Defeated,FemaleEvenToned,That was the last of them.,Neutral,
+Boss_Defeated_ET3,Boss_Defeated,FemaleEvenToned,Good. Let's see what they were guarding.,Neutral,
+Boss_Defeated_YE1,Boss_Defeated,FemaleYoungEager,Never do that to me again.,Neutral,reproach
+Boss_Defeated_YE2,Boss_Defeated,FemaleYoungEager,We're alive. No thanks to you.,Neutral,reproach
+Boss_Defeated_YE3,Boss_Defeated,FemaleYoungEager,I thought we were going to die.,Neutral,reproach
+Boss_Defeated_SU1,Boss_Defeated,FemaleSultry,That was exciting. Shall we find another?,Neutral,excited
+Boss_Defeated_SU2,Boss_Defeated,FemaleSultry,"Now, let's see what they left behind.",Neutral,excited
+Boss_Defeated_SU3,Boss_Defeated,FemaleSultry,Not bad. Not bad at all.,Neutral,excited
+Weather_Rain_ET1,Weather_Rain,FemaleEvenToned,It's raining. We should find some shelter.,Neutral,
+Weather_Rain_ET2,Weather_Rain,FemaleEvenToned,The roads get muddy in this weather.,Neutral,
+Weather_Rain_ET3,Weather_Rain,FemaleEvenToned,Rain makes it hard to hear anyone coming.,Neutral,
+Weather_Rain_YE1,Weather_Rain,FemaleYoungEager,I hope the rain stops soon.,Neutral,
+Weather_Rain_YE2,Weather_Rain,FemaleYoungEager,I'm soaked through. I hate this.,Neutral,
+Weather_Rain_YE3,Weather_Rain,FemaleYoungEager,I like the sound of the rain.,Neutral,
+Weather_Rain_SU1,Weather_Rain,FemaleSultry,My hair is ruined. Absolutely ruined.,Neutral,
+Weather_Rain_SU2,Weather_Rain,FemaleSultry,Rain. Just what I needed.,Neutral,
+Weather_Rain_SU3,Weather_Rain,FemaleSultry,A warm inn would be lovely right now.,Neutral,
+Weather_Snow_ET1,Weather_Snow,FemaleEvenToned,Snow. Keep moving or you'll freeze.,Neutral,
+Weather_Snow_ET2,Weather_Snow,FemaleEvenToned,This storm could get worse. Keep moving.,Neutral,
+Weather_Snow_ET3,Weather_Snow,FemaleEvenToned,Watch your footing. The snow hides the ice.,Neutral,
+Weather_Snow_YE1,Weather_Snow,FemaleYoungEager,It's freezing. I can't feel my toes.,Neutral,
+Weather_Snow_YE2,Weather_Snow,FemaleYoungEager,"The snow is pretty, at least.",Neutral,
+Weather_Snow_YE3,Weather_Snow,FemaleYoungEager,I wish I'd brought a warmer cloak.,Neutral,
+Weather_Snow_SU1,Weather_Snow,FemaleSultry,Snow again. I should have stayed home.,Neutral,
+Weather_Snow_SU2,Weather_Snow,FemaleSultry,I hate the cold. I really do.,Neutral,flirty
+Weather_Snow_SU3,Weather_Snow,FemaleSultry,We need to find a fire. Soon.,Neutral,
+Weather_Clear_ET1,Weather_Clear,FemaleEvenToned,The weather's cleared. Good time to travel.,Neutral,
+Weather_Clear_ET2,Weather_Clear,FemaleEvenToned,Clear skies. We'll make good time now.,Neutral,
+Weather_Clear_ET3,Weather_Clear,FemaleEvenToned,Finally. I can see the road again.,Neutral,
+Weather_Clear_YE1,Weather_Clear,FemaleYoungEager,The sun is out again.,Neutral,
+Weather_Clear_YE2,Weather_Clear,FemaleYoungEager,It's a lovely day now.,Neutral,
+Weather_Clear_YE3,Weather_Clear,FemaleYoungEager,I feel better already. I love the sun.,Neutral,
+Weather_Clear_SU1,Weather_Clear,FemaleSultry,"At last, some decent weather.",Neutral,
+Weather_Clear_SU2,Weather_Clear,FemaleSultry,That's much better. I was getting tired of it.,Neutral,
+Weather_Clear_SU3,Weather_Clear,FemaleSultry,The sun suits me much better.,Neutral,
+Time_Night_ET1,Time_Night,FemaleEvenToned,It's getting dark. We should find a place to rest.,Neutral,
+Time_Night_ET2,Time_Night,FemaleEvenToned,Wolves hunt at night. Stay alert.,Neutral,
+Time_Night_ET3,Time_Night,FemaleEvenToned,Night travel is dangerous. Keep your eyes open.,Neutral,not Altmer
+Time_Night_YE1,Time_Night,FemaleYoungEager,I don't like walking around at night.,Neutral,
+Time_Night_YE2,Time_Night,FemaleYoungEager,The stars are bright tonight.,Neutral,
+Time_Night_YE3,Time_Night,FemaleYoungEager,Can we stop soon? It's late.,Neutral,
+Time_Night_SU1,Time_Night,FemaleSultry,It's late. I'd like a warm bed.,Neutral,
+Time_Night_SU2,Time_Night,FemaleSultry,The night is lovely. The wolves are not.,Neutral,
+Time_Night_SU3,Time_Night,FemaleSultry,We should find an inn before it gets darker.,Neutral,
+Time_Dawn_ET1,Time_Dawn,FemaleEvenToned,Morning. We should keep moving.,Neutral,
+Time_Dawn_ET2,Time_Dawn,FemaleEvenToned,First light. A good time to travel.,Neutral,
+Time_Dawn_ET3,Time_Dawn,FemaleEvenToned,The sun's coming up. We made it through the night.,Neutral,
+Time_Dawn_YE1,Time_Dawn,FemaleYoungEager,The sunrise is lovely this morning.,Neutral,
+Time_Dawn_YE2,Time_Dawn,FemaleYoungEager,I'm still tired. It's very early.,Neutral,
+Time_Dawn_YE3,Time_Dawn,FemaleYoungEager,A new day. I like mornings.,Neutral,
+Time_Dawn_SU1,Time_Dawn,FemaleSultry,Too early. Far too early.,Neutral,
+Time_Dawn_SU2,Time_Dawn,FemaleSultry,I'm not at my best in the morning.,Neutral,
+Time_Dawn_SU3,Time_Dawn,FemaleSultry,At least the light is nice.,Neutral,
+Survival_Cold_ET1,Survival_Cold,FemaleEvenToned,You're freezing. Put on something warmer.,Neutral,Survival Mode
+Survival_Cold_ET2,Survival_Cold,FemaleEvenToned,"We need a fire, or warmer clothes.",Neutral,Survival Mode
+Survival_Cold_ET3,Survival_Cold,FemaleEvenToned,This cold will kill you if we don't stop.,Neutral,Survival Mode
+Survival_Cold_YE1,Survival_Cold,FemaleYoungEager,You're shaking. Are you all right?,Neutral,Survival Mode
+Survival_Cold_YE2,Survival_Cold,FemaleYoungEager,You look cold. Let's find a fire.,Neutral,Survival Mode
+Survival_Cold_YE3,Survival_Cold,FemaleYoungEager,Your lips are turning blue.,Neutral,Survival Mode
+Survival_Cold_SU1,Survival_Cold,FemaleSultry,You look frozen. Find a cloak.,Neutral,Survival Mode
+Survival_Cold_SU2,Survival_Cold,FemaleSultry,We need to get you warm. Now.,Neutral,Survival Mode
+Survival_Cold_SU3,Survival_Cold,FemaleSultry,You can't fight like this. Find a fire.,Neutral,Survival Mode
+Survival_Warm_ET1,Survival_Warm,FemaleEvenToned,That's better. Warm up a little longer.,Neutral,Survival Mode
+Survival_Warm_ET2,Survival_Warm,FemaleEvenToned,Good. Get warm before we head out again.,Neutral,Survival Mode
+Survival_Warm_ET3,Survival_Warm,FemaleEvenToned,Rest by the fire. We're not in a hurry.,Neutral,Survival Mode
+Survival_Warm_YE1,Survival_Warm,FemaleYoungEager,The fire feels nice. I needed this.,Neutral,Survival Mode
+Survival_Warm_YE2,Survival_Warm,FemaleYoungEager,I could sit here all night.,Neutral,Survival Mode
+Survival_Warm_YE3,Survival_Warm,FemaleYoungEager,I can feel my fingers again.,Neutral,Survival Mode
+Survival_Warm_SU1,Survival_Warm,FemaleSultry,Much better. I was starting to worry.,Neutral,Survival Mode
+Survival_Warm_SU2,Survival_Warm,FemaleSultry,"A fire, at last. I was freezing.",Neutral,"Survival Mode, flirty"
+Survival_Warm_SU3,Survival_Warm,FemaleSultry,Let's not leave too soon.,Neutral,Survival Mode
+Survival_Hungry_ET1,Survival_Hungry,FemaleEvenToned,You need to eat something.,Neutral,Survival Mode
+Survival_Hungry_ET2,Survival_Hungry,FemaleEvenToned,When did you last eat? You look weak.,Neutral,Survival Mode
+Survival_Hungry_ET3,Survival_Hungry,FemaleEvenToned,Eat something before we go on.,Neutral,Survival Mode
+Survival_Hungry_YE1,Survival_Hungry,FemaleYoungEager,I can hear your stomach from here.,Neutral,Survival Mode
+Survival_Hungry_YE2,Survival_Hungry,FemaleYoungEager,You should eat. I'm hungry too.,Neutral,Survival Mode
+Survival_Hungry_YE3,Survival_Hungry,FemaleYoungEager,Do we have any bread left?,Neutral,Survival Mode
+Survival_Hungry_SU1,Survival_Hungry,FemaleSultry,You need a proper meal.,Neutral,Survival Mode
+Survival_Hungry_SU2,Survival_Hungry,FemaleSultry,I'd kill for a hot meal right now.,Neutral,Survival Mode
+Survival_Hungry_SU3,Survival_Hungry,FemaleSultry,Eat something. You look terrible.,Neutral,Survival Mode
+Survival_Tired_ET1,Survival_Tired,FemaleEvenToned,You need rest. Let's find a bed.,Neutral,Survival Mode
+Survival_Tired_ET2,Survival_Tired,FemaleEvenToned,You're tired. That's when mistakes happen.,Neutral,Survival Mode
+Survival_Tired_ET3,Survival_Tired,FemaleEvenToned,We should stop and sleep for a while.,Neutral,Survival Mode
+Survival_Tired_YE1,Survival_Tired,FemaleYoungEager,You look tired. You should rest.,Neutral,Survival Mode
+Survival_Tired_YE2,Survival_Tired,FemaleYoungEager,Can we please rest? I'm exhausted.,Neutral,Survival Mode
+Survival_Tired_YE3,Survival_Tired,FemaleYoungEager,You need to sleep. I could use some too.,Neutral,Survival Mode
+Survival_Tired_SU1,Survival_Tired,FemaleSultry,You need sleep. We both do.,Neutral,Survival Mode
+Survival_Tired_SU2,Survival_Tired,FemaleSultry,Find us a bed. A soft one.,Neutral,Survival Mode
+Survival_Tired_SU3,Survival_Tired,FemaleSultry,You look exhausted. Let's stop.,Neutral,Survival Mode
 City_Whiterun_ET1,City_Whiterun,FemaleEvenToned,Whiterun. We should rest while we're here.,Neutral,
-City_Whiterun_ET2,City_Whiterun,FemaleEvenToned,Mind the Gray-Manes and the Battle-Borns. That feud's older than both of us.,Neutral,
-City_Whiterun_ET3,City_Whiterun,FemaleEvenToned,"If you need steel, Warmaiden's does honest work at honest prices.",Neutral,
+City_Whiterun_ET2,City_Whiterun,FemaleEvenToned,Whiterun. The guards here are good at their job.,Neutral,
+City_Whiterun_ET3,City_Whiterun,FemaleEvenToned,The Jarl keeps a good city. Mostly.,Neutral,
 City_Whiterun_YE1,City_Whiterun,FemaleYoungEager,I hope we have time to visit the market.,Neutral,
-City_Whiterun_YE2,City_Whiterun,FemaleYoungEager,The Companions are in Jorrvaskr. I'd love to see one of them fight up close.,Happy,
-City_Whiterun_YE3,City_Whiterun,FemaleYoungEager,If a man in fine clothes asks whether you get to the Cloud District very often... just keep walking.,Happy,
+City_Whiterun_YE2,City_Whiterun,FemaleYoungEager,I love Whiterun. There's always something going on.,Neutral,
+City_Whiterun_YE3,City_Whiterun,FemaleYoungEager,I wonder if the Companions are in town.,Neutral,
 City_Whiterun_SU1,City_Whiterun,FemaleSultry,Whiterun. People here love to talk.,Neutral,
-City_Whiterun_SU2,City_Whiterun,FemaleSultry,"The Bannered Mare. If we're staying, I want the room with the window.",Happy,
-City_Whiterun_SU3,City_Whiterun,FemaleSultry,"Nazeem is still strutting about the Cloud District, I suppose. Some men never learn.",Disgust,
-City_Solitude_ET1,City_Solitude,FemaleEvenToned,"Solitude. Keep your voice down near the Thalmor, and your opinions to yourself.",Neutral,
-City_Solitude_ET2,City_Solitude,FemaleEvenToned,A whole city built on a stone arch. I still don't know how it stays up.,Surprise,
-City_Solitude_ET3,City_Solitude,FemaleEvenToned,"Solitude has the finest shops in Skyrim, and the prices to match.",Neutral,
-City_Solitude_YE1,City_Solitude,FemaleYoungEager,Banners on every tower! Solitude really is the grandest city in Skyrim.,Surprise,
-City_Solitude_YE2,City_Solitude,FemaleYoungEager,Radiant Raiment has the finest dresses in Skyrim. I'm only going to look.,Happy,
-City_Solitude_YE3,City_Solitude,FemaleYoungEager,"Jarl Elisif hardly leaves the palace, they say. It must be lonely.",Sad,
-City_Solitude_SU1,City_Solitude,FemaleSultry,Solitude. Where everyone dresses well and trusts no one. My kind of city.,Happy,
-City_Solitude_SU2,City_Solitude,FemaleSultry,"If we have time, I'd like to visit Radiant Raiment. I have needs.",Happy,
-City_Solitude_SU3,City_Solitude,FemaleSultry,The East Empire docks smell of fish and money. Mostly money.,Neutral,
-City_Windhelm_ET1,City_Windhelm,FemaleEvenToned,Windhelm. Keep to the main streets after dark.,Fear,
-City_Windhelm_ET2,City_Windhelm,FemaleEvenToned,"The Gray Quarter's where the Dunmer live. Not by choice, from what I hear.",Sad,
-City_Windhelm_ET3,City_Windhelm,FemaleEvenToned,"The Palace of the Kings. Ysgramor's own hall, they say.",Neutral,
-City_Windhelm_YE1,City_Windhelm,FemaleYoungEager,Windhelm's dark and cold. I don't think the sun ever reaches these streets.,Sad,
-City_Windhelm_YE2,City_Windhelm,FemaleYoungEager,The way people here treat the Dunmer makes me angry. They haven't done anything.,Anger,
-City_Windhelm_YE3,City_Windhelm,FemaleYoungEager,I heard there's a murderer loose in Windhelm. Don't wander off without me.,Fear,
-City_Windhelm_SU1,City_Windhelm,FemaleSultry,Windhelm. Cold streets and colder hearts. Let's not stay long.,Disgust,
-City_Windhelm_SU2,City_Windhelm,FemaleSultry,Candlehearth Hall has a good fire and better mead. Let's start there.,Happy,
-City_Windhelm_SU3,City_Windhelm,FemaleSultry,They treat the Dunmer like dirt here. I've seen nobles treat their dogs better.,Anger,
-City_Riften_ET1,City_Riften,FemaleEvenToned,Riften. Watch the canals at night. Bodies turn up there more often than they should.,Fear,
-City_Riften_ET2,City_Riften,FemaleEvenToned,"The Black-Briars run this city. Everyone knows it, and nobody says it.",Neutral,
-City_Riften_ET3,City_Riften,FemaleEvenToned,The Bee and Barb is the better inn. Trust me on that.,Neutral,
-City_Riften_YE1,City_Riften,FemaleYoungEager,Everything here smells like fish and wet wood. Ugh.,Disgust,
-City_Riften_YE2,City_Riften,FemaleYoungEager,Those people by the canal are staring at us. I'm sure of it.,Fear,
-City_Riften_YE3,City_Riften,FemaleYoungEager,I heard there's an orphanage here. I hope the children are treated well.,Sad,
-City_Riften_SU1,City_Riften,FemaleSultry,"If you hear footsteps behind you in Riften, it's a thief. Or a guard. Same thing here.",Disgust,
-City_Riften_SU2,City_Riften,FemaleSultry,The Ragged Flagon is somewhere under our feet. I hear the drinks are terrible and the company worse.,Neutral,
-City_Riften_SU3,City_Riften,FemaleSultry,I do love a city with secrets. Riften has more than most.,Happy,
-City_Markarth_ET1,City_Markarth,FemaleEvenToned,"Markarth. People get stabbed in the market here, and the guards look the other way.",Fear,
-City_Markarth_ET2,City_Markarth,FemaleEvenToned,Don't ask about the Forsworn here. People who do tend to end up in Cidhna Mine.,Fear,
-City_Markarth_ET3,City_Markarth,FemaleEvenToned,Everything here echoes. Even whispers. Keep that in mind.,Neutral,
-City_Markarth_YE1,City_Markarth,FemaleYoungEager,Everything is carved out of the rock! Even the houses!,Surprise,
-City_Markarth_YE2,City_Markarth,FemaleYoungEager,The Silver-Bloods own everything here. Even the mine where they send prisoners.,Puzzled,
-City_Markarth_YE3,City_Markarth,FemaleYoungEager,Waterfalls everywhere. You can hear them from every street.,Happy,
-City_Markarth_SU1,City_Markarth,FemaleSultry,"Markarth. Gorgeous stonework, and the most crooked guards in Skyrim.",Disgust,
-City_Markarth_SU2,City_Markarth,FemaleSultry,Don't buy anything in the market without checking it first. Or checking over your shoulder.,Neutral,
-City_Markarth_SU3,City_Markarth,FemaleSultry,"Understone Keep. Dwemer halls, Nord nobles, and enough silver to drown in.",Happy,
+City_Whiterun_SU2,City_Whiterun,FemaleSultry,"Whiterun. Good for trade, not much else.",Neutral,
+City_Whiterun_SU3,City_Whiterun,FemaleSultry,"The Bannered Mare has decent mead, at least.",Neutral,
+City_Solitude_ET1,City_Solitude,FemaleEvenToned,Solitude. The seat of the Empire in Skyrim.,Neutral,
+City_Solitude_ET2,City_Solitude,FemaleEvenToned,Keep your weapons sheathed here. The guards are strict.,Neutral,
+City_Solitude_ET3,City_Solitude,FemaleEvenToned,The Blue Palace is up on the hill.,Neutral,
+City_Solitude_YE1,City_Solitude,FemaleYoungEager,Solitude is lovely. I could live here.,Neutral,
+City_Solitude_YE2,City_Solitude,FemaleYoungEager,I want to visit the Bards College.,Neutral,
+City_Solitude_YE3,City_Solitude,FemaleYoungEager,There are ships in the harbor from all over.,Neutral,
+City_Solitude_SU1,City_Solitude,FemaleSultry,"Solitude. Finally, a proper city.",Neutral,
+City_Solitude_SU2,City_Solitude,FemaleSultry,The finest clothes in Skyrim are sold here.,Neutral,
+City_Solitude_SU3,City_Solitude,FemaleSultry,I could spend all day at Radiant Raiment.,Neutral,
+City_Windhelm_ET1,City_Windhelm,FemaleEvenToned,Windhelm. Ulfric's city. Mind your tongue.,Neutral,
+City_Windhelm_ET2,City_Windhelm,FemaleEvenToned,The streets are cold here. The people too.,Neutral,
+City_Windhelm_ET3,City_Windhelm,FemaleEvenToned,The Palace of the Kings is old. Very old.,Neutral,
+City_Windhelm_YE1,City_Windhelm,FemaleYoungEager,Windhelm is old. You can feel it in the stone.,Neutral,
+City_Windhelm_YE2,City_Windhelm,FemaleYoungEager,The Dunmer here have a hard life.,Neutral,
+City_Windhelm_YE3,City_Windhelm,FemaleYoungEager,I've heard a lot of stories about Ulfric.,Neutral,
+City_Windhelm_SU1,City_Windhelm,FemaleSultry,Windhelm. Old stone and older grudges.,Neutral,
+City_Windhelm_SU2,City_Windhelm,FemaleSultry,It's freezing here. How does anyone live like this?,Neutral,
+City_Windhelm_SU3,City_Windhelm,FemaleSultry,The Nords here don't like outsiders. Not one bit.,Neutral,
+City_Riften_ET1,City_Riften,FemaleEvenToned,Riften. Keep your hand on your coin.,Neutral,
+City_Riften_ET2,City_Riften,FemaleEvenToned,The guards here can be bought. Remember that.,Neutral,
+City_Riften_ET3,City_Riften,FemaleEvenToned,The Thieves Guild runs this city in all but name.,Neutral,
+City_Riften_YE1,City_Riften,FemaleYoungEager,Riften isn't all bad. The lake is nice.,Neutral,
+City_Riften_YE2,City_Riften,FemaleYoungEager,I've heard the Black-Briars own half of Riften.,Neutral,
+City_Riften_YE3,City_Riften,FemaleYoungEager,The canals here smell awful.,Neutral,
+City_Riften_SU1,City_Riften,FemaleSultry,Riften. My kind of city.,Neutral,
+City_Riften_SU2,City_Riften,FemaleSultry,Everyone here has a secret. Some even keep them.,Neutral,
+City_Riften_SU3,City_Riften,FemaleSultry,Be careful who you talk to in Riften.,Neutral,
+City_Markarth_ET1,City_Markarth,FemaleEvenToned,"Markarth. Built by the Dwemer, held by the Nords.",Neutral,
+City_Markarth_ET2,City_Markarth,FemaleEvenToned,Something isn't right in this city. Be careful.,Neutral,
+City_Markarth_ET3,City_Markarth,FemaleEvenToned,The Silver-Bloods run Markarth. Everyone knows it.,Neutral,
+City_Markarth_YE1,City_Markarth,FemaleYoungEager,The whole city is made of stone.,Neutral,
+City_Markarth_YE2,City_Markarth,FemaleYoungEager,I can hear water running everywhere.,Neutral,
+City_Markarth_YE3,City_Markarth,FemaleYoungEager,I don't like the way people stare at us here.,Neutral,
+City_Markarth_SU1,City_Markarth,FemaleSultry,"Markarth. Silver, stone, and secrets.",Neutral,
+City_Markarth_SU2,City_Markarth,FemaleSultry,Lovely city. I wouldn't trust anyone in it.,Neutral,
+City_Markarth_SU3,City_Markarth,FemaleSultry,The Silver-Bloods know how to live well.,Neutral,
 Town_Riverwood_ET1,Town_Riverwood,FemaleEvenToned,Riverwood. We could stop at the inn for a while.,Neutral,
-Town_Riverwood_ET2,Town_Riverwood,FemaleEvenToned,The Sleeping Giant is the only inn in town. The mead's decent.,Neutral,
-Town_Riverwood_ET3,Town_Riverwood,FemaleEvenToned,Bleak Falls Barrow sits right above this village. I wouldn't sleep easy.,Fear,
+Town_Riverwood_ET2,Town_Riverwood,FemaleEvenToned,The Sleeping Giant Inn is just up the road.,Neutral,
+Town_Riverwood_ET3,Town_Riverwood,FemaleEvenToned,"Alvor's forge is here, if you need repairs.",Neutral,
 Town_Riverwood_YE1,Town_Riverwood,FemaleYoungEager,Riverwood's nice. It's so peaceful here.,Neutral,
-Town_Riverwood_YE2,Town_Riverwood,FemaleYoungEager,Listen to the river and the mill. I love that sound.,Happy,
-Town_Riverwood_YE3,Town_Riverwood,FemaleYoungEager,Two men here have been fighting over the same woman for ages. She should pick neither.,Happy,
+Town_Riverwood_YE2,Town_Riverwood,FemaleYoungEager,I wish I lived somewhere like this.,Neutral,
+Town_Riverwood_YE3,Town_Riverwood,FemaleYoungEager,The river here is clear and cold.,Neutral,
 Town_Riverwood_SU1,Town_Riverwood,FemaleSultry,A quiet little village. It wouldn't suit me.,Neutral,
-Town_Riverwood_SU2,Town_Riverwood,FemaleSultry,"Two men in this village are fighting over the same woman. Flattering, I suppose.",Neutral,
-Town_Riverwood_SU3,Town_Riverwood,FemaleSultry,Pretty enough for an afternoon. I wouldn't want to stay a week.,Neutral,
-Town_Rorikstead_ET1,Town_Rorikstead,FemaleEvenToned,Rorikstead. Good farmland. Nothing ever seems to go wrong here.,Puzzled,
-Town_Rorikstead_ET2,Town_Rorikstead,FemaleEvenToned,"The Frostfruit Inn is warm, if we need a rest.",Neutral,
-Town_Rorikstead_ET3,Town_Rorikstead,FemaleEvenToned,"They say Rorik founded this place after a vision. Whatever he saw, it worked.",Neutral,
-Town_Rorikstead_YE1,Town_Rorikstead,FemaleYoungEager,The crops here are green as summer. Nobody else in Skyrim grows like this.,Surprise,
-Town_Rorikstead_YE2,Town_Rorikstead,FemaleYoungEager,Everyone seems happy here. I could stay a day or two.,Happy,
-Town_Rorikstead_YE3,Town_Rorikstead,FemaleYoungEager,The innkeeper's son wants to be an adventurer. Just like you!,Happy,
-Town_Rorikstead_SU1,Town_Rorikstead,FemaleSultry,"Rorikstead. Cabbages, cows, and contentment. How dull.",Disgust,
-Town_Rorikstead_SU2,Town_Rorikstead,FemaleSultry,"A village where nothing ever goes wrong. Suspicious, isn't it?",Puzzled,
-Town_Rorikstead_SU3,Town_Rorikstead,FemaleSultry,The innkeeper's son wants to be an adventurer. Somebody should warn him.,Neutral,
-Town_Ivarstead_ET1,Town_Ivarstead,FemaleEvenToned,Ivarstead. The steps to High Hrothgar start here. Seven thousand of them.,Neutral,
-Town_Ivarstead_ET2,Town_Ivarstead,FemaleEvenToned,Pilgrims pass through here on their way up the mountain. Not all of them come back down.,Sad,
-Town_Ivarstead_ET3,Town_Ivarstead,FemaleEvenToned,Quiet place. Folk here keep their heads down.,Neutral,
-Town_Ivarstead_YE1,Town_Ivarstead,FemaleYoungEager,People climb all seven thousand steps from here? I'd need a week!,Surprise,
-Town_Ivarstead_YE2,Town_Ivarstead,FemaleYoungEager,People say Shroud Hearth Barrow is haunted. I'm happy to take their word for it.,Fear,
-Town_Ivarstead_YE3,Town_Ivarstead,FemaleYoungEager,The river's clear as glass here. You can see the fish!,Happy,
-Town_Ivarstead_SU1,Town_Ivarstead,FemaleSultry,Ivarstead. A village whose finest feature is the road out of it.,Disgust,
-Town_Ivarstead_SU2,Town_Ivarstead,FemaleSultry,Seven thousand steps up the mountain. Please tell me we're not climbing them.,Fear,
-Town_Ivarstead_SU3,Town_Ivarstead,FemaleSultry,"Quiet, pretty, and utterly forgettable. Like most villages.",Neutral,
-Town_DragonBridge_ET1,Town_DragonBridge,FemaleEvenToned,"Dragon Bridge. That bridge is older than the Empire, they say.",Neutral,
-Town_DragonBridge_ET2,Town_DragonBridge,FemaleEvenToned,The Penitus Oculatus keep an outpost near here. Mind what you say.,Fear,
-Town_DragonBridge_ET3,Town_DragonBridge,FemaleEvenToned,"The lumber mill keeps this town alive. Hard work, but honest.",Neutral,
-Town_DragonBridge_YE1,Town_DragonBridge,FemaleYoungEager,That dragon's head on the bridge is enormous!,Surprise,
-Town_DragonBridge_YE2,Town_DragonBridge,FemaleYoungEager,Maybe dragons really did land on that bridge once. It's big enough.,Puzzled,
-Town_DragonBridge_YE3,Town_DragonBridge,FemaleYoungEager,I've heard the Four Shields has the best stew in Haafingar.,Happy,
-Town_DragonBridge_SU1,Town_DragonBridge,FemaleSultry,"A bridge with a dragon's head on it. Subtle, isn't it?",Neutral,
-Town_DragonBridge_SU2,Town_DragonBridge,FemaleSultry,"Imperial agents, lumberjacks, and one inn. The excitement is overwhelming.",Disgust,
-Town_DragonBridge_SU3,Town_DragonBridge,FemaleSultry,I'd love to know who carved that dragon. And why they thought it was a good idea.,Puzzled,
-Special_HighHrothgar_ET1,Special_HighHrothgar,FemaleEvenToned,High Hrothgar. The Greybeards live here. Speak softly.,Neutral,
-Special_HighHrothgar_ET2,Special_HighHrothgar,FemaleEvenToned,We're closer to the sky than any Nord has a right to be.,Surprise,
-Special_HighHrothgar_ET3,Special_HighHrothgar,FemaleEvenToned,Mind the wind up here. One wrong step and you'll reach Ivarstead faster than you'd like.,Fear,
-Special_HighHrothgar_YE1,Special_HighHrothgar,FemaleYoungEager,We're above the clouds! I can see half of Skyrim from here!,Surprise,
-Special_HighHrothgar_YE2,Special_HighHrothgar,FemaleYoungEager,"Do the Greybeards ever talk? Normally, I mean? Without shaking the mountain?",Puzzled,
-Special_HighHrothgar_YE3,Special_HighHrothgar,FemaleYoungEager,It's quiet up here. I'm afraid to breathe too loudly.,Fear,
-Special_HighHrothgar_SU1,Special_HighHrothgar,FemaleSultry,Old men in grey robes who never speak. Charming hosts.,Disgust,
-Special_HighHrothgar_SU2,Special_HighHrothgar,FemaleSultry,"All those steps, and not a single tavern along the way.",Sad,
-Special_HighHrothgar_SU3,Special_HighHrothgar,FemaleSultry,I'll admit it. The view is worth the climb. Almost.,Happy,
-Special_Blackreach_ET1,Special_Blackreach,FemaleEvenToned,"A whole city, buried under the earth. I'd never have believed it.",Surprise,
-Special_Blackreach_ET2,Special_Blackreach,FemaleEvenToned,Those glowing mushrooms are bigger than trees. Don't touch them.,Fear,
-Special_Blackreach_ET3,Special_Blackreach,FemaleEvenToned,Falmer and Dwemer machines both. Keep quiet and keep moving.,Neutral,
-Special_Blackreach_YE1,Special_Blackreach,FemaleYoungEager,There's a sky down here! Lights everywhere!,Surprise,
-Special_Blackreach_YE2,Special_Blackreach,FemaleYoungEager,"A whole world under Skyrim, and nobody up there knows about it.",Surprise,
-Special_Blackreach_YE3,Special_Blackreach,FemaleYoungEager,It's lovely. And terrifying. Mostly terrifying.,Fear,
-Special_Blackreach_SU1,Special_Blackreach,FemaleSultry,"An entire city under the earth, glowing like a jewel box. I'm impressed.",Happy,
-Special_Blackreach_SU2,Special_Blackreach,FemaleSultry,"If I'd known this was down here, I'd have worn something nicer.",Happy,
-Special_Blackreach_SU3,Special_Blackreach,FemaleSultry,"All this beauty, and every bit of it trying to kill us.",Disgust,
-Special_College_ET1,Special_College,FemaleEvenToned,The College. Mages from all over Tamriel come here to study.,Neutral,
-Special_College_ET2,Special_College,FemaleEvenToned,That bridge doesn't look safe. Walk in the middle.,Fear,
-Special_College_ET3,Special_College,FemaleEvenToned,"If you see anyone casting fireballs indoors, we're leaving.",Neutral,
-Special_College_YE1,Special_College,FemaleYoungEager,The College of Winterhold! I never thought I'd actually be inside!,Happy,
-Special_College_YE2,Special_College,FemaleYoungEager,Shelves and shelves of books! I wonder if they lend any out.,Happy,
-Special_College_YE3,Special_College,FemaleYoungEager,That mage is floating. Actually floating!,Surprise,
-Special_College_SU1,Special_College,FemaleSultry,"Robes, books, and arrogance. The College hasn't changed.",Disgust,
-Special_College_SU2,Special_College,FemaleSultry,Mages are much more interesting when they're not lecturing.,Neutral,
-Special_College_SU3,Special_College,FemaleSultry,I wonder what secrets they keep in the Arcanaeum. Besides dust.,Puzzled,
-Special_SkyHaven_ET1,Special_SkyHaven,FemaleEvenToned,Sky Haven Temple. The Blades built this place for the Dragonborn.,Surprise,
-Special_SkyHaven_ET2,Special_SkyHaven,FemaleEvenToned,"Akaviri stonework. Old, and built to last.",Neutral,
-Special_SkyHaven_ET3,Special_SkyHaven,FemaleEvenToned,Whoever carved these walls knew dragons better than anyone alive.,Neutral,
-Special_SkyHaven_YE1,Special_SkyHaven,FemaleYoungEager,A hidden temple inside a mountain! Just like in the old stories!,Happy,
-Special_SkyHaven_YE2,Special_SkyHaven,FemaleYoungEager,Those carvings show someone fighting a dragon. I wonder who.,Puzzled,
-Special_SkyHaven_YE3,Special_SkyHaven,FemaleYoungEager,"Now that the dragons are back, maybe the Blades will be too.",Puzzled,
-Special_SkyHaven_SU1,Special_SkyHaven,FemaleSultry,"A secret fortress, ancient warriors, and a prophecy. You do know how to show a girl a good time.",Happy,
-Special_SkyHaven_SU2,Special_SkyHaven,FemaleSultry,"Blades, dragons, prophecies. I prefer my legends with fewer stairs.",Neutral,
-Special_SkyHaven_SU3,Special_SkyHaven,FemaleSultry,"If the Blades were so clever, why are there so few of them left?",Disgust,
-Special_Azura_ET1,Special_Azura,FemaleEvenToned,Azura's shrine. Dunmer pilgrims come all this way to pray here.,Neutral,
-Special_Azura_ET2,Special_Azura,FemaleEvenToned,Azura rules dusk and dawn. Fitting that her shrine watches both.,Neutral,
-Special_Azura_ET3,Special_Azura,FemaleEvenToned,I don't trust Daedra. Even the kind ones want something.,Disgust,
-Special_Azura_YE1,Special_Azura,FemaleYoungEager,That statue is enormous! It must have taken a hundred years to carve.,Surprise,
-Special_Azura_YE2,Special_Azura,FemaleYoungEager,Azura's supposed to be one of the kinder Daedra. Supposed to be.,Puzzled,
-Special_Azura_YE3,Special_Azura,FemaleYoungEager,It's freezing up here. Azura must really like the view.,Neutral,
-Special_Azura_SU1,Special_Azura,FemaleSultry,Azura. Goddess of dusk and dawn. She has excellent taste in hours.,Happy,
-Special_Azura_SU2,Special_Azura,FemaleSultry,The Dunmer adore her. I suppose every people needs someone to blame for their fate.,Neutral,not Dunmer
-Special_Azura_SU3,Special_Azura,FemaleSultry,A Daedric Prince with a statue this lovely. I'm almost tempted to pray.,Happy,
-Special_Boethiah_ET1,Special_Boethiah,FemaleEvenToned,Boethiah's shrine. Her cultists aren't known for mercy.,Fear,
-Special_Boethiah_ET2,Special_Boethiah,FemaleEvenToned,Watch the cultists. Boethiah's followers kill each other to win her favor.,Fear,
-Special_Boethiah_ET3,Special_Boethiah,FemaleEvenToned,I've heard of this place. Nothing good ever comes from Boethiah.,Disgust,
-Special_Boethiah_YE1,Special_Boethiah,FemaleYoungEager,Those people keep staring at us. I don't like this place.,Fear,
-Special_Boethiah_YE2,Special_Boethiah,FemaleYoungEager,Boethiah is the Prince of betrayal. I'll never understand who'd worship that.,Disgust,
-Special_Boethiah_YE3,Special_Boethiah,FemaleYoungEager,Can we go now? Please? This place makes my skin crawl.,Fear,
-Special_Boethiah_SU1,Special_Boethiah,FemaleSultry,"Boethiah. Treachery as worship. Honest, at least.",Neutral,
-Special_Boethiah_SU2,Special_Boethiah,FemaleSultry,"If anyone here offers me a drink, I'm not taking it.",Fear,
-Special_Boethiah_SU3,Special_Boethiah,FemaleSultry,Her followers fight to the death for her attention. Some men do that for less.,Neutral,
-Special_Meridia_ET1,Special_Meridia,FemaleEvenToned,Meridia's statue. They say she hates the undead above all else.,Neutral,
-Special_Meridia_ET2,Special_Meridia,FemaleEvenToned,"This light gives me chills. It's bright, but it isn't kind.",Fear,
-Special_Meridia_ET3,Special_Meridia,FemaleEvenToned,"If Meridia wants something done, we'd best do it quickly.",Neutral,
-Special_Meridia_YE1,Special_Meridia,FemaleYoungEager,The light! It's blinding! That has to be her.,Surprise,
-Special_Meridia_YE2,Special_Meridia,FemaleYoungEager,A Daedric Prince who hates necromancers. Maybe she isn't all bad.,Puzzled,
-Special_Meridia_YE3,Special_Meridia,FemaleYoungEager,I keep feeling like someone's watching us from the sky.,Fear,
-Special_Meridia_SU1,Special_Meridia,FemaleSultry,Meridia. A Prince who glows. Some of us have to work at it.,Happy,
-Special_Meridia_SU2,Special_Meridia,FemaleSultry,Light everywhere. I doubt she lets anyone sleep.,Neutral,
-Special_Meridia_SU3,Special_Meridia,FemaleSultry,Every god thinks she's the only one who's right. Meridia just shines brighter about it.,Neutral,
-Special_Labyrinthian_ET1,Special_Labyrinthian,FemaleEvenToned,"Labyrinthian. Bromjunaar, in the old days. A city of dragon priests.",Neutral,
-Special_Labyrinthian_ET2,Special_Labyrinthian,FemaleEvenToned,This place feels wrong. Like something's still waiting here.,Fear,
-Special_Labyrinthian_ET3,Special_Labyrinthian,FemaleEvenToned,The size of these ruins. Whatever ruled here was powerful.,Surprise,
-Special_Labyrinthian_YE1,Special_Labyrinthian,FemaleYoungEager,These ruins go on forever! This must have been a huge city.,Surprise,
-Special_Labyrinthian_YE2,Special_Labyrinthian,FemaleYoungEager,It's too quiet. Ruins are never this quiet.,Fear,
-Special_Labyrinthian_YE3,Special_Labyrinthian,FemaleYoungEager,I heard the College sends students here. Students who never come back.,Fear,
-Special_Labyrinthian_SU1,Special_Labyrinthian,FemaleSultry,Labyrinthian. Even the name sounds like a bad idea.,Disgust,
-Special_Labyrinthian_SU2,Special_Labyrinthian,FemaleSultry,"Ancient stone, dead kings, and fog. You really do pick the romantic spots.",Neutral,
-Special_Labyrinthian_SU3,Special_Labyrinthian,FemaleSultry,"If this place is a maze, I hope you know the way out.",Fear,
-Daedric_AzuraStar_ET1,Daedric_AzuraStar,FemaleEvenToned,"Azura's Star, cleansed. A soul gem that never breaks. That's a useful thing to carry.",Neutral,DA01 stage 100 done (Star returned to Azura)
-Daedric_AzuraStar_ET2,Daedric_AzuraStar,FemaleEvenToned,You gave it back to Azura's priestess instead of the elf. Good. I trust her more.,Happy,DA01 stage 100 done (Star returned to Azura)
-Daedric_AzuraStar_YE1,Daedric_AzuraStar,FemaleYoungEager,A soul gem you can use forever! The enchanters in Whiterun would weep if they saw it.,Happy,DA01 stage 100 done (Star returned to Azura)
-Daedric_AzuraStar_YE2,Daedric_AzuraStar,FemaleYoungEager,You fought a man inside a soul gem. I'm never going to understand magic.,Surprise,DA01 stage 100 done (Star returned to Azura)
-Daedric_AzuraStar_SU1,Daedric_AzuraStar,FemaleSultry,A soul gem that never cracks. Azura does give lovely gifts.,Happy,DA01 stage 100 done (Star returned to Azura)
-Daedric_AzuraStar_SU2,Daedric_AzuraStar,FemaleSultry,"Dusk, dawn, and an endless soul gem. I'm starting to like this Azura.",Neutral,DA01 stage 100 done (Star returned to Azura)
-Daedric_BlackStar_ET1,Daedric_BlackStar,FemaleEvenToned,The Black Star holds the souls of people. I'd rather not think about whose.,Disgust,DA01 stage 110 done (Black Star via Nelacar)
-Daedric_BlackStar_ET2,Daedric_BlackStar,FemaleEvenToned,You chose the elf's way over Azura's. I hope you don't come to regret it.,Neutral,DA01 stage 110 done (Black Star via Nelacar)
-Daedric_BlackStar_YE1,Daedric_BlackStar,FemaleYoungEager,That star traps people's souls. Real people. Please be careful who you use it on.,Fear,DA01 stage 110 done (Black Star via Nelacar)
-Daedric_BlackStar_YE2,Daedric_BlackStar,FemaleYoungEager,Azura must be furious. You took her star and made it black.,Fear,DA01 stage 110 done (Black Star via Nelacar)
-Daedric_BlackStar_SU1,Daedric_BlackStar,FemaleSultry,"A black soul gem that never breaks. Practical. Slightly horrifying, but practical.",Neutral,DA01 stage 110 done (Black Star via Nelacar)
-Daedric_BlackStar_SU2,Daedric_BlackStar,FemaleSultry,You turned a goddess's star into a cage for souls. I'm almost impressed.,Happy,DA01 stage 110 done (Black Star via Nelacar)
-Daedric_Boethiah_ET1,Daedric_Boethiah,FemaleEvenToned,Someone trusted you enough to follow you up that mountain. I won't forget that.,Anger,DA02 stage 40 done (follower sacrificed at the Pillar)
-Daedric_Boethiah_ET2,Daedric_Boethiah,FemaleEvenToned,You serve Boethiah now. I'll be watching my back.,Fear,DA02 stage 40 done (follower sacrificed at the Pillar)
-Daedric_Boethiah_YE1,Daedric_Boethiah,FemaleYoungEager,"You killed them. They followed you, and you killed them. For armor.",Anger,DA02 stage 40 done (follower sacrificed at the Pillar)
-Daedric_Boethiah_YE2,Daedric_Boethiah,FemaleYoungEager,Promise me you won't ever take me to that shrine. Promise me.,Fear,DA02 stage 40 done (follower sacrificed at the Pillar)
-Daedric_Boethiah_SU1,Daedric_Boethiah,FemaleSultry,Boethiah's champion. I'll keep well away from any pillar you point at.,Fear,DA02 stage 40 done (follower sacrificed at the Pillar)
-Daedric_Boethiah_SU2,Daedric_Boethiah,FemaleSultry,"Betrayal for a suit of armor. Well, at least it's very good armor.",Neutral,DA02 stage 40 done (follower sacrificed at the Pillar)
-Daedric_ClavicusMasque_ET1,Daedric_ClavicusMasque,FemaleEvenToned,"You kept your word to the dog. I respect that, even if his master is a Daedra.",Happy,"DA03 stage 200 done (Barbas reunited, Masque)"
-Daedric_ClavicusMasque_ET2,Daedric_ClavicusMasque,FemaleEvenToned,"The Masque of Clavicus Vile. Merchants will give you a better price, at least.",Neutral,"DA03 stage 200 done (Barbas reunited, Masque)"
-Daedric_ClavicusMasque_YE1,Daedric_ClavicusMasque,FemaleYoungEager,You saved Barbas! He was the nicest dog I've ever met. And he talked!,Happy,"DA03 stage 200 done (Barbas reunited, Masque)"
-Daedric_ClavicusMasque_YE2,Daedric_ClavicusMasque,FemaleYoungEager,That mask makes people like you more. I'm not sure I want to be around when you wear it.,Puzzled,"DA03 stage 200 done (Barbas reunited, Masque)"
-Daedric_ClavicusMasque_SU1,Daedric_ClavicusMasque,FemaleSultry,A mask that makes people agreeable. I could have done a great deal with that.,Happy,"DA03 stage 200 done (Barbas reunited, Masque)"
-Daedric_ClavicusMasque_SU2,Daedric_ClavicusMasque,FemaleSultry,"Clavicus Vile gets his dog back and you get his mask. Everyone wins, for once.",Neutral,"DA03 stage 200 done (Barbas reunited, Masque)"
-Daedric_ClavicusAxe_ET1,Daedric_ClavicusAxe,FemaleEvenToned,You killed the dog. He was loyal to you the whole way. That sits badly with me.,Sad,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
-Daedric_ClavicusAxe_ET2,Daedric_ClavicusAxe,FemaleEvenToned,The Rueful Axe. Fitting name. I hope you feel some of it.,Anger,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
-Daedric_ClavicusAxe_YE1,Daedric_ClavicusAxe,FemaleYoungEager,You killed Barbas. He trusted you! He was a good dog!,Anger,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
-Daedric_ClavicusAxe_YE2,Daedric_ClavicusAxe,FemaleYoungEager,I don't want to see that axe. Please put it away.,Sad,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
-Daedric_ClavicusAxe_SU1,Daedric_ClavicusAxe,FemaleSultry,You chose the axe over the dog. Clavicus must be pleased. Barbas less so.,Neutral,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
-Daedric_ClavicusAxe_SU2,Daedric_ClavicusAxe,FemaleSultry,"I've known men who'd sell their friends for less than an axe. Not many, though.",Disgust,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
-Daedric_HermaeusMora_ET1,Daedric_HermaeusMora,FemaleEvenToned,Septimus is gone and you have that book. Hermaeus Mora always gets his price.,Fear,DA04 stage 100 done (Oghma Infinium)
-Daedric_HermaeusMora_ET2,Daedric_HermaeusMora,FemaleEvenToned,I don't like that book. It watches you when you read it.,Fear,DA04 stage 100 done (Oghma Infinium)
-Daedric_HermaeusMora_YE1,Daedric_HermaeusMora,FemaleYoungEager,"A book that teaches you anything? I'd read it, if it didn't have eyes.",Puzzled,DA04 stage 100 done (Oghma Infinium)
-Daedric_HermaeusMora_YE2,Daedric_HermaeusMora,FemaleYoungEager,That poor old man spent his whole life on that box. And for what?,Sad,DA04 stage 100 done (Oghma Infinium)
-Daedric_HermaeusMora_SU1,Daedric_HermaeusMora,FemaleSultry,"Forbidden knowledge, bound in skin. The Prince of secrets does have flair.",Happy,DA04 stage 100 done (Oghma Infinium)
-Daedric_HermaeusMora_SU2,Daedric_HermaeusMora,FemaleSultry,Read it if you must. Just don't tell me what's in it.,Fear,DA04 stage 100 done (Oghma Infinium)
-Daedric_HircineHide_ET1,Daedric_HircineHide,FemaleEvenToned,Sinding wanted to be left alone. Hircine wanted him dead. You chose the Prince.,Neutral,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
-Daedric_HircineHide_ET2,Daedric_HircineHide,FemaleEvenToned,The hide will turn spells aside. Hard to argue with that.,Neutral,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
-Daedric_HircineHide_YE1,Daedric_HircineHide,FemaleYoungEager,"He was a werewolf, but he was sorry. He was really sorry.",Sad,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
-Daedric_HircineHide_YE2,Daedric_HircineHide,FemaleYoungEager,Wearing the skin of someone you killed. I'd never sleep again.,Disgust,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
-Daedric_HircineHide_SU1,Daedric_HircineHide,FemaleSultry,"The Huntsman's favorite prey, and you skinned him. Hircine must adore you.",Happy,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
-Daedric_HircineHide_SU2,Daedric_HircineHide,FemaleSultry,I'll say this: that hide suits you better than it suited him.,Happy,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
-Daedric_HircineRing_ET1,Daedric_HircineRing,FemaleEvenToned,You stood with Sinding against the hunters. That took more courage than killing him.,Happy,DA05 stage 105 done (sided with Sinding)
-Daedric_HircineRing_ET2,Daedric_HircineRing,FemaleEvenToned,Hircine won't forget that you crossed him. Keep your eyes on the treeline.,Fear,DA05 stage 105 done (sided with Sinding)
-Daedric_HircineRing_YE1,Daedric_HircineRing,FemaleYoungEager,You helped Sinding! I knew you'd do the right thing.,Happy,DA05 stage 105 done (sided with Sinding)
-Daedric_HircineRing_YE2,Daedric_HircineRing,FemaleYoungEager,"All those hunters, dead. I hope Sinding finds somewhere safe to live.",Sad,DA05 stage 105 done (sided with Sinding)
-Daedric_HircineRing_SU1,Daedric_HircineRing,FemaleSultry,You turned the hunt around on the hunters. Delicious.,Happy,DA05 stage 105 done (sided with Sinding)
-Daedric_HircineRing_SU2,Daedric_HircineRing,FemaleSultry,"Defying a Daedric Prince for a werewolf. You do like trouble, don't you?",Puzzled,DA05 stage 105 done (sided with Sinding)
-Daedric_Malacath_ET1,Daedric_Malacath,FemaleEvenToned,Malacath's hammer. The Orcs will speak of you in Largashbur for years.,Happy,DA06 stage 200 done (Volendrung)
-Daedric_Malacath_ET2,Daedric_Malacath,FemaleEvenToned,Yamarz was a coward. The tribe is better off with someone else leading.,Neutral,DA06 stage 200 done (Volendrung)
-Daedric_Malacath_YE1,Daedric_Malacath,FemaleYoungEager,That hammer is bigger than me! How do you even lift it?,Surprise,DA06 stage 200 done (Volendrung)
-Daedric_Malacath_YE2,Daedric_Malacath,FemaleYoungEager,The Orcs don't have to starve behind their walls anymore. That's a good day's work.,Happy,DA06 stage 200 done (Volendrung)
-Daedric_Malacath_SU1,Daedric_Malacath,FemaleSultry,"Volendrung. Heavy, ugly, and terribly effective. Like most Orc things.",Neutral,DA06 stage 200 done (Volendrung)
-Daedric_Malacath_SU2,Daedric_Malacath,FemaleSultry,You fought a giant for a god of outcasts. I suppose we're all outcasts here.,Neutral,DA06 stage 200 done (Volendrung)
-Daedric_RazorKilled_ET1,Daedric_RazorKilled,FemaleEvenToned,You killed Silus for Mehrunes Dagon. The Prince of Destruction has a long memory.,Fear,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
-Daedric_RazorKilled_ET2,Daedric_RazorKilled,FemaleEvenToned,"That dagger kills in one stroke, they say. Keep it sheathed around me.",Fear,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
-Daedric_RazorKilled_YE1,Daedric_RazorKilled,FemaleYoungEager,"Silus was strange, but he paid you! And you killed him anyway.",Anger,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
-Daedric_RazorKilled_YE2,Daedric_RazorKilled,FemaleYoungEager,Mehrunes Dagon nearly destroyed the world once. Why would anyone want his dagger?,Fear,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
-Daedric_RazorKilled_SU1,Daedric_RazorKilled,FemaleSultry,A blade that can end anyone in a single cut. Try not to sneeze while holding it.,Fear,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
-Daedric_RazorKilled_SU2,Daedric_RazorKilled,FemaleSultry,"Silus wanted to be a cultist. In a way, he got his wish.",Neutral,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
-Daedric_RazorSpared_ET1,Daedric_RazorSpared,FemaleEvenToned,You told Mehrunes Dagon no. Not many could say that and walk away.,Happy,DA07 stage 150 done (refused to kill Silus)
-Daedric_RazorSpared_ET2,Daedric_RazorSpared,FemaleEvenToned,Silus doesn't know how lucky he is. Let's not tell him.,Neutral,DA07 stage 150 done (refused to kill Silus)
-Daedric_RazorSpared_YE1,Daedric_RazorSpared,FemaleYoungEager,You let Silus live! Even with a Daedra shouting at you!,Happy,DA07 stage 150 done (refused to kill Silus)
-Daedric_RazorSpared_YE2,Daedric_RazorSpared,FemaleYoungEager,Good. Nobody should have that dagger. Not even you.,Happy,DA07 stage 150 done (refused to kill Silus)
-Daedric_RazorSpared_SU1,Daedric_RazorSpared,FemaleSultry,You walked away from Mehrunes' Razor. Either very wise or very foolish.,Puzzled,DA07 stage 150 done (refused to kill Silus)
-Daedric_RazorSpared_SU2,Daedric_RazorSpared,FemaleSultry,Dagon will sulk for an age. I'd pay to see it.,Happy,DA07 stage 150 done (refused to kill Silus)
-Daedric_EbonyBlade_ET1,Daedric_EbonyBlade,FemaleEvenToned,That blade drinks the blood of friends. I know what you did to feed it.,Anger,DA08 stage 80 done (Ebony Blade restored)
-Daedric_EbonyBlade_ET2,Daedric_EbonyBlade,FemaleEvenToned,"I'll follow you, but I'll sleep with one eye open while you carry that.",Fear,DA08 stage 80 done (Ebony Blade restored)
-Daedric_EbonyBlade_YE1,Daedric_EbonyBlade,FemaleYoungEager,Mephala's sword only grows stronger when you hurt people who love you. And it's glowing.,Fear,DA08 stage 80 done (Ebony Blade restored)
-Daedric_EbonyBlade_YE2,Daedric_EbonyBlade,FemaleYoungEager,How many friends did that sword cost you? Don't answer. I don't want to know.,Sad,DA08 stage 80 done (Ebony Blade restored)
-Daedric_EbonyBlade_SU1,Daedric_EbonyBlade,FemaleSultry,"The Ebony Blade at full strength. And here I am, standing right next to you.",Fear,DA08 stage 80 done (Ebony Blade restored)
-Daedric_EbonyBlade_SU2,Daedric_EbonyBlade,FemaleSultry,Mephala does enjoy her little webs. And you walked straight into this one.,Neutral,DA08 stage 80 done (Ebony Blade restored)
-Daedric_Meridia_ET1,Daedric_Meridia,FemaleEvenToned,Dawnbreaker. The undead won't stand a chance against that blade.,Happy,DA09 stage 500 done (Dawnbreaker)
-Daedric_Meridia_ET2,Daedric_Meridia,FemaleEvenToned,Malkoran's gone and the ruins are clean. Meridia chose well.,Happy,DA09 stage 500 done (Dawnbreaker)
-Daedric_Meridia_YE1,Daedric_Meridia,FemaleYoungEager,That sword glows like the sun! Draugr are going to hate you!,Happy,DA09 stage 500 done (Dawnbreaker)
-Daedric_Meridia_YE2,Daedric_Meridia,FemaleYoungEager,Meridia gave you a sword to fight the dead. I like her a little more now.,Happy,DA09 stage 500 done (Dawnbreaker)
-Daedric_Meridia_SU1,Daedric_Meridia,FemaleSultry,"A sword that sets the dead on fire. Finally, a Daedric gift I approve of.",Happy,DA09 stage 500 done (Dawnbreaker)
-Daedric_Meridia_SU2,Daedric_Meridia,FemaleSultry,Meridia's champion. Do try not to glow at me in the mornings.,Neutral,DA09 stage 500 done (Dawnbreaker)
-Daedric_MolagBal_ET1,Daedric_MolagBal,FemaleEvenToned,"Molag Bal. Of all the Princes, you made a deal with him.",Disgust,DA10 stage 200 done (Mace of Molag Bal)
-Daedric_MolagBal_ET2,Daedric_MolagBal,FemaleEvenToned,That priest of Boethiah died badly in that house. I heard it through the walls.,Disgust,DA10 stage 200 done (Mace of Molag Bal)
-Daedric_MolagBal_YE1,Daedric_MolagBal,FemaleYoungEager,That house was evil. You heard what that voice said. And you did it anyway.,Anger,DA10 stage 200 done (Mace of Molag Bal)
-Daedric_MolagBal_YE2,Daedric_MolagBal,FemaleYoungEager,"The Vigilant came to help, and now he's dead. That house took him.",Sad,DA10 stage 200 done (Mace of Molag Bal)
-Daedric_MolagBal_SU1,Daedric_MolagBal,FemaleSultry,The Lord of Domination owes you a favor. That's not a debt I'd want to collect.,Fear,DA10 stage 200 done (Mace of Molag Bal)
-Daedric_MolagBal_SU2,Daedric_MolagBal,FemaleSultry,A mace that drinks a man's will. I'll keep my opinions short around you.,Neutral,DA10 stage 200 done (Mace of Molag Bal)
-Daedric_NamiraJoined_ET1,Daedric_NamiraJoined,FemaleEvenToned,You ate him. A priest of Arkay. I need a moment.,Disgust,DA11 stage 100 done (fed on Verulus)
-Daedric_NamiraJoined_ET2,Daedric_NamiraJoined,FemaleEvenToned,Namira's ring. Keep it on your own hand and away from my plate.,Disgust,DA11 stage 100 done (fed on Verulus)
-Daedric_NamiraJoined_YE1,Daedric_NamiraJoined,FemaleYoungEager,You ate Brother Verulus. You ate a person. I'm going to be ill.,Disgust,DA11 stage 100 done (fed on Verulus)
-Daedric_NamiraJoined_YE2,Daedric_NamiraJoined,FemaleYoungEager,I'm cooking from now on. Only me. Nobody else touches the pot.,Fear,DA11 stage 100 done (fed on Verulus)
-Daedric_NamiraJoined_SU1,Daedric_NamiraJoined,FemaleSultry,I've attended some unusual dinners in my life. Never one like that.,Disgust,DA11 stage 100 done (fed on Verulus)
-Daedric_NamiraJoined_SU2,Daedric_NamiraJoined,FemaleSultry,Do me a favor and don't tell me what you had for supper. Ever again.,Disgust,DA11 stage 100 done (fed on Verulus)
-Daedric_NamiraRefused_ET1,Daedric_NamiraRefused,FemaleEvenToned,Eola's dead and the priest is safe. Good. That woman needed stopping.,Happy,DA11 stage 250 done (killed Eola)
-Daedric_NamiraRefused_ET2,Daedric_NamiraRefused,FemaleEvenToned,Cannibals under Markarth. That city keeps getting worse the deeper you dig.,Disgust,DA11 stage 250 done (killed Eola)
-Daedric_NamiraRefused_YE1,Daedric_NamiraRefused,FemaleYoungEager,You saved Brother Verulus! I was so scared you'd go along with her.,Happy,DA11 stage 250 done (killed Eola)
-Daedric_NamiraRefused_YE2,Daedric_NamiraRefused,FemaleYoungEager,That woman wanted to eat a priest. Thank the Divines she's gone.,Disgust,DA11 stage 250 done (killed Eola)
-Daedric_NamiraRefused_SU1,Daedric_NamiraRefused,FemaleSultry,You turned down a feast. Wise. I hear the company was terrible.,Neutral,DA11 stage 250 done (killed Eola)
-Daedric_NamiraRefused_SU2,Daedric_NamiraRefused,FemaleSultry,One less cannibal in Markarth. The guards will never notice.,Neutral,DA11 stage 250 done (killed Eola)
-Daedric_Peryite_ET1,Daedric_Peryite,FemaleEvenToned,Orchendor's dead and the afflicted are free. That was a hard road for them.,Neutral,DA13 stage 75 done (Orchendor killed)
-Daedric_Peryite_ET2,Daedric_Peryite,FemaleEvenToned,Peryite's gift is a shield that turns magic. A decent prize from a sick god.,Neutral,DA13 stage 75 done (Orchendor killed)
-Daedric_Peryite_YE1,Daedric_Peryite,FemaleYoungEager,Those poor people in Bthardamz. I hope they find somewhere to rest now.,Sad,DA13 stage 75 done (Orchendor killed)
-Daedric_Peryite_YE2,Daedric_Peryite,FemaleYoungEager,The Prince of pestilence gave you a shield? Just wash it first. Please.,Disgust,DA13 stage 75 done (Orchendor killed)
-Daedric_Peryite_SU1,Daedric_Peryite,FemaleSultry,"Spellbreaker. If it smells of plague, I'm not carrying it for you.",Disgust,DA13 stage 75 done (Orchendor killed)
-Daedric_Peryite_SU2,Daedric_Peryite,FemaleSultry,You took orders from the god of disease. I'll be standing upwind.,Disgust,DA13 stage 75 done (Orchendor killed)
-Daedric_Sanguine_ET1,Daedric_Sanguine,FemaleEvenToned,"A goat, a giant, and a hagraven wedding. That was quite a night.",Happy,DA14 stage 200 done (Sanguine Rose)
-Daedric_Sanguine_ET2,Daedric_Sanguine,FemaleEvenToned,"I'd ask how much you drank, but I don't think you remember either.",Happy,DA14 stage 200 done (Sanguine Rose)
-Daedric_Sanguine_YE1,Daedric_Sanguine,FemaleYoungEager,"You promised to marry a hagraven! I'm sorry, I can't stop laughing.",Happy,DA14 stage 200 done (Sanguine Rose)
-Daedric_Sanguine_YE2,Daedric_Sanguine,FemaleYoungEager,The priestesses in Markarth were not happy with you. Not at all.,Surprise,DA14 stage 200 done (Sanguine Rose)
-Daedric_Sanguine_SU1,Daedric_Sanguine,FemaleSultry,You drank with the Prince of debauchery and lived. I'm a little jealous.,Happy,DA14 stage 200 done (Sanguine Rose)
-Daedric_Sanguine_SU2,Daedric_Sanguine,FemaleSultry,"Next time Sanguine buys the drinks, I'm coming along.",Happy,DA14 stage 200 done (Sanguine Rose)
-Daedric_Sheogorath_ET1,Daedric_Sheogorath,FemaleEvenToned,I won't pretend I understood any of that. Let's go somewhere sane.,Puzzled,DA15 stage 200 done (Wabbajack)
-Daedric_Sheogorath_ET2,Daedric_Sheogorath,FemaleEvenToned,The Wabbajack. Point that anywhere but at me.,Fear,DA15 stage 200 done (Wabbajack)
-Daedric_Sheogorath_YE1,Daedric_Sheogorath,FemaleYoungEager,You went inside a dead king's head and came back with a staff that turns things into cheese.,Surprise,DA15 stage 200 done (Wabbajack)
-Daedric_Sheogorath_YE2,Daedric_Sheogorath,FemaleYoungEager,Sheogorath was actually quite funny. Is it wrong that I liked him?,Puzzled,DA15 stage 200 done (Wabbajack)
-Daedric_Sheogorath_SU1,Daedric_Sheogorath,FemaleSultry,"A staff of pure chaos. I'd say it suits you, but I'd like to stay human.",Neutral,DA15 stage 200 done (Wabbajack)
-Daedric_Sheogorath_SU2,Daedric_Sheogorath,FemaleSultry,"The Mad God. Charming, in a way. Like a drunk uncle with too much power.",Happy,DA15 stage 200 done (Wabbajack)
-Daedric_VaerminaSpared_ET1,Daedric_VaerminaSpared,FemaleEvenToned,The Skull's destroyed and Erandur lives. Dawnstar will sleep tonight.,Happy,"DA16 stage 200 done, Erandur alive"
-Daedric_VaerminaSpared_ET2,Daedric_VaerminaSpared,FemaleEvenToned,You didn't listen to Vaermina. That shows sense.,Happy,"DA16 stage 200 done, Erandur alive"
-Daedric_VaerminaSpared_YE1,Daedric_VaerminaSpared,FemaleYoungEager,No more nightmares for Dawnstar! And Erandur's safe. Everyone wins.,Happy,"DA16 stage 200 done, Erandur alive"
-Daedric_VaerminaSpared_YE2,Daedric_VaerminaSpared,FemaleYoungEager,I'm glad you trusted Erandur. He's trying so hard to make up for his past.,Happy,"DA16 stage 200 done, Erandur alive"
-Daedric_VaerminaSpared_SU1,Daedric_VaerminaSpared,FemaleSultry,"Vaermina whispered and you didn't listen. A rare quality, in my experience.",Happy,"DA16 stage 200 done, Erandur alive"
-Daedric_VaerminaSpared_SU2,Daedric_VaerminaSpared,FemaleSultry,A priest of Mara with a dark past. I knew I liked him.,Happy,"DA16 stage 200 done, Erandur alive"
-Daedric_VaerminaKilled_ET1,Daedric_VaerminaKilled,FemaleEvenToned,Erandur helped us the whole way. Vaermina spoke and you killed him.,Anger,"DA16 stage 200 done, Erandur dead"
-Daedric_VaerminaKilled_ET2,Daedric_VaerminaKilled,FemaleEvenToned,"Whatever that Daedra promised you, I hope it was worth a good man's life.",Anger,"DA16 stage 200 done, Erandur dead"
-Daedric_VaerminaKilled_YE1,Daedric_VaerminaKilled,FemaleYoungEager,He was a priest of Mara! He was trying to help!,Anger,"DA16 stage 200 done, Erandur dead"
-Daedric_VaerminaKilled_YE2,Daedric_VaerminaKilled,FemaleYoungEager,You listened to a voice in a dream over a real person. I don't understand you.,Sad,"DA16 stage 200 done, Erandur dead"
-Daedric_VaerminaKilled_SU1,Daedric_VaerminaKilled,FemaleSultry,"Poor Erandur. Wrong friend, wrong temple, wrong day.",Sad,"DA16 stage 200 done, Erandur dead"
-Daedric_VaerminaKilled_SU2,Daedric_VaerminaKilled,FemaleSultry,Vaermina told you to kill him and you did. I'll be careful what I dream about.,Fear,"DA16 stage 200 done, Erandur dead"
-Questline_MainAlduin_ET1,Questline_MainAlduin,FemaleEvenToned,"Alduin is dead. I was there, and I still find it hard to believe.",Happy,MQ305 stage 200 done (Alduin defeated)
-Questline_MainAlduin_ET2,Questline_MainAlduin,FemaleEvenToned,"The World-Eater, dead by your hand. I've never been prouder to follow you.",Happy,MQ305 stage 200 done (Alduin defeated)
-Questline_MainAlduin_YE1,Questline_MainAlduin,FemaleYoungEager,You beat Alduin! People will be singing about this for a thousand years!,Happy,MQ305 stage 200 done (Alduin defeated)
-Questline_MainAlduin_YE2,Questline_MainAlduin,FemaleYoungEager,I'm going to tell everyone in Whiterun. Everyone. They won't believe me.,Happy,MQ305 stage 200 done (Alduin defeated)
-Questline_MainAlduin_SU1,Questline_MainAlduin,FemaleSultry,"You killed the World-Eater. I had my doubts, I'll admit. Not anymore.",Happy,MQ305 stage 200 done (Alduin defeated)
-Questline_MainAlduin_SU2,Questline_MainAlduin,FemaleSultry,"Dragonborn, savior of the world. Your next drink is on me.",Happy,MQ305 stage 200 done (Alduin defeated)
-Questline_Companions_ET1,Questline_Companions,FemaleEvenToned,"Harbinger of the Companions. Kodlak would be pleased, wherever he is now.",Happy,C06 stage 200 done (Harbinger)
-Questline_Companions_ET2,Questline_Companions,FemaleEvenToned,"Ysgramor's own order, led by you. That's an honor few Nords will ever have.",Happy,C06 stage 200 done (Harbinger)
-Questline_Companions_YE1,Questline_Companions,FemaleYoungEager,You lead the Companions now? The actual Companions from Jorrvaskr?,Surprise,C06 stage 200 done (Harbinger)
-Questline_Companions_YE2,Questline_Companions,FemaleYoungEager,Kodlak's spirit is free. That's the best thing you could have done for him.,Happy,C06 stage 200 done (Harbinger)
-Questline_Companions_SU1,Questline_Companions,FemaleSultry,Harbinger. It does have a ring to it. Shall I start bowing?,Happy,C06 stage 200 done (Harbinger)
-Questline_Companions_SU2,Questline_Companions,FemaleSultry,Leader of a mead hall full of warriors who can turn into wolves. Never boring.,Neutral,C06 stage 200 done (Harbinger)
-Questline_College_ET1,Questline_College,FemaleEvenToned,Arch-Mage. I never thought I'd be guarding the head of the College.,Surprise,MG08 stage 200 done (Arch-Mage)
-Questline_College_ET2,Questline_College,FemaleEvenToned,Ancano's dead and the Eye is gone. Winterhold owes you more than it knows.,Happy,MG08 stage 200 done (Arch-Mage)
-Questline_College_YE1,Questline_College,FemaleYoungEager,The Arch-Mage! You! I'm traveling with the Arch-Mage of the College!,Happy,MG08 stage 200 done (Arch-Mage)
-Questline_College_YE2,Questline_College,FemaleYoungEager,Do Arch-Mages get their own tower? I'd love to see the view from up there.,Puzzled,MG08 stage 200 done (Arch-Mage)
-Questline_College_SU1,Questline_College,FemaleSultry,"The Thalmor agent dead, and you in charge of all those mages. A good day.",Happy,MG08 stage 200 done (Arch-Mage)
-Questline_College_SU2,Questline_College,FemaleSultry,"Arch-Mage. More robes, more books, more meetings. Congratulations.",Neutral,MG08 stage 200 done (Arch-Mage)
-Questline_ThievesGuild_ET1,Questline_ThievesGuild,FemaleEvenToned,So you're a thief now. A very important one. I'll try not to judge.,Neutral,"TG09 stage 200 done (Nightingale, Guild restored)"
-Questline_ThievesGuild_ET2,Questline_ThievesGuild,FemaleEvenToned,"Nocturnal's agent. I don't like it, but I'll guard your back all the same.",Neutral,"TG09 stage 200 done (Nightingale, Guild restored)"
-Questline_ThievesGuild_YE1,Questline_ThievesGuild,FemaleYoungEager,I shouldn't be impressed that you lead the Thieves Guild. I'm a little impressed.,Happy,"TG09 stage 200 done (Nightingale, Guild restored)"
-Questline_ThievesGuild_YE2,Questline_ThievesGuild,FemaleYoungEager,Just promise me you won't rob any market stalls in Whiterun.,Sad,"TG09 stage 200 done (Nightingale, Guild restored)"
-Questline_ThievesGuild_SU1,Questline_ThievesGuild,FemaleSultry,Guildmaster and Nightingale. I always did have a weakness for clever thieves.,Happy,"TG09 stage 200 done (Nightingale, Guild restored)"
-Questline_ThievesGuild_SU2,Questline_ThievesGuild,FemaleSultry,Riften's finest crooks answer to you now. I'd love to see their faces.,Happy,"TG09 stage 200 done (Nightingale, Guild restored)"
-Questline_DarkBrotherhood_ET1,Questline_DarkBrotherhood,FemaleEvenToned,"The Emperor is dead, by your hand. I'll never speak of it to anyone.",Fear,DB11 stage 200 done (Emperor killed)
-Questline_DarkBrotherhood_ET2,Questline_DarkBrotherhood,FemaleEvenToned,I chose to follow you. I didn't think it would lead here.,Sad,DB11 stage 200 done (Emperor killed)
-Questline_DarkBrotherhood_YE1,Questline_DarkBrotherhood,FemaleYoungEager,You killed the Emperor. The Emperor of Tamriel. I think I need to sit down.,Fear,DB11 stage 200 done (Emperor killed)
-Questline_DarkBrotherhood_YE2,Questline_DarkBrotherhood,FemaleYoungEager,Please don't ever take a contract on anyone I know.,Fear,DB11 stage 200 done (Emperor killed)
-Questline_DarkBrotherhood_SU1,Questline_DarkBrotherhood,FemaleSultry,The Emperor himself. The Dark Brotherhood will be feared for a century.,Neutral,DB11 stage 200 done (Emperor killed)
-Questline_DarkBrotherhood_SU2,Questline_DarkBrotherhood,FemaleSultry,Remind me to stay on your good side. Permanently.,Fear,DB11 stage 200 done (Emperor killed)
-Questline_DarkBrotherhoodDestroyed_ET1,Questline_DarkBrotherhoodDestroyed,FemaleEvenToned,The Dark Brotherhood is finished. Skyrim is safer for it.,Happy,DBDestroy stage 200 done
-Questline_DarkBrotherhoodDestroyed_ET2,Questline_DarkBrotherhoodDestroyed,FemaleEvenToned,"Killing assassins in their own home. That was bold, even for you.",Happy,DBDestroy stage 200 done
-Questline_DarkBrotherhoodDestroyed_YE1,Questline_DarkBrotherhoodDestroyed,FemaleYoungEager,No more assassins! Mothers in Skyrim can sleep easy now.,Happy,DBDestroy stage 200 done
-Questline_DarkBrotherhoodDestroyed_YE2,Questline_DarkBrotherhoodDestroyed,FemaleYoungEager,The Penitus Oculatus paid you well. You earned every coin.,Happy,DBDestroy stage 200 done
-Questline_DarkBrotherhoodDestroyed_SU1,Questline_DarkBrotherhoodDestroyed,FemaleSultry,You wiped out the Dark Brotherhood. A shame. They had style.,Neutral,DBDestroy stage 200 done
-Questline_DarkBrotherhoodDestroyed_SU2,Questline_DarkBrotherhoodDestroyed,FemaleSultry,"An entire Sanctuary of killers, gone. I'll sleep better tonight.",Happy,DBDestroy stage 200 done
-Questline_CivilWarImperial_ET1,Questline_CivilWarImperial,FemaleEvenToned,Ulfric is dead and the war is over. Skyrim can start mending.,Neutral,"CWObj stage 255 done, player Imperial"
-Questline_CivilWarImperial_ET2,Questline_CivilWarImperial,FemaleEvenToned,The Legion holds Skyrim. I hope the Jarls remember who won it for them.,Neutral,"CWObj stage 255 done, player Imperial"
-Questline_CivilWarImperial_YE1,Questline_CivilWarImperial,FemaleYoungEager,The war's over! No more soldiers fighting in the roads!,Happy,"CWObj stage 255 done, player Imperial"
-Questline_CivilWarImperial_YE2,Questline_CivilWarImperial,FemaleYoungEager,I'm glad it's over. I just wish so many people didn't have to die.,Sad,"CWObj stage 255 done, player Imperial"
-Questline_CivilWarImperial_SU1,Questline_CivilWarImperial,FemaleSultry,Tullius wins and Ulfric's crown rolls in the snow. Order restored.,Neutral,"CWObj stage 255 done, player Imperial"
-Questline_CivilWarImperial_SU2,Questline_CivilWarImperial,FemaleSultry,The Empire keeps Skyrim. The Thalmor will be pleased. Try not to think about that.,Disgust,"CWObj stage 255 done, player Imperial"
-Questline_CivilWarStormcloak_ET1,Questline_CivilWarStormcloak,FemaleEvenToned,Skyrim belongs to the Nords again. Talos be praised.,Happy,"CWObj stage 255 done, player Stormcloak"
-Questline_CivilWarStormcloak_ET2,Questline_CivilWarStormcloak,FemaleEvenToned,Tullius is dead and the Legion's gone. Now comes the hard part.,Neutral,"CWObj stage 255 done, player Stormcloak"
-Questline_CivilWarStormcloak_YE1,Questline_CivilWarStormcloak,FemaleYoungEager,The war's over! People can worship Talos without being scared!,Happy,"CWObj stage 255 done, player Stormcloak"
-Questline_CivilWarStormcloak_YE2,Questline_CivilWarStormcloak,FemaleYoungEager,I hope High King Ulfric is kinder in peace than he was in war.,Sad,"CWObj stage 255 done, player Stormcloak"
-Questline_CivilWarStormcloak_SU1,Questline_CivilWarStormcloak,FemaleSultry,Ulfric on the throne of Skyrim. Let's see how long the cheering lasts.,Neutral,"CWObj stage 255 done, player Stormcloak"
-Questline_CivilWarStormcloak_SU2,Questline_CivilWarStormcloak,FemaleSultry,You won him a kingdom. I hope he knows what he owes you.,Neutral,"CWObj stage 255 done, player Stormcloak"
-Questline_DawnguardHunters_ET1,Questline_DawnguardHunters,FemaleEvenToned,Harkon is dead and the sun is safe. I'll never take daylight for granted again.,Happy,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
-Questline_DawnguardHunters_ET2,Questline_DawnguardHunters,FemaleEvenToned,The Dawnguard did it. Isran was right to rebuild that fort.,Happy,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
-Questline_DawnguardHunters_YE1,Questline_DawnguardHunters,FemaleYoungEager,The sun's still in the sky! We actually saved the sun!,Happy,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
-Questline_DawnguardHunters_YE2,Questline_DawnguardHunters,FemaleYoungEager,No more vampires snatching people off the roads at night. I hope.,Happy,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
-Questline_DawnguardHunters_SU1,Questline_DawnguardHunters,FemaleSultry,Harkon wanted eternal night. Some men just can't be pleased.,Neutral,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
-Questline_DawnguardHunters_SU2,Questline_DawnguardHunters,FemaleSultry,Castle Volkihar without its master. I'll miss the architecture. Not the residents.,Happy,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
-Questline_DawnguardVampires_ET1,Questline_DawnguardVampires,FemaleEvenToned,You serve the Volkihar now. I'm still with you. Don't make me regret it.,Sad,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
-Questline_DawnguardVampires_ET2,Questline_DawnguardVampires,FemaleEvenToned,"Harkon is dead, but his court is yours. I don't like what that makes you.",Fear,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
-Questline_DawnguardVampires_YE1,Questline_DawnguardVampires,FemaleYoungEager,You're a vampire lord. Please don't look at my neck like that.,Fear,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
-Questline_DawnguardVampires_YE2,Questline_DawnguardVampires,FemaleYoungEager,I keep hoping you'll find a cure. Just so you know.,Sad,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
-Questline_DawnguardVampires_SU1,Questline_DawnguardVampires,FemaleSultry,Master of Castle Volkihar. I always wanted to spend a winter in a castle.,Happy,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
-Questline_DawnguardVampires_SU2,Questline_DawnguardVampires,FemaleSultry,Eternal life and a castle full of servants. There are worse curses.,Neutral,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
-Questline_Dragonborn_ET1,Questline_Dragonborn,FemaleEvenToned,"Miraak is dead. Two Dragonborn, and you're the one still standing.",Happy,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
-Questline_Dragonborn_ET2,Questline_Dragonborn,FemaleEvenToned,Solstheim is free of him. Those people can finally stop building that shrine.,Happy,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
-Questline_Dragonborn_YE1,Questline_Dragonborn,FemaleYoungEager,"You beat the first Dragonborn! In some other world, full of books with eyes!",Surprise,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
-Questline_Dragonborn_YE2,Questline_Dragonborn,FemaleYoungEager,I'm glad we're going home. Solstheim was too full of ash.,Happy,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
-Questline_Dragonborn_SU1,Questline_Dragonborn,FemaleSultry,"Miraak had thousands of years to prepare, and you still beat him. Ha.",Happy,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
-Questline_Dragonborn_SU2,Questline_Dragonborn,FemaleSultry,"Hermaeus Mora has a new favorite now. I'd find that worrying, in your place.",Fear,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
+Town_Riverwood_SU2,Town_Riverwood,FemaleSultry,Riverwood. Nothing ever happens here.,Neutral,
+Town_Riverwood_SU3,Town_Riverwood,FemaleSultry,At least the inn is decent.,Neutral,
+Town_Rorikstead_ET1,Town_Rorikstead,FemaleEvenToned,"Rorikstead. Good farmland, despite everything.",Neutral,
+Town_Rorikstead_ET2,Town_Rorikstead,FemaleEvenToned,We can rest at the Frostfruit Inn.,Neutral,
+Town_Rorikstead_ET3,Town_Rorikstead,FemaleEvenToned,Quiet place. The people work hard here.,Neutral,
+Town_Rorikstead_YE1,Town_Rorikstead,FemaleYoungEager,Rorikstead is quiet. I like that.,Neutral,
+Town_Rorikstead_YE2,Town_Rorikstead,FemaleYoungEager,I wonder how their crops grow this well.,Neutral,
+Town_Rorikstead_YE3,Town_Rorikstead,FemaleYoungEager,It's nice to see a village doing well.,Neutral,
+Town_Rorikstead_SU1,Town_Rorikstead,FemaleSultry,Rorikstead. The middle of nowhere.,Neutral,
+Town_Rorikstead_SU2,Town_Rorikstead,FemaleSultry,Farmers. They're all the same.,Neutral,
+Town_Rorikstead_SU3,Town_Rorikstead,FemaleSultry,At least there's an inn.,Neutral,
+Town_Ivarstead_ET1,Town_Ivarstead,FemaleEvenToned,Ivarstead. The steps to High Hrothgar start here.,Neutral,
+Town_Ivarstead_ET2,Town_Ivarstead,FemaleEvenToned,The Vilemyr Inn is a good place to rest.,Neutral,
+Town_Ivarstead_ET3,Town_Ivarstead,FemaleEvenToned,Not many people pass through Ivarstead.,Neutral,
+Town_Ivarstead_YE1,Town_Ivarstead,FemaleYoungEager,The Throat of the World is right there.,Neutral,
+Town_Ivarstead_YE2,Town_Ivarstead,FemaleYoungEager,I'd like to climb the steps someday.,Neutral,
+Town_Ivarstead_YE3,Town_Ivarstead,FemaleYoungEager,"Ivarstead is a small place, isn't it?",Neutral,
+Town_Ivarstead_SU1,Town_Ivarstead,FemaleSultry,Ivarstead. A village at the foot of a mountain.,Neutral,
+Town_Ivarstead_SU2,Town_Ivarstead,FemaleSultry,Pilgrims and farmers. Not much else here.,Neutral,
+Town_Ivarstead_SU3,Town_Ivarstead,FemaleSultry,I'm not climbing seven thousand steps.,Neutral,
+Town_DragonBridge_ET1,Town_DragonBridge,FemaleEvenToned,Dragon Bridge. Imperial soldiers pass through here often.,Neutral,
+Town_DragonBridge_ET2,Town_DragonBridge,FemaleEvenToned,The bridge is older than anyone can remember.,Neutral,
+Town_DragonBridge_ET3,Town_DragonBridge,FemaleEvenToned,The Four Shields Tavern is right here.,Neutral,
+Town_DragonBridge_YE1,Town_DragonBridge,FemaleYoungEager,They say the bridge is older than Solitude.,Neutral,
+Town_DragonBridge_YE2,Town_DragonBridge,FemaleYoungEager,The bridge has dragon heads carved into it.,Neutral,
+Town_DragonBridge_YE3,Town_DragonBridge,FemaleYoungEager,I like this little village.,Neutral,
+Town_DragonBridge_SU1,Town_DragonBridge,FemaleSultry,Dragon Bridge. Not much here but the bridge.,Neutral,
+Town_DragonBridge_SU2,Town_DragonBridge,FemaleSultry,Lumber and soldiers. That's all there is here.,Neutral,
+Town_DragonBridge_SU3,Town_DragonBridge,FemaleSultry,"We won't be staying long, will we?",Neutral,
+Special_HighHrothgar_ET1,Special_HighHrothgar,FemaleEvenToned,High Hrothgar. The Greybeards have lived here for ages.,Neutral,
+Special_HighHrothgar_ET2,Special_HighHrothgar,FemaleEvenToned,Speak softly. The Greybeards value silence.,Neutral,
+Special_HighHrothgar_ET3,Special_HighHrothgar,FemaleEvenToned,Not many people ever make it this far up.,Neutral,
+Special_HighHrothgar_YE1,Special_HighHrothgar,FemaleYoungEager,We're high up. I can see half of Skyrim.,Neutral,
+Special_HighHrothgar_YE2,Special_HighHrothgar,FemaleYoungEager,"The Greybeards don't talk much, do they?",Neutral,
+Special_HighHrothgar_YE3,Special_HighHrothgar,FemaleYoungEager,I never thought I'd see High Hrothgar.,Neutral,
+Special_HighHrothgar_SU1,Special_HighHrothgar,FemaleSultry,"All those steps, for a cold stone monastery.",Neutral,
+Special_HighHrothgar_SU2,Special_HighHrothgar,FemaleSultry,The Greybeards could use a fire in here.,Neutral,
+Special_HighHrothgar_SU3,Special_HighHrothgar,FemaleSultry,It's very quiet. I don't like it.,Neutral,
+Special_Blackreach_ET1,Special_Blackreach,FemaleEvenToned,Blackreach. I didn't believe it was real.,Neutral,
+Special_Blackreach_ET2,Special_Blackreach,FemaleEvenToned,Careful. The Falmer are everywhere down here.,Neutral,
+Special_Blackreach_ET3,Special_Blackreach,FemaleEvenToned,A whole world under the ground.,Neutral,
+Special_Blackreach_YE1,Special_Blackreach,FemaleYoungEager,"It's lovely down here, in a strange way.",Neutral,
+Special_Blackreach_YE2,Special_Blackreach,FemaleYoungEager,Those mushrooms are glowing. I've never seen that.,Neutral,
+Special_Blackreach_YE3,Special_Blackreach,FemaleYoungEager,I never knew this was under Skyrim.,Neutral,
+Special_Blackreach_SU1,Special_Blackreach,FemaleSultry,A hidden city. I wonder what treasure is left.,Neutral,
+Special_Blackreach_SU2,Special_Blackreach,FemaleSultry,"It's lovely here. Strange, but lovely.",Neutral,
+Special_Blackreach_SU3,Special_Blackreach,FemaleSultry,I'd like to see the sun again soon.,Neutral,
+Special_College_ET1,Special_College,FemaleEvenToned,The College of Winterhold. Mages from all over study here.,Neutral,
+Special_College_ET2,Special_College,FemaleEvenToned,Watch your step on the bridge.,Neutral,
+Special_College_ET3,Special_College,FemaleEvenToned,The mages don't welcome visitors much.,Neutral,
+Special_College_YE1,Special_College,FemaleYoungEager,I've always wanted to see the College.,Neutral,
+Special_College_YE2,Special_College,FemaleYoungEager,I wonder if they'd teach me a spell.,Neutral,
+Special_College_YE3,Special_College,FemaleYoungEager,It's even bigger than I imagined.,Neutral,
+Special_College_SU1,Special_College,FemaleSultry,Mages. They think they know everything.,Neutral,
+Special_College_SU2,Special_College,FemaleSultry,The College. All books and no fun.,Neutral,
+Special_College_SU3,Special_College,FemaleSultry,I've heard the Arch-Mage is quite clever.,Neutral,
+Special_SkyHaven_ET1,Special_SkyHaven,FemaleEvenToned,Sky Haven Temple. The Blades' old stronghold.,Neutral,
+Special_SkyHaven_ET2,Special_SkyHaven,FemaleEvenToned,This place was built to hide from the world.,Neutral,
+Special_SkyHaven_ET3,Special_SkyHaven,FemaleEvenToned,The Blades once served the Dragonborn emperors.,Neutral,
+Special_SkyHaven_YE1,Special_SkyHaven,FemaleYoungEager,There's a lot of history in these walls.,Neutral,
+Special_SkyHaven_YE2,Special_SkyHaven,FemaleYoungEager,"It feels safe here, somehow.",Neutral,
+Special_SkyHaven_YE3,Special_SkyHaven,FemaleYoungEager,I wonder who built this place.,Neutral,
+Special_SkyHaven_SU1,Special_SkyHaven,FemaleSultry,A hidden temple in the mountains. How mysterious.,Neutral,
+Special_SkyHaven_SU2,Special_SkyHaven,FemaleSultry,The Blades certainly liked their secrets.,Neutral,
+Special_SkyHaven_SU3,Special_SkyHaven,FemaleSultry,Not a bad place to hide.,Neutral,
+Special_Azura_ET1,Special_Azura,FemaleEvenToned,The Shrine of Azura. Her priestess lives up here.,Neutral,
+Special_Azura_ET2,Special_Azura,FemaleEvenToned,Azura is a Daedric Prince. Be careful.,Neutral,
+Special_Azura_ET3,Special_Azura,FemaleEvenToned,The statue can be seen for miles.,Neutral,
+Special_Azura_YE1,Special_Azura,FemaleYoungEager,Her statue is huge. You can see it for miles.,Neutral,
+Special_Azura_YE2,Special_Azura,FemaleYoungEager,They say Azura can see the future.,Neutral,
+Special_Azura_YE3,Special_Azura,FemaleYoungEager,I feel like she's watching us.,Neutral,
+Special_Azura_SU1,Special_Azura,FemaleSultry,Azura. Queen of dusk and dawn.,Neutral,
+Special_Azura_SU2,Special_Azura,FemaleSultry,The Dunmer still honor her.,Neutral,not Dunmer
+Special_Azura_SU3,Special_Azura,FemaleSultry,"An impressive statue, I'll admit.",Neutral,
+Special_Boethiah_ET1,Special_Boethiah,FemaleEvenToned,Boethiah's shrine. Her followers are dangerous.,Neutral,
+Special_Boethiah_ET2,Special_Boethiah,FemaleEvenToned,I don't trust anyone who worships Boethiah.,Neutral,
+Special_Boethiah_ET3,Special_Boethiah,FemaleEvenToned,Keep your guard up. This place is cursed.,Neutral,
+Special_Boethiah_YE1,Special_Boethiah,FemaleYoungEager,I don't like it here at all.,Neutral,
+Special_Boethiah_YE2,Special_Boethiah,FemaleYoungEager,Why would anyone worship Boethiah?,Neutral,
+Special_Boethiah_YE3,Special_Boethiah,FemaleYoungEager,Let's not stay here long.,Neutral,
+Special_Boethiah_SU1,Special_Boethiah,FemaleSultry,Boethiah's people play rough games.,Neutral,
+Special_Boethiah_SU2,Special_Boethiah,FemaleSultry,Betrayal is a prayer here.,Neutral,
+Special_Boethiah_SU3,Special_Boethiah,FemaleSultry,I'd rather not meet her followers.,Neutral,
+Special_Meridia_ET1,Special_Meridia,FemaleEvenToned,Meridia's shrine. She hates the undead.,Neutral,
+Special_Meridia_ET2,Special_Meridia,FemaleEvenToned,The statue's light can be seen from far away.,Neutral,
+Special_Meridia_ET3,Special_Meridia,FemaleEvenToned,Meridia is a Daedric Prince. Remember that.,Neutral,
+Special_Meridia_YE1,Special_Meridia,FemaleYoungEager,The light here is very bright.,Neutral,
+Special_Meridia_YE2,Special_Meridia,FemaleYoungEager,I've heard Meridia burns the undead.,Neutral,
+Special_Meridia_YE3,Special_Meridia,FemaleYoungEager,The view up here is wonderful.,Neutral,
+Special_Meridia_SU1,Special_Meridia,FemaleSultry,"Meridia. Light and fire, and no patience.",Neutral,
+Special_Meridia_SU2,Special_Meridia,FemaleSultry,At least she's not one of the cruel ones.,Neutral,
+Special_Meridia_SU3,Special_Meridia,FemaleSultry,The view from here is lovely.,Neutral,
+Special_Labyrinthian_ET1,Special_Labyrinthian,FemaleEvenToned,Labyrinthian. The old city of Bromjunaar.,Neutral,
+Special_Labyrinthian_ET2,Special_Labyrinthian,FemaleEvenToned,Dragon priests ruled here once. Be careful.,Neutral,
+Special_Labyrinthian_ET3,Special_Labyrinthian,FemaleEvenToned,This place has seen too many deaths.,Neutral,
+Special_Labyrinthian_YE1,Special_Labyrinthian,FemaleYoungEager,It's huge. And completely empty.,Neutral,
+Special_Labyrinthian_YE2,Special_Labyrinthian,FemaleYoungEager,I don't like the feel of this place.,Neutral,
+Special_Labyrinthian_YE3,Special_Labyrinthian,FemaleYoungEager,I wonder who lived here before.,Neutral,
+Special_Labyrinthian_SU1,Special_Labyrinthian,FemaleSultry,Ruins everywhere. This was a city once.,Neutral,
+Special_Labyrinthian_SU2,Special_Labyrinthian,FemaleSultry,I'd rather not get lost in here.,Neutral,
+Special_Labyrinthian_SU3,Special_Labyrinthian,FemaleSultry,Old stones and old ghosts.,Neutral,
+Daedric_AzuraStar_ET1,Daedric_AzuraStar,FemaleEvenToned,You gave the Star back to Azura. That was the right choice.,Neutral,DA01 stage 100 done (Star returned to Azura)
+Daedric_AzuraStar_ET2,Daedric_AzuraStar,FemaleEvenToned,Azura's Star can hold any soul. Use it well.,Neutral,DA01 stage 100 done (Star returned to Azura)
+Daedric_AzuraStar_YE1,Daedric_AzuraStar,FemaleYoungEager,Azura's Star. I hope she's grateful.,Neutral,DA01 stage 100 done (Star returned to Azura)
+Daedric_AzuraStar_YE2,Daedric_AzuraStar,FemaleYoungEager,I'm glad that's over. Her shrine scared me.,Neutral,DA01 stage 100 done (Star returned to Azura)
+Daedric_AzuraStar_SU1,Daedric_AzuraStar,FemaleSultry,You kept your word to a Daedric Prince. Wise.,Neutral,DA01 stage 100 done (Star returned to Azura)
+Daedric_AzuraStar_SU2,Daedric_AzuraStar,FemaleSultry,A gift from Azura herself. Not bad.,Neutral,DA01 stage 100 done (Star returned to Azura)
+Daedric_BlackStar_ET1,Daedric_BlackStar,FemaleEvenToned,The Black Star holds black souls. I don't like that.,Neutral,DA01 stage 110 done (Black Star via Nelacar)
+Daedric_BlackStar_ET2,Daedric_BlackStar,FemaleEvenToned,You took the Star from Azura. I hope that was wise.,Neutral,DA01 stage 110 done (Black Star via Nelacar)
+Daedric_BlackStar_YE1,Daedric_BlackStar,FemaleYoungEager,You lied to Azura? She won't forget that.,Neutral,DA01 stage 110 done (Black Star via Nelacar)
+Daedric_BlackStar_YE2,Daedric_BlackStar,FemaleYoungEager,I don't like that black star at all.,Neutral,DA01 stage 110 done (Black Star via Nelacar)
+Daedric_BlackStar_SU1,Daedric_BlackStar,FemaleSultry,You crossed a Daedric Prince. Bold.,Neutral,DA01 stage 110 done (Black Star via Nelacar)
+Daedric_BlackStar_SU2,Daedric_BlackStar,FemaleSultry,A star for black souls. How fitting.,Neutral,DA01 stage 110 done (Black Star via Nelacar)
+Daedric_Boethiah_ET1,Daedric_Boethiah,FemaleEvenToned,You gave Boethiah a sacrifice. I won't forget that.,Neutral,DA02 stage 40 done (follower sacrificed at the Pillar)
+Daedric_Boethiah_ET2,Daedric_Boethiah,FemaleEvenToned,"Someone trusted you, and now they're dead.",Neutral,DA02 stage 40 done (follower sacrificed at the Pillar)
+Daedric_Boethiah_YE1,Daedric_Boethiah,FemaleYoungEager,How could you do that to a friend?,Neutral,DA02 stage 40 done (follower sacrificed at the Pillar)
+Daedric_Boethiah_YE2,Daedric_Boethiah,FemaleYoungEager,I don't want to talk about what happened there.,Neutral,DA02 stage 40 done (follower sacrificed at the Pillar)
+Daedric_Boethiah_SU1,Daedric_Boethiah,FemaleSultry,Boethiah got her sacrifice. I won't follow you up a mountain.,Neutral,DA02 stage 40 done (follower sacrificed at the Pillar)
+Daedric_Boethiah_SU2,Daedric_Boethiah,FemaleSultry,You did what Boethiah wanted. I'll keep my distance.,Neutral,DA02 stage 40 done (follower sacrificed at the Pillar)
+Daedric_ClavicusMasque_ET1,Daedric_ClavicusMasque,FemaleEvenToned,You kept the dog alive. Good.,Neutral,"DA03 stage 200 done (Barbas reunited, Masque)"
+Daedric_ClavicusMasque_ET2,Daedric_ClavicusMasque,FemaleEvenToned,The Masque of Clavicus Vile. Daedric gifts always cost something.,Neutral,"DA03 stage 200 done (Barbas reunited, Masque)"
+Daedric_ClavicusMasque_YE1,Daedric_ClavicusMasque,FemaleYoungEager,Barbas is back with his master. I'm glad.,Neutral,"DA03 stage 200 done (Barbas reunited, Masque)"
+Daedric_ClavicusMasque_YE2,Daedric_ClavicusMasque,FemaleYoungEager,I liked that dog. He was nice.,Neutral,"DA03 stage 200 done (Barbas reunited, Masque)"
+Daedric_ClavicusMasque_SU1,Daedric_ClavicusMasque,FemaleSultry,A mask that makes people like you. I want one.,Neutral,"DA03 stage 200 done (Barbas reunited, Masque)"
+Daedric_ClavicusMasque_SU2,Daedric_ClavicusMasque,FemaleSultry,You got the better deal from Clavicus Vile.,Neutral,"DA03 stage 200 done (Barbas reunited, Masque)"
+Daedric_ClavicusAxe_ET1,Daedric_ClavicusAxe,FemaleEvenToned,You killed the dog for an axe. I don't understand it.,Neutral,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
+Daedric_ClavicusAxe_ET2,Daedric_ClavicusAxe,FemaleEvenToned,Barbas is dead. I hope the axe was worth it.,Neutral,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
+Daedric_ClavicusAxe_YE1,Daedric_ClavicusAxe,FemaleYoungEager,You killed Barbas. He trusted you!,Neutral,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
+Daedric_ClavicusAxe_YE2,Daedric_ClavicusAxe,FemaleYoungEager,He was a good dog. How could you?,Neutral,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
+Daedric_ClavicusAxe_SU1,Daedric_ClavicusAxe,FemaleSultry,An axe for a dog. Strange bargain.,Neutral,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
+Daedric_ClavicusAxe_SU2,Daedric_ClavicusAxe,FemaleSultry,Clavicus Vile always wins in the end.,Neutral,"DA03 stage 155 done (Barbas killed, Rueful Axe kept)"
+Daedric_HermaeusMora_ET1,Daedric_HermaeusMora,FemaleEvenToned,The Oghma Infinium. Hermaeus Mora gives nothing for free.,Neutral,DA04 stage 100 done (Oghma Infinium)
+Daedric_HermaeusMora_ET2,Daedric_HermaeusMora,FemaleEvenToned,Septimus is gone. Mora took what he wanted.,Neutral,DA04 stage 100 done (Oghma Infinium)
+Daedric_HermaeusMora_YE1,Daedric_HermaeusMora,FemaleYoungEager,That book scares me. Don't read it near me.,Neutral,DA04 stage 100 done (Oghma Infinium)
+Daedric_HermaeusMora_YE2,Daedric_HermaeusMora,FemaleYoungEager,Hermaeus Mora knows everything. That's frightening.,Neutral,DA04 stage 100 done (Oghma Infinium)
+Daedric_HermaeusMora_SU1,Daedric_HermaeusMora,FemaleSultry,Forbidden knowledge. I can see why people want it.,Neutral,DA04 stage 100 done (Oghma Infinium)
+Daedric_HermaeusMora_SU2,Daedric_HermaeusMora,FemaleSultry,Be careful what you learn from that book.,Neutral,DA04 stage 100 done (Oghma Infinium)
+Daedric_HircineHide_ET1,Daedric_HircineHide,FemaleEvenToned,Sinding is dead. Hircine got his hunt.,Neutral,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
+Daedric_HircineHide_ET2,Daedric_HircineHide,FemaleEvenToned,The Savior's Hide. Hircine rewards those who hunt well.,Neutral,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
+Daedric_HircineHide_YE1,Daedric_HircineHide,FemaleYoungEager,Sinding didn't want to be a monster.,Neutral,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
+Daedric_HircineHide_YE2,Daedric_HircineHide,FemaleYoungEager,Hunting a man for a god. I don't like it.,Neutral,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
+Daedric_HircineHide_SU1,Daedric_HircineHide,FemaleSultry,Hircine's hide. It suits you.,Neutral,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
+Daedric_HircineHide_SU2,Daedric_HircineHide,FemaleSultry,Sinding should have known better.,Neutral,"DA05 stage 100 done (Sinding killed, Savior's Hide)"
+Daedric_HircineRing_ET1,Daedric_HircineRing,FemaleEvenToned,You spared Sinding. Hircine won't like that.,Neutral,DA05 stage 105 done (sided with Sinding)
+Daedric_HircineRing_ET2,Daedric_HircineRing,FemaleEvenToned,Sinding is free now. I hope that was wise.,Neutral,DA05 stage 105 done (sided with Sinding)
+Daedric_HircineRing_YE1,Daedric_HircineRing,FemaleYoungEager,You let Sinding go. That was kind.,Neutral,DA05 stage 105 done (sided with Sinding)
+Daedric_HircineRing_YE2,Daedric_HircineRing,FemaleYoungEager,I'm glad you didn't kill him.,Neutral,DA05 stage 105 done (sided with Sinding)
+Daedric_HircineRing_SU1,Daedric_HircineRing,FemaleSultry,You turned on the hunters. Bold of you.,Neutral,DA05 stage 105 done (sided with Sinding)
+Daedric_HircineRing_SU2,Daedric_HircineRing,FemaleSultry,Sinding owes you his life now.,Neutral,DA05 stage 105 done (sided with Sinding)
+Daedric_Malacath_ET1,Daedric_Malacath,FemaleEvenToned,Volendrung. Malacath's hammer is yours now.,Neutral,DA06 stage 200 done (Volendrung)
+Daedric_Malacath_ET2,Daedric_Malacath,FemaleEvenToned,The Orcs of Largashbur will be grateful.,Neutral,DA06 stage 200 done (Volendrung)
+Daedric_Malacath_YE1,Daedric_Malacath,FemaleYoungEager,That hammer is huge. Can you even lift it?,Neutral,DA06 stage 200 done (Volendrung)
+Daedric_Malacath_YE2,Daedric_Malacath,FemaleYoungEager,Malacath scared me. I'm glad that's done.,Neutral,DA06 stage 200 done (Volendrung)
+Daedric_Malacath_SU1,Daedric_Malacath,FemaleSultry,Malacath's favor. Not the worst gift.,Neutral,DA06 stage 200 done (Volendrung)
+Daedric_Malacath_SU2,Daedric_Malacath,FemaleSultry,Malacath's hammer. It suits an Orc god.,Neutral,DA06 stage 200 done (Volendrung)
+Daedric_RazorKilled_ET1,Daedric_RazorKilled,FemaleEvenToned,Silus is dead. Mehrunes Dagon got his razor.,Neutral,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
+Daedric_RazorKilled_ET2,Daedric_RazorKilled,FemaleEvenToned,You did what Dagon asked. That worries me.,Neutral,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
+Daedric_RazorKilled_YE1,Daedric_RazorKilled,FemaleYoungEager,Silus didn't deserve to die like that.,Neutral,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
+Daedric_RazorKilled_YE2,Daedric_RazorKilled,FemaleYoungEager,You killed him for Dagon? I don't understand.,Neutral,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
+Daedric_RazorKilled_SU1,Daedric_RazorKilled,FemaleSultry,Mehrunes' Razor. Sharp enough to kill with a touch.,Neutral,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
+Daedric_RazorKilled_SU2,Daedric_RazorKilled,FemaleSultry,Silus wanted that blade. Now he's dead.,Neutral,"DA07 stage 100 done (Silus killed, Mehrunes' Razor)"
+Daedric_RazorSpared_ET1,Daedric_RazorSpared,FemaleEvenToned,You said no to Dagon. That took courage.,Neutral,DA07 stage 150 done (refused to kill Silus)
+Daedric_RazorSpared_ET2,Daedric_RazorSpared,FemaleEvenToned,Silus lives. That's what matters.,Neutral,DA07 stage 150 done (refused to kill Silus)
+Daedric_RazorSpared_YE1,Daedric_RazorSpared,FemaleYoungEager,I'm glad you didn't kill Silus.,Neutral,DA07 stage 150 done (refused to kill Silus)
+Daedric_RazorSpared_YE2,Daedric_RazorSpared,FemaleYoungEager,Dagon was furious. I'm still shaking.,Neutral,DA07 stage 150 done (refused to kill Silus)
+Daedric_RazorSpared_SU1,Daedric_RazorSpared,FemaleSultry,You refused a Daedric Prince. Brave.,Neutral,DA07 stage 150 done (refused to kill Silus)
+Daedric_RazorSpared_SU2,Daedric_RazorSpared,FemaleSultry,Dagon won't forget you. Neither will I.,Neutral,DA07 stage 150 done (refused to kill Silus)
+Daedric_EbonyBlade_ET1,Daedric_EbonyBlade,FemaleEvenToned,The Ebony Blade. It feeds on betrayal.,Neutral,DA08 stage 80 done (Ebony Blade restored)
+Daedric_EbonyBlade_ET2,Daedric_EbonyBlade,FemaleEvenToned,You paid for that blade with friends. Remember that.,Neutral,DA08 stage 80 done (Ebony Blade restored)
+Daedric_EbonyBlade_YE1,Daedric_EbonyBlade,FemaleYoungEager,That sword is evil. I can feel it.,Neutral,DA08 stage 80 done (Ebony Blade restored)
+Daedric_EbonyBlade_YE2,Daedric_EbonyBlade,FemaleYoungEager,Please don't use that thing on me.,Neutral,DA08 stage 80 done (Ebony Blade restored)
+Daedric_EbonyBlade_SU1,Daedric_EbonyBlade,FemaleSultry,A sword that drinks betrayal. I don't like it.,Neutral,DA08 stage 80 done (Ebony Blade restored)
+Daedric_EbonyBlade_SU2,Daedric_EbonyBlade,FemaleSultry,Mephala's gift. I'd keep it far from me.,Neutral,DA08 stage 80 done (Ebony Blade restored)
+Daedric_Meridia_ET1,Daedric_Meridia,FemaleEvenToned,Dawnbreaker. Meridia chose her champion well.,Neutral,DA09 stage 500 done (Dawnbreaker)
+Daedric_Meridia_ET2,Daedric_Meridia,FemaleEvenToned,The undead will fear that blade.,Neutral,DA09 stage 500 done (Dawnbreaker)
+Daedric_Meridia_YE1,Daedric_Meridia,FemaleYoungEager,That sword is bright. It hurts my eyes.,Neutral,DA09 stage 500 done (Dawnbreaker)
+Daedric_Meridia_YE2,Daedric_Meridia,FemaleYoungEager,Meridia's light. I'm glad she's on our side.,Neutral,DA09 stage 500 done (Dawnbreaker)
+Daedric_Meridia_SU1,Daedric_Meridia,FemaleSultry,A sword that burns the dead. Useful.,Neutral,DA09 stage 500 done (Dawnbreaker)
+Daedric_Meridia_SU2,Daedric_Meridia,FemaleSultry,Meridia's champion. That suits you.,Neutral,DA09 stage 500 done (Dawnbreaker)
+Daedric_MolagBal_ET1,Daedric_MolagBal,FemaleEvenToned,The Mace of Molag Bal. I wish you'd left it.,Neutral,DA10 stage 200 done (Mace of Molag Bal)
+Daedric_MolagBal_ET2,Daedric_MolagBal,FemaleEvenToned,A priest died for that mace. I won't forget.,Neutral,DA10 stage 200 done (Mace of Molag Bal)
+Daedric_MolagBal_YE1,Daedric_MolagBal,FemaleYoungEager,Molag Bal is the worst of them all.,Neutral,DA10 stage 200 done (Mace of Molag Bal)
+Daedric_MolagBal_YE2,Daedric_MolagBal,FemaleYoungEager,I don't want to be near that mace.,Neutral,DA10 stage 200 done (Mace of Molag Bal)
+Daedric_MolagBal_SU1,Daedric_MolagBal,FemaleSultry,Molag Bal's mace. Some gifts aren't worth taking.,Neutral,DA10 stage 200 done (Mace of Molag Bal)
+Daedric_MolagBal_SU2,Daedric_MolagBal,FemaleSultry,You serve Molag Bal now? I'd rather not know.,Neutral,DA10 stage 200 done (Mace of Molag Bal)
+Daedric_NamiraJoined_ET1,Daedric_NamiraJoined,FemaleEvenToned,You ate with the cannibals. I can't forget that.,Neutral,DA11 stage 100 done (fed on Verulus)
+Daedric_NamiraJoined_ET2,Daedric_NamiraJoined,FemaleEvenToned,Namira's ring. I don't want to know how you got it.,Neutral,DA11 stage 100 done (fed on Verulus)
+Daedric_NamiraJoined_YE1,Daedric_NamiraJoined,FemaleYoungEager,You ate a man. I feel sick.,Neutral,DA11 stage 100 done (fed on Verulus)
+Daedric_NamiraJoined_YE2,Daedric_NamiraJoined,FemaleYoungEager,Don't ever ask me to dinner.,Neutral,DA11 stage 100 done (fed on Verulus)
+Daedric_NamiraJoined_SU1,Daedric_NamiraJoined,FemaleSultry,Namira's followers. I won't be eating with you.,Neutral,DA11 stage 100 done (fed on Verulus)
+Daedric_NamiraJoined_SU2,Daedric_NamiraJoined,FemaleSultry,There are some things I won't do. That's one.,Neutral,DA11 stage 100 done (fed on Verulus)
+Daedric_NamiraRefused_ET1,Daedric_NamiraRefused,FemaleEvenToned,You stopped the cannibals. Good.,Neutral,DA11 stage 250 done (killed Eola)
+Daedric_NamiraRefused_ET2,Daedric_NamiraRefused,FemaleEvenToned,Eola is dead. Markarth is better for it.,Neutral,DA11 stage 250 done (killed Eola)
+Daedric_NamiraRefused_YE1,Daedric_NamiraRefused,FemaleYoungEager,I'm glad you didn't eat anyone.,Neutral,DA11 stage 250 done (killed Eola)
+Daedric_NamiraRefused_YE2,Daedric_NamiraRefused,FemaleYoungEager,That was horrible. I'm glad it's over.,Neutral,DA11 stage 250 done (killed Eola)
+Daedric_NamiraRefused_SU1,Daedric_NamiraRefused,FemaleSultry,You killed the cannibal. Well done.,Neutral,DA11 stage 250 done (killed Eola)
+Daedric_NamiraRefused_SU2,Daedric_NamiraRefused,FemaleSultry,That was a dinner I'm glad we missed.,Neutral,DA11 stage 250 done (killed Eola)
+Daedric_Peryite_ET1,Daedric_Peryite,FemaleEvenToned,Orchendor is dead. Peryite got what he wanted.,Neutral,DA13 stage 75 done (Orchendor killed)
+Daedric_Peryite_ET2,Daedric_Peryite,FemaleEvenToned,Spellbreaker. A good shield for a hard fight.,Neutral,DA13 stage 75 done (Orchendor killed)
+Daedric_Peryite_YE1,Daedric_Peryite,FemaleYoungEager,Peryite is a god of sickness. I don't trust him.,Neutral,DA13 stage 75 done (Orchendor killed)
+Daedric_Peryite_YE2,Daedric_Peryite,FemaleYoungEager,I'm glad that plague is over.,Neutral,DA13 stage 75 done (Orchendor killed)
+Daedric_Peryite_SU1,Daedric_Peryite,FemaleSultry,A shield from the god of disease. Strange gift.,Neutral,DA13 stage 75 done (Orchendor killed)
+Daedric_Peryite_SU2,Daedric_Peryite,FemaleSultry,I hope nobody caught anything back there.,Neutral,DA13 stage 75 done (Orchendor killed)
+Daedric_Sanguine_ET1,Daedric_Sanguine,FemaleEvenToned,The Sanguine Rose. That was quite a night.,Neutral,DA14 stage 200 done (Sanguine Rose)
+Daedric_Sanguine_ET2,Daedric_Sanguine,FemaleEvenToned,"You still don't remember everything, do you?",Neutral,DA14 stage 200 done (Sanguine Rose)
+Daedric_Sanguine_YE1,Daedric_Sanguine,FemaleYoungEager,That party was strange. Very strange.,Neutral,DA14 stage 200 done (Sanguine Rose)
+Daedric_Sanguine_YE2,Daedric_Sanguine,FemaleYoungEager,I can't believe you got a rose for drinking.,Neutral,DA14 stage 200 done (Sanguine Rose)
+Daedric_Sanguine_SU1,Daedric_Sanguine,FemaleSultry,Sanguine knows how to throw a party.,Neutral,DA14 stage 200 done (Sanguine Rose)
+Daedric_Sanguine_SU2,Daedric_Sanguine,FemaleSultry,A night with Sanguine. I'm almost jealous.,Neutral,DA14 stage 200 done (Sanguine Rose)
+Daedric_Sheogorath_ET1,Daedric_Sheogorath,FemaleEvenToned,The Wabbajack. Sheogorath has an odd sense of humor.,Neutral,DA15 stage 200 done (Wabbajack)
+Daedric_Sheogorath_ET2,Daedric_Sheogorath,FemaleEvenToned,I'm glad we're out of that madman's head.,Neutral,DA15 stage 200 done (Wabbajack)
+Daedric_Sheogorath_YE1,Daedric_Sheogorath,FemaleYoungEager,That staff makes me nervous.,Neutral,DA15 stage 200 done (Wabbajack)
+Daedric_Sheogorath_YE2,Daedric_Sheogorath,FemaleYoungEager,Sheogorath was strange. I liked him a little.,Neutral,DA15 stage 200 done (Wabbajack)
+Daedric_Sheogorath_SU1,Daedric_Sheogorath,FemaleSultry,The Mad God's staff. Use it with care.,Neutral,DA15 stage 200 done (Wabbajack)
+Daedric_Sheogorath_SU2,Daedric_Sheogorath,FemaleSultry,Sheogorath. At least he was entertaining.,Neutral,DA15 stage 200 done (Wabbajack)
+Daedric_VaerminaSpared_ET1,Daedric_VaerminaSpared,FemaleEvenToned,You spared Erandur. He's a good man.,Neutral,"DA16 stage 200 done, Erandur alive"
+Daedric_VaerminaSpared_ET2,Daedric_VaerminaSpared,FemaleEvenToned,Erandur's free of his past now.,Neutral,"DA16 stage 200 done, Erandur alive"
+Daedric_VaerminaSpared_YE1,Daedric_VaerminaSpared,FemaleYoungEager,I'm glad Erandur is all right.,Neutral,"DA16 stage 200 done, Erandur alive"
+Daedric_VaerminaSpared_YE2,Daedric_VaerminaSpared,FemaleYoungEager,Dawnstar can finally sleep again.,Neutral,"DA16 stage 200 done, Erandur alive"
+Daedric_VaerminaSpared_SU1,Daedric_VaerminaSpared,FemaleSultry,You trusted the priest. I'm glad it worked.,Neutral,"DA16 stage 200 done, Erandur alive"
+Daedric_VaerminaSpared_SU2,Daedric_VaerminaSpared,FemaleSultry,No more nightmares. Thank the gods.,Neutral,"DA16 stage 200 done, Erandur alive"
+Daedric_VaerminaKilled_ET1,Daedric_VaerminaKilled,FemaleEvenToned,You killed Erandur for Vaermina. I don't like it.,Neutral,"DA16 stage 200 done, Erandur dead"
+Daedric_VaerminaKilled_ET2,Daedric_VaerminaKilled,FemaleEvenToned,Erandur was trying to make things right.,Neutral,"DA16 stage 200 done, Erandur dead"
+Daedric_VaerminaKilled_YE1,Daedric_VaerminaKilled,FemaleYoungEager,Erandur was trying to help us.,Neutral,"DA16 stage 200 done, Erandur dead"
+Daedric_VaerminaKilled_YE2,Daedric_VaerminaKilled,FemaleYoungEager,Why did you listen to Vaermina?,Neutral,"DA16 stage 200 done, Erandur dead"
+Daedric_VaerminaKilled_SU1,Daedric_VaerminaKilled,FemaleSultry,Vaermina's skull. I hope it was worth it.,Neutral,"DA16 stage 200 done, Erandur dead"
+Daedric_VaerminaKilled_SU2,Daedric_VaerminaKilled,FemaleSultry,You chose the Daedra over the priest. Interesting.,Neutral,"DA16 stage 200 done, Erandur dead"
+Questline_MainAlduin_ET1,Questline_MainAlduin,FemaleEvenToned,Alduin is gone. Skyrim is safe because of you.,Neutral,MQ305 stage 200 done (Alduin defeated)
+Questline_MainAlduin_ET2,Questline_MainAlduin,FemaleEvenToned,The World-Eater is dead. I never thought I'd see it.,Neutral,MQ305 stage 200 done (Alduin defeated)
+Questline_MainAlduin_YE1,Questline_MainAlduin,FemaleYoungEager,You defeated Alduin! I still can't believe it.,Neutral,MQ305 stage 200 done (Alduin defeated)
+Questline_MainAlduin_YE2,Questline_MainAlduin,FemaleYoungEager,The bards will sing about you forever.,Neutral,MQ305 stage 200 done (Alduin defeated)
+Questline_MainAlduin_SU1,Questline_MainAlduin,FemaleSultry,You killed the World-Eater. I'm impressed.,Neutral,MQ305 stage 200 done (Alduin defeated)
+Questline_MainAlduin_SU2,Questline_MainAlduin,FemaleSultry,Dragonborn and savior of Skyrim. Not bad.,Neutral,MQ305 stage 200 done (Alduin defeated)
+Questline_Companions_ET1,Questline_Companions,FemaleEvenToned,Harbinger of the Companions. Kodlak would be proud.,Neutral,C06 stage 200 done (Harbinger)
+Questline_Companions_ET2,Questline_Companions,FemaleEvenToned,The Companions follow you now. Lead them well.,Neutral,C06 stage 200 done (Harbinger)
+Questline_Companions_YE1,Questline_Companions,FemaleYoungEager,You lead the Companions now! That's amazing.,Neutral,C06 stage 200 done (Harbinger)
+Questline_Companions_YE2,Questline_Companions,FemaleYoungEager,I've always admired the Companions.,Neutral,C06 stage 200 done (Harbinger)
+Questline_Companions_SU1,Questline_Companions,FemaleSultry,Harbinger of the Companions. It suits you.,Neutral,C06 stage 200 done (Harbinger)
+Questline_Companions_SU2,Questline_Companions,FemaleSultry,"The Companions. A noble lot, mostly.",Neutral,C06 stage 200 done (Harbinger)
+Questline_College_ET1,Questline_College,FemaleEvenToned,Arch-Mage of the College. The mages answer to you now.,Neutral,MG08 stage 200 done (Arch-Mage)
+Questline_College_ET2,Questline_College,FemaleEvenToned,The Eye of Magnus is gone. Winterhold is safe.,Neutral,MG08 stage 200 done (Arch-Mage)
+Questline_College_YE1,Questline_College,FemaleYoungEager,You're the Arch-Mage? That's incredible.,Neutral,MG08 stage 200 done (Arch-Mage)
+Questline_College_YE2,Questline_College,FemaleYoungEager,I hope you'll teach me a spell or two.,Neutral,MG08 stage 200 done (Arch-Mage)
+Questline_College_SU1,Questline_College,FemaleSultry,The Arch-Mage. I'll mind my manners.,Neutral,MG08 stage 200 done (Arch-Mage)
+Questline_College_SU2,Questline_College,FemaleSultry,A whole College at your command. Impressive.,Neutral,MG08 stage 200 done (Arch-Mage)
+Questline_ThievesGuild_ET1,Questline_ThievesGuild,FemaleEvenToned,The Thieves Guild is back on its feet. Because of you.,Neutral,"TG09 stage 200 done (Nightingale, Guild restored)"
+Questline_ThievesGuild_ET2,Questline_ThievesGuild,FemaleEvenToned,A Nightingale now. I'll keep an eye on my purse.,Neutral,"TG09 stage 200 done (Nightingale, Guild restored)"
+Questline_ThievesGuild_YE1,Questline_ThievesGuild,FemaleYoungEager,You lead the Thieves Guild? I won't tell anyone.,Neutral,"TG09 stage 200 done (Nightingale, Guild restored)"
+Questline_ThievesGuild_YE2,Questline_ThievesGuild,FemaleYoungEager,Nocturnal's own agent. That's a little frightening.,Neutral,"TG09 stage 200 done (Nightingale, Guild restored)"
+Questline_ThievesGuild_SU1,Questline_ThievesGuild,FemaleSultry,Guild Master of thieves. I knew I liked you.,Neutral,"TG09 stage 200 done (Nightingale, Guild restored)"
+Questline_ThievesGuild_SU2,Questline_ThievesGuild,FemaleSultry,Riften belongs to you now. In a way.,Neutral,"TG09 stage 200 done (Nightingale, Guild restored)"
+Questline_DarkBrotherhood_ET1,Questline_DarkBrotherhood,FemaleEvenToned,The Emperor is dead. I can't believe you did it.,Neutral,DB11 stage 200 done (Emperor killed)
+Questline_DarkBrotherhood_ET2,Questline_DarkBrotherhood,FemaleEvenToned,The Dark Brotherhood. I hope you know what you're doing.,Neutral,DB11 stage 200 done (Emperor killed)
+Questline_DarkBrotherhood_YE1,Questline_DarkBrotherhood,FemaleYoungEager,You killed the Emperor? I don't want to hear about it.,Neutral,DB11 stage 200 done (Emperor killed)
+Questline_DarkBrotherhood_YE2,Questline_DarkBrotherhood,FemaleYoungEager,Please tell me you're not one of them.,Neutral,DB11 stage 200 done (Emperor killed)
+Questline_DarkBrotherhood_SU1,Questline_DarkBrotherhood,FemaleSultry,The Listener of the Dark Brotherhood. Dangerous company.,Neutral,DB11 stage 200 done (Emperor killed)
+Questline_DarkBrotherhood_SU2,Questline_DarkBrotherhood,FemaleSultry,I'll be careful around you from now on.,Neutral,DB11 stage 200 done (Emperor killed)
+Questline_DarkBrotherhoodDestroyed_ET1,Questline_DarkBrotherhoodDestroyed,FemaleEvenToned,The Dark Brotherhood is finished. Good.,Neutral,DBDestroy stage 200 done
+Questline_DarkBrotherhoodDestroyed_ET2,Questline_DarkBrotherhoodDestroyed,FemaleEvenToned,Skyrim is safer without those assassins.,Neutral,DBDestroy stage 200 done
+Questline_DarkBrotherhoodDestroyed_YE1,Questline_DarkBrotherhoodDestroyed,FemaleYoungEager,The assassins are gone. I feel safer already.,Neutral,DBDestroy stage 200 done
+Questline_DarkBrotherhoodDestroyed_YE2,Questline_DarkBrotherhoodDestroyed,FemaleYoungEager,You stopped them. I'm glad.,Neutral,DBDestroy stage 200 done
+Questline_DarkBrotherhoodDestroyed_SU1,Questline_DarkBrotherhoodDestroyed,FemaleSultry,No more Dark Brotherhood. I'll sleep easier.,Neutral,DBDestroy stage 200 done
+Questline_DarkBrotherhoodDestroyed_SU2,Questline_DarkBrotherhoodDestroyed,FemaleSultry,You hunted the hunters. Well done.,Neutral,DBDestroy stage 200 done
+Questline_CivilWarImperial_ET1,Questline_CivilWarImperial,FemaleEvenToned,The war is over. The Empire holds Skyrim.,Neutral,"CWObj stage 255 done, player Imperial"
+Questline_CivilWarImperial_ET2,Questline_CivilWarImperial,FemaleEvenToned,Ulfric is dead. Maybe now we'll have peace.,Neutral,"CWObj stage 255 done, player Imperial"
+Questline_CivilWarImperial_YE1,Questline_CivilWarImperial,FemaleYoungEager,The war is over. I hope it stays that way.,Neutral,"CWObj stage 255 done, player Imperial"
+Questline_CivilWarImperial_YE2,Questline_CivilWarImperial,FemaleYoungEager,No more fighting. That's all I wanted.,Neutral,"CWObj stage 255 done, player Imperial"
+Questline_CivilWarImperial_SU1,Questline_CivilWarImperial,FemaleSultry,The Legion won. Solitude must be celebrating.,Neutral,"CWObj stage 255 done, player Imperial"
+Questline_CivilWarImperial_SU2,Questline_CivilWarImperial,FemaleSultry,The Empire keeps Skyrim. For now.,Neutral,"CWObj stage 255 done, player Imperial"
+Questline_CivilWarStormcloak_ET1,Questline_CivilWarStormcloak,FemaleEvenToned,The war is over. Skyrim belongs to the Nords again.,Neutral,"CWObj stage 255 done, player Stormcloak"
+Questline_CivilWarStormcloak_ET2,Questline_CivilWarStormcloak,FemaleEvenToned,Ulfric is High King now. Things will change.,Neutral,"CWObj stage 255 done, player Stormcloak"
+Questline_CivilWarStormcloak_YE1,Questline_CivilWarStormcloak,FemaleYoungEager,The war is over. I hope it stays that way.,Neutral,"CWObj stage 255 done, player Stormcloak"
+Questline_CivilWarStormcloak_YE2,Questline_CivilWarStormcloak,FemaleYoungEager,No more fighting. I'm glad it's over.,Neutral,"CWObj stage 255 done, player Stormcloak"
+Questline_CivilWarStormcloak_SU1,Questline_CivilWarStormcloak,FemaleSultry,Ulfric got his crown. I hope he's happy.,Neutral,"CWObj stage 255 done, player Stormcloak"
+Questline_CivilWarStormcloak_SU2,Questline_CivilWarStormcloak,FemaleSultry,A Nord king for Skyrim. We'll see how that goes.,Neutral,"CWObj stage 255 done, player Stormcloak"
+Questline_DawnguardHunters_ET1,Questline_DawnguardHunters,FemaleEvenToned,Harkon is dead. The sun is safe.,Neutral,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
+Questline_DawnguardHunters_ET2,Questline_DawnguardHunters,FemaleEvenToned,The Dawnguard did what they set out to do.,Neutral,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
+Questline_DawnguardHunters_YE1,Questline_DawnguardHunters,FemaleYoungEager,No more vampires blocking out the sun!,Neutral,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
+Questline_DawnguardHunters_YE2,Questline_DawnguardHunters,FemaleYoungEager,I'm glad Harkon is gone.,Neutral,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
+Questline_DawnguardHunters_SU1,Questline_DawnguardHunters,FemaleSultry,The vampire lord is dead. Good riddance.,Neutral,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
+Questline_DawnguardHunters_SU2,Questline_DawnguardHunters,FemaleSultry,The sun stays where it belongs. Thank you.,Neutral,"Dawnguard final quest done, Dawnguard side (DLC1, verify quest ID)"
+Questline_DawnguardVampires_ET1,Questline_DawnguardVampires,FemaleEvenToned,Harkon is dead. You rule the vampires now.,Neutral,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
+Questline_DawnguardVampires_ET2,Questline_DawnguardVampires,FemaleEvenToned,You kept the sun in the sky. That's something.,Neutral,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
+Questline_DawnguardVampires_YE1,Questline_DawnguardVampires,FemaleYoungEager,You're a vampire lord now? Please don't bite me.,Neutral,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
+Questline_DawnguardVampires_YE2,Questline_DawnguardVampires,FemaleYoungEager,I'm glad you didn't block out the sun.,Neutral,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
+Questline_DawnguardVampires_SU1,Questline_DawnguardVampires,FemaleSultry,Lord of Castle Volkihar. I didn't expect that.,Neutral,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
+Questline_DawnguardVampires_SU2,Questline_DawnguardVampires,FemaleSultry,A vampire lord. I'll keep my neck covered.,Neutral,"Dawnguard final quest done, Volkihar side (DLC1, verify quest ID)"
+Questline_Dragonborn_ET1,Questline_Dragonborn,FemaleEvenToned,Miraak is dead. Solstheim is free.,Neutral,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
+Questline_Dragonborn_ET2,Questline_Dragonborn,FemaleEvenToned,There's only one Dragonborn now.,Neutral,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
+Questline_Dragonborn_YE1,Questline_Dragonborn,FemaleYoungEager,You beat Miraak! I knew you would.,Neutral,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
+Questline_Dragonborn_YE2,Questline_Dragonborn,FemaleYoungEager,I'm glad we're done with Apocrypha.,Neutral,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
+Questline_Dragonborn_SU1,Questline_Dragonborn,FemaleSultry,The first Dragonborn is gone. Long live the last.,Neutral,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"
+Questline_Dragonborn_SU2,Questline_Dragonborn,FemaleSultry,"Hermaeus Mora got his way, as always.",Neutral,"Dragonborn final quest done, Miraak defeated (DLC2, verify quest ID)"

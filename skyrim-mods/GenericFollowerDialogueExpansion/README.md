@@ -28,7 +28,7 @@ Quy tắc viết bản 3 (chốt 23/12 sau khi nghe thử giọng, ưu tiên hơ
 - 5 đến 12 từ, mỗi câu một ý, giản dị như follower vanilla nhận xét về địa điểm.
 - Tránh câu đùa, câu liệt kê cụt lủn, câu dài và câu cần diễn nhiều: F5 đọc các câu đó vừa nhanh vừa đều đều. Cảm xúc để Neutral.
 - Câu mẫu đã ưng: "Riverwood. We could stop at the inn for a while." / "The College is near here. I've heard so many stories."
-- 48 câu trong `test50.txt` đã viết lại theo bản 3. 630 câu còn lại vẫn theo kiểu cũ, cần viết lại.
+- Cả 678 câu đã theo bản 3: 48 câu trong `test50.txt` do bạn sửa, 630 câu còn lại viết lại 23/12 (5-12 từ, Neutral, không đùa, không "look at", "so", "stay close", "do you think").
 - Tạo giọng ở máy nhà bằng `mfr-lib\voice\f5vanilla.py` (thay `f5gen.py`), cứ 10 câu nghỉ 5 phút.
 
 Keyword vanilla đã kiểm tra trong Skyrim.esm: LocTypeDraugrCrypt 0x130E2, FalmerHive 0x130E4, VampireLair 0x130EB, ForswornCamp 0x130EE, HagravenNest 0x130E6, BanditCamp 0x130DF, WarlockLair 0x130EC, DragonLair 0x130E0, Mine 0x18EF1, MilitaryFort 0x130E7, AnimalDen 0x130DE, DwarvenAutomatons 0x130E3.
