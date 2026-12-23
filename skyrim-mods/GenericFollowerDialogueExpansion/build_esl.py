@@ -8,7 +8,10 @@ Only Skyrim.esm is a master. DLC and Survival Mode forms are looked up by the sc
 import csv, os, shutil, struct, sys, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "build")
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+OUT = ARGS[0] if ARGS else os.path.join(HERE, "build")
+# --test=ids.txt: only the line ids listed in the file, and comments on every location change with no cooldown
+TEST = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--test=")), None)
 PLUGIN = "GenericFollowerDialogueExpansion.esp"
 MASTERS = ["Skyrim.esm"]
 QUEST_EDID = "GFDE"          # keep <= 10 chars: voice file names use it untruncated
@@ -72,6 +75,7 @@ Z = lambda s: s.encode("cp1252") + b"\0"
 def wstr(s): b = s.encode(); return struct.pack("<H", len(b)) + b
 def objv(fid): return struct.pack("<HhI", 0, -1, fid)
 def p_obj(n, fid): return wstr(n) + bytes([1, 1]) + objv(fid)
+def p_float(n, v): return wstr(n) + bytes([4, 1]) + struct.pack("<f", v)
 def p_int(n, v): return wstr(n) + bytes([3, 1]) + struct.pack("<i", v)
 def p_objs(n, fids): return wstr(n) + bytes([11, 1]) + U32(len(fids)) + b"".join(objv(f) for f in fids)
 def p_ints(n, vs): return wstr(n) + bytes([13, 1]) + U32(len(vs)) + b"".join(struct.pack("<i", v) for v in vs)
@@ -87,6 +91,10 @@ def grup(label, gtype, content): return b"GRUP" + struct.pack("<I", 24 + len(con
 
 def main():
     rows = list(csv.DictReader(open(os.path.join(HERE, "lines.csv"), encoding="utf-8")))
+    if TEST:
+        keep = {l.strip() for l in open(TEST, encoding="utf-8") if l.strip() and not l.startswith("#")}
+        rows = [r for r in rows if r["id"] in keep]
+        assert len(rows) == len(keep), keep - {r["id"] for r in rows}
     contexts = list(dict.fromkeys(r["context"] for r in rows))
     known = set(SINGLE) | {"Hold_" + h for h in HOLDS} | {c for c, _ in PLACES} | {c for c, _ in TYPES} | {q[0] for q in QUESTS}
     missing = [c for c in contexts if c not in known]
@@ -138,6 +146,8 @@ def main():
     props += [p_objs("Quests", [q[1] for q in qs]), p_ints("QuestStage", [q[2] for q in qs]),
               p_ints("QuestTopic", [tix[q[0]] for q in qs]), p_ints("QuestExtra", [q[3] for q in qs]),
               p_obj("CWImperialFaction", CW_IMP), p_obj("CWSonsFaction", CW_SONS), p_obj("ErandurRef", ERANDUR)]
+    if TEST:
+        props += [p_int("ChangesBetweenComments", 1), p_float("CooldownDays", 0.0), p_float("MinGapDays", 0.0)]
     alias_script = wstr(sc) + b"\0" + struct.pack("<H", len(props)) + b"".join(props)
     vmad = (struct.pack("<hhH", 5, 2, 0)                          # no quest script
             + b"\x02" + struct.pack("<H", 0) + wstr("")             # no fragments

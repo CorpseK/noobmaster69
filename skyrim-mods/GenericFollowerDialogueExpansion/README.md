@@ -69,3 +69,6 @@ What the script does:
   being cold), then weather change outdoors (rain, snow, clear after rain/snow) and night/dawn.
 - Quests done before the mod was installed stay silent. Alternative endings of one quest give one comment.
 - At least 1 game hour between two comments (bosses and quests excepted).
+
+Test build: `py -3 build_esl.py build-test --test=test50.txt` keeps only the listed lines and sets
+ChangesBetweenComments 1, CooldownDays 0, MinGapDays 0, so every location change can trigger a comment.
