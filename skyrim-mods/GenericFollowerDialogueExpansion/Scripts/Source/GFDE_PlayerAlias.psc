@@ -1,5 +1,5 @@
-Scriptname LocComm_PlayerAlias extends ReferenceAlias
-{Location Commentary: followers with a vanilla female voice comment on places,
+Scriptname GFDE_PlayerAlias extends ReferenceAlias
+{Generic Follower Dialogue Expansion: followers with a vanilla female voice comment on places,
 weather, Survival Mode needs, bosses and finished quests.
 Needs SKSE and powerofthree's Papyrus Extender. All properties are filled by build_esl.py.}
 

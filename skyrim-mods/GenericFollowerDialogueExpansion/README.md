@@ -1,4 +1,4 @@
-# LocationCommentary (bản thử, chưa build)
+# Generic Follower Dialogue Expansion
 
 Follower nữ dùng giọng vanilla bình luận khi đi qua hold, tàn tích Dwemer, đền thờ. Kiểu RDO/VFE nhưng theo voice type.
 Thiết kế đầy đủ: Claude Doc "Thiết kế mod: Giọng nữ vanilla bình luận khu vực".
@@ -46,14 +46,14 @@ py -3 build_esl.py build
 ```
 
 Writes into `build/`:
-- `LocationCommentary.esp` (ESL flag, only master Skyrim.esm): quest `LocComm` (start game enabled, player alias
-  with `LocComm_PlayerAlias`), one topic per context, one INFO per line (condition GetIsVoiceType, Random flag,
+- `GenericFollowerDialogueExpansion.esp` (ESL flag, only master Skyrim.esm): quest `GFDE` (start game enabled, player alias
+  with `GFDE_PlayerAlias`), one topic per context, one INFO per line (condition GetIsVoiceType, Random flag,
   emotion from the CSV). Lines marked "not Altmer"/"not Dunmer" also check the player's race.
-- `Seq/LocationCommentary.seq`
-- `Scripts/Source/LocComm_PlayerAlias.psc`: compile it with the Creation Kit's PapyrusCompiler (imports: vanilla
-  sources, SKSE sources, powerofthree's Papyrus Extender sources) into `Scripts/LocComm_PlayerAlias.pex`.
+- `Seq/GenericFollowerDialogueExpansion.seq`
+- `Scripts/Source/GFDE_PlayerAlias.psc`: compile it with the Creation Kit's PapyrusCompiler (imports: vanilla
+  sources, SKSE sources, powerofthree's Papyrus Extender sources) into `Scripts/GFDE_PlayerAlias.pex`.
 - `jobs.json` for `f5gen.py`: `py -3 f5gen.py build\jobs.json <mfr-lib\voice> <workdir> build` makes
-  `build/sound/voice/locationcommentary.esp/<voicetype>/*.fuz`.
+  `build/sound/voice/genericfollowerdialogueexpansion.esp/<voicetype>/*.fuz`.
 - `fuz_names.csv`: line id -> voice file name.
 
 Requirements in game: SKSE, powerofthree's Papyrus Extender (follower list). Survival Mode, Dawnguard and

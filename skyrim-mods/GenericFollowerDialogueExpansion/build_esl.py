@@ -1,7 +1,7 @@
-"""Build LocationCommentary.esp (ESL-flagged) and jobs.json for f5gen.py from lines.csv.
+"""Build GenericFollowerDialogueExpansion.esp (ESL-flagged) and jobs.json for f5gen.py from lines.csv.
 
 usage: python build_esl.py [outdir]
-outdir gets:  LocationCommentary.esp, Seq/LocationCommentary.seq, Scripts/Source/*.psc (copied),
+outdir gets:  GenericFollowerDialogueExpansion.esp, Seq/GenericFollowerDialogueExpansion.seq, Scripts/Source/*.psc (copied),
               jobs.json (f5gen.py format: [m, plugin, voicetype, fuz name, text]) and fuz_names.csv.
 Only Skyrim.esm is a master. DLC and Survival Mode forms are looked up by the script at run time.
 """
@@ -9,9 +9,9 @@ import csv, os, shutil, struct, sys, json
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "build")
-PLUGIN = "LocationCommentary.esp"
+PLUGIN = "GenericFollowerDialogueExpansion.esp"
 MASTERS = ["Skyrim.esm"]
-QUEST_EDID = "LocComm"          # keep <= 10 chars: voice file names use it untruncated
+QUEST_EDID = "GFDE"          # keep <= 10 chars: voice file names use it untruncated
 SK = lambda x: x                # Skyrim.esm forms keep index 00
 OWN = len(MASTERS) << 24
 
@@ -123,7 +123,7 @@ def main():
         names.append([r["id"], r["voice"], fuz, r["line"]])
 
     # quest: start game enabled, player alias with the script
-    sc = "LocComm_PlayerAlias"
+    sc = "GFDE_PlayerAlias"
     props = [p_objs("Topics", [topic_id[c] for c in contexts]),
              p_objs("Voices", [VOICES[v] for v in used_voices])]
     pl = [(c, f) for c, f in PLACES if c in tix]
@@ -143,7 +143,7 @@ def main():
             + b"\x02" + struct.pack("<H", 0) + wstr("")             # no fragments
             + struct.pack("<H", 1) + struct.pack("<HhI", 0, 0, quest)   # one alias script: alias 0
             + struct.pack("<hhH", 5, 2, 1) + alias_script)
-    qrec = ("QUST", quest, 0, [("EDID", Z(QUEST_EDID)), ("VMAD", vmad), ("FULL", Z("Location Commentary")),
+    qrec = ("QUST", quest, 0, [("EDID", Z(QUEST_EDID)), ("VMAD", vmad), ("FULL", Z("Generic Follower Dialogue Expansion")),
                                ("DNAM", struct.pack("<HBBiI", 0x0011, 60, 0, 0, 0)), ("NEXT", b""), ("ANAM", U32(1)),
                                ("ALST", U32(0)), ("ALID", Z("Player")), ("FNAM", U32(0)), ("ALFR", U32(0x14)),
                                ("VTCK", U32(0)), ("ALED", b"")])
