@@ -29,7 +29,7 @@ Quy tắc viết bản 3 (chốt 23/12 sau khi nghe thử giọng, ưu tiên hơ
 - Tránh câu đùa, câu liệt kê cụt lủn, câu dài và câu cần diễn nhiều: F5 đọc các câu đó vừa nhanh vừa đều đều. Cảm xúc để Neutral.
 - Câu mẫu đã ưng: "Riverwood. We could stop at the inn for a while." / "The College is near here. I've heard so many stories."
 - Cả 678 câu đã theo bản 3: 48 câu trong `test50.txt` do bạn sửa, 630 câu còn lại viết lại 23/12 (5-12 từ, Neutral, không đùa, không "look at", "so", "stay close", "do you think").
-- Tạo giọng ở máy nhà bằng `mfr-lib\voice\f5vanilla.py` (thay `f5gen.py`), cứ 10 câu nghỉ 5 phút.
+- Tạo giọng bằng `voice/f5vanilla.py` (thay `f5gen.py`), xem mục "Tạo giọng trên cloud". Trên GPU máy nhà: cứ 10 câu nghỉ 5 phút.
 
 Keyword vanilla đã kiểm tra trong Skyrim.esm: LocTypeDraugrCrypt 0x130E2, FalmerHive 0x130E4, VampireLair 0x130EB, ForswornCamp 0x130EE, HagravenNest 0x130E6, BanditCamp 0x130DF, WarlockLair 0x130EC, DragonLair 0x130E0, Mine 0x18EF1, MilitaryFort 0x130E7, AnimalDen 0x130DE, DwarvenAutomatons 0x130E3.
 Boss = actor có LocRefType `Boss` (LCRT 0x130F7). Gặp boss: lúc vào combat với boss (câu ngắn). Hạ boss: khi boss chết. Không tính cooldown 3 lần đổi location.
@@ -39,6 +39,20 @@ Câu có ghi chú `not Altmer` sẽ thêm điều kiện chủng tộc.
 ## Việc tiếp theo
 - Script Python: CSV → ESL (quest, topic, INFO + điều kiện), Papyrus player alias, file batch xVASynth, danh sách tên .fuz.
 - Âm thanh làm ở máy nhà (xVASynth + F5), rồi tạo lip/fuz.
+
+## Tạo giọng trên cloud
+`voice_profile.zip` (3 giọng, mỗi giọng 2 câu mẫu + số đo vanilla) có audio gốc của game nên không để trong repo: người dùng tự gửi vào chat. Giải nén thành `voice_profile/<voicetype>/`.
+
+```
+pip install -r voice/requirements.txt        # thêm torch + torchaudio bản CPU, ffmpeg
+python build_esl.py build
+python voice/f5vanilla.py gen build/jobs.json voice_profile voice_work --limit 20
+```
+
+- Chạy lại lệnh thì làm tiếp phần còn thiếu, và làm lại câu nào đã đổi lời. Model F5-TTS, Vocos và Whisper-small tải từ HuggingFace.
+- CPU: tối đa 2 take mỗi câu, nhận luôn take có độ lệch <= 1.5. Máy nhà chạy CPU 4 luồng mất khoảng 2 phút mỗi take.
+- Xem câu đọc sai trong `voice_work/report.json` (wer > 0.1). Không commit wav; nén `voice_work/wav` gửi lại cho người dùng.
+- Ở máy nhà (không cần GPU): `py -3 wav2fuz.py voice_work\wav build <stage>`, build từ cùng `lines.csv`.
 
 ## Cần test in-game
 - [ ] Vào từng hold / Dwemer ruin / đền với follower của từng giọng, có câu đúng chỗ.

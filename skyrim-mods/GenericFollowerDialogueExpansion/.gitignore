@@ -1,2 +1,6 @@
 build/
 build-test/
+voice_profile/
+voice_work/
+*.wav
+*.zip
