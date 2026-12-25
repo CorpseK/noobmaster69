@@ -130,6 +130,10 @@ def main():
         jobs.append([r["id"], PLUGIN.lower(), r["voice"].lower(), fuz, r["line"]])
         names.append([r["id"], r["voice"], fuz, r["line"]])
 
+    # Say() is silent for a custom topic without a dialogue branch, so every topic gets a normal branch.
+    # Ids come after the infos: voice file names depend on the info ids.
+    branch_id = {c: newid() for c in contexts}
+
     # quest: start game enabled, player alias with the script
     sc = "GFDE_PlayerAlias"
     props = [p_objs("Topics", [topic_id[c] for c in contexts]),
@@ -162,12 +166,17 @@ def main():
     dial = b""
     for c in contexts:
         d = rec("DIAL", topic_id[c], 0, [("EDID", Z(topic_edid[c])), ("PNAM", struct.pack("<f", 50.0)),
+                                         ("BNAM", U32(branch_id[c])),
                                          ("QNAM", U32(quest)), ("DATA", bytes(4)), ("SNAM", b"CUST"),
                                          ("TIFC", U32(len(infos[c])))])
         dial += d + grup(U32(topic_id[c]), 7, b"".join(rec(*i) for i in infos[c]))
         count += 2 + len(infos[c])
     count += 1
-    body = grup(b"DIAL", 0, dial) + grup(b"QUST", 0, rec(*qrec))
+    branches = b"".join(rec("DLBR", branch_id[c], 0, [("EDID", Z(f"GFDE{topic_edid[c]}Branch")), ("QNAM", U32(quest)),
+                                                      ("TNAM", U32(0)), ("DNAM", U32(0)), ("SNAM", U32(topic_id[c]))])
+                        for c in contexts)
+    count += 1 + len(contexts)
+    body = grup(b"DIAL", 0, dial) + grup(b"QUST", 0, rec(*qrec)) + grup(b"DLBR", 0, branches)
     hdr = [("HEDR", struct.pack("<fiI", 1.71, count, nxt[0])), ("CNAM", Z("Corpse.K")),
            ("SNAM", Z("Followers with vanilla female voices comment on places, weather, bosses and quests."))]
     for m in MASTERS: hdr += [("MAST", Z(m)), ("DATA", bytes(8))]

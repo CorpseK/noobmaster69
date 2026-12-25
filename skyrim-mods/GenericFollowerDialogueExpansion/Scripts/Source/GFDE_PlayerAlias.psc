@@ -96,9 +96,20 @@ Event OnLocationChange(Location akOldLoc, Location akNewLoc)
 		Return
 	EndIf
 	Int t = PickPlaceTopic(akOldLoc, akNewLoc)
-	If t >= 0 && TrySay(t, False, False)
-		Changes = 0
+	If t < 0
+		Return
 	EndIf
+	; followers arrive a moment after the player: wait for the loading screen and for them (about 10 s at most)
+	Int tries = 0
+	Utility.Wait(2.0)
+	While tries < 8 && CurLoc == akNewLoc
+		If TrySay(t, False, False)
+			Changes = 0
+			Return
+		EndIf
+		tries += 1
+		Utility.Wait(1.0)
+	EndWhile
 EndEvent
 
 Int Function PickPlaceTopic(Location akOld, Location akNew)
