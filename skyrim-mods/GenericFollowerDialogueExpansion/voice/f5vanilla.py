@@ -1,7 +1,7 @@
 r"""F5-TTS voicing tuned to sound like vanilla (settled 2026-12-23).
 
   f5vanilla.py profile CORPUS OUT [gen_ltas.json]   home PC: reference clips + vanilla statistics per voice type
-  f5vanilla.py gen JOBS PROFILE WORK [--limit N] [--batch 10] [--pause S] [--takes N] [--accept D] [--nfe 32]
+  f5vanilla.py gen JOBS PROFILE WORK [--limit N] [--batch 10] [--pause S] [--takes N] [--accept D] [--nfe 32] [--overrides O.json]
                                                     any machine, CPU or CUDA: WORK/wav/<voicetype>/<line id>.wav + report.json
 Then on the home PC (no GPU needed): wav2fuz.py WORK/wav <build dir> <stage dir>
 
@@ -9,6 +9,7 @@ JOBS is jobs.json from build_esl.py: [line id, plugin, voicetype, name.fuz, text
 .fuz names change when lines are added. gen resumes where it stopped and redoes lines whose text changed.
 Best of N takes by Whisper WER, then distance to vanilla; a take with distance <= D is accepted at once.
 Defaults: GPU 4 takes, no early accept; CPU at most 2 takes, accept 1.5.
+O.json: {line id: {"say": respelled text for hard names, "slow": length factor}}.
 Pause between batches: 300 s on a GPU, none on CPU, unless --pause is given.
 PROFILE holds vanilla game audio: never commit it.
 """
@@ -73,6 +74,7 @@ def gen(a):
     rp=os.path.join(a.work,"report.json"); rep=json.load(open(rp,encoding="utf-8")) if os.path.exists(rp) else {}
     jobs=[j for j in json.load(open(a.jobs,encoding="utf-8")) if not (os.path.exists(os.path.join(out,j[2],j[0]+".wav")) and rep.get(j[0],{}).get("text")==j[4])]
     if a.limit: jobs=jobs[:a.limit]
+    OV=json.load(open(a.overrides,encoding="utf-8")) if a.overrides else {}
     V={}
     for vt in sorted({j[2] for j in jobs}): V[vt]=Voice(json.load(open(os.path.join(a.profile,vt,"voice.json"),encoding="utf-8")))
     print(len(jobs),"lines to do on","cuda" if cuda else "cpu",flush=True)
@@ -80,14 +82,14 @@ def gen(a):
     f5=F5TTS(device="cuda" if cuda else "cpu"); asr=pipeline("automatic-speech-recognition",model="openai/whisper-small",device=0 if cuda else -1,torch_dtype=torch.float16 if cuda else torch.float32)
     for n,(id,pl,vt,fn,text) in enumerate(jobs):
         if n and n%a.batch==0 and pause: torch.cuda.empty_cache(); print("== pause %ds after %d lines"%(pause,n),flush=True); time.sleep(pause)
-        v=V[vt]; t0=time.time(); want=float(v.co@vec(text))*1.08; tk=[]
+        v=V[vt]; t0=time.time(); o=OV.get(id,{}); say=o.get("say",text); want=float(v.co@vec(text))*1.08*o.get("slow",1); tk=[]
         for seed in (7,42):
             for k,(rf,rt,rd) in enumerate(v.refs):
                 if len(tk)>=takes or any(q[0]==0 and q[1]<=accept for q in tk): continue
-                x,sr,_=f5.infer(ref_file=os.path.join(a.profile,vt,rf),ref_text=rt,gen_text=text,seed=seed,fix_duration=rd+want+0.35,nfe_step=a.nfe,show_info=lambda *z:None); x=np.asarray(x,dtype="float32")
+                x,sr,_=f5.infer(ref_file=os.path.join(a.profile,vt,rf),ref_text=rt,gen_text=say,seed=seed,fix_duration=rd+want+0.35,nfe_step=a.nfe,show_info=lambda *z:None); x=np.asarray(x,dtype="float32")
                 f=os.path.join(tmp,"%s.r%ds%d.wav"%(id,k,seed)); sf.write(f,x,sr,subtype="FLOAT")
                 y=librosa.resample(x,orig_sr=sr,target_sr=16000); h=asr({"raw":y,"sampling_rate":16000},generate_kwargs={"language":"en"})["text"].strip()
-                e=wer(text,h); ft,mf=feat(x,sr,text); tk.append((max(0,e-.1),v.dist(ft,mf),e,h,float(ft[2]),x,sr))
+                e=min(wer(text,h),wer(say,h)); ft,mf=feat(x,sr,text); tk.append((max(0,e-.1),v.dist(ft,mf),e,h,float(ft[2]),x,sr))
         t=min(tk,key=lambda t:t[:2]); g=v.gen_ltas if v.gen_ltas is not None else np.mean([ltas(librosa.resample(q[5],orig_sr=q[6],target_sr=SR)) for q in tk],0)
         os.makedirs(os.path.join(out,vt),exist_ok=True); sf.write(os.path.join(out,vt,id+".wav"),post(librosa.resample(t[5],orig_sr=t[6],target_sr=SR),{"eq":v.eq,"lev":v.lev},g),SR,subtype="PCM_16")
         rep[id]=dict(text=text,heard=t[3],wer=round(t[2],2),dist=round(t[1],3),wps=round(t[4],2)); json.dump(rep,open(rp,"w",encoding="utf-8"),indent=0,ensure_ascii=False)
@@ -97,5 +99,5 @@ def gen(a):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__,formatter_class=argparse.RawDescriptionHelpFormatter); q=p.add_subparsers(dest="cmd",required=True)
     c=q.add_parser("profile"); c.add_argument("corpus"); c.add_argument("out"); c.add_argument("gen_ltas",nargs="?"); c.set_defaults(f=profile)
-    c=q.add_parser("gen"); [c.add_argument(x) for x in ("jobs","profile","work")]; c.add_argument("--limit",type=int); c.add_argument("--batch",type=int,default=10); c.add_argument("--pause",type=int); c.add_argument("--takes",type=int); c.add_argument("--accept",type=float); c.add_argument("--nfe",type=int,default=32); c.set_defaults(f=gen)
+    c=q.add_parser("gen"); [c.add_argument(x) for x in ("jobs","profile","work")]; c.add_argument("--limit",type=int); c.add_argument("--batch",type=int,default=10); c.add_argument("--pause",type=int); c.add_argument("--takes",type=int); c.add_argument("--overrides"); c.add_argument("--accept",type=float); c.add_argument("--nfe",type=int,default=32); c.set_defaults(f=gen)
     a=p.parse_args(); a.f(a)

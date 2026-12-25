@@ -46,11 +46,12 @@ Câu có ghi chú `not Altmer` sẽ thêm điều kiện chủng tộc.
 ```
 pip install -r voice/requirements.txt        # thêm torch + torchaudio bản CPU, ffmpeg
 python build_esl.py build
-python voice/f5vanilla.py gen build/jobs.json voice_profile voice_work --limit 20
+python voice/f5vanilla.py gen build/jobs.json voice_profile voice_work --overrides voice/overrides.json --limit 20
 ```
 
 - Chạy lại lệnh thì làm tiếp phần còn thiếu, và làm lại câu nào đã đổi lời. Model F5-TTS, Vocos và Whisper-small tải từ HuggingFace.
 - CPU: tối đa 2 take mỗi câu, nhận luôn take có độ lệch <= 1.5. Máy nhà chạy CPU 4 luồng mất khoảng 2 phút mỗi take.
+- `voice/overrides.json`: theo id câu, `say` là cách viết lại để đọc đúng tên riêng, `slow` là hệ số kéo dài câu đọc quá nhanh. Đã kiểm tra với giọng vanilla: Hircine = Herseen, Sinding = Sinnding, Hjaalmarch = Yalmarch, Dunmer = Dun-mer, Eola = Ayola. Peryite = Perryite chưa chắc. Câu mới có các tên này thì thêm vào file.
 - Xem câu đọc sai trong `voice_work/report.json` (wer > 0.1). Không commit wav; nén `voice_work/wav` gửi lại cho người dùng.
 - Ở máy nhà (không cần GPU): `py -3 wav2fuz.py voice_work\wav build <stage>`, build từ cùng `lines.csv`.
 
