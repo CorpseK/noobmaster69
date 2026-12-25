@@ -1,0 +1,272 @@
+id,line_heard,note
+Hold_Whiterun_ET1,The plains of Whiterun. You can see for miles out here.,hơi rè
+Hold_Whiterun_ET2,"Whiterun Hold. Good farmland, and giants in the hills.",rè
+Hold_Whiterun_YE1,It's so open out here. I like it.,"thử ngược lại ""I like it out here, it's so open!"""
+Hold_Whiterun_YE3,All these farms. Somebody has to feed Skyrim.,hơi rè
+Hold_Whiterun_SU3,Whiterun Hold. Nobody comes out here for the scenery.,"""Whiterun"" nghe đang hơi sai"
+Hold_Haafingar_ET1,The Legion keeps a close watch on these roads.,rè
+Hold_Haafingar_ET2,Haafingar. The Empire's grip is strongest here.,"rè. chữ ""here"" nên là nốt hạ thay vì cao"
+Hold_Haafingar_YE1,I've always wanted to visit the Bards College.,hơi rè
+Hold_Haafingar_SU1,Solitude isn't far. I've always liked it there.,hơi rè
+Hold_Eastmarch_ET1,Watch your step near the hot springs.,"chậm, hơi rè"
+Hold_Eastmarch_ET2,Eastmarch. Stormcloak country. Mind what you say here.,lệch giọng gốc
+Hold_Eastmarch_ET3,The snow gets deep in these parts. Keep moving.,lệch giọng gốc
+Hold_Eastmarch_YE1,They say there are hot springs all over Eastmarch.,hơi rè
+Hold_Eastmarch_YE2,"Windhelm is the oldest city in Skyrim, you know.",hơi rè
+Hold_Eastmarch_YE3,I wouldn't mind a bath in one of those springs.,rè
+Hold_Rift_ET1,Keep an eye on your purse if we stop in Riften.,hơi rè
+Hold_Rift_ET2,The Rift. Plenty of bandits hide in these woods.,rè
+Hold_Rift_ET3,Keep to the road. Riften's guards rarely come out this far.,chậm
+Hold_Rift_YE3,I'd like to see Lake Honrich before we go.,hơi rè
+Hold_Reach_ET1,Keep to the road. This is Forsworn country.,"chậm, hơi rè"
+Hold_Reach_ET2,The Reach is dangerous. Keep your weapon close.,lệch giọng gốc
+Hold_Reach_ET3,Markarth sits on old Dwarven stone. You can see it from here.,lệch giọng gốc
+Hold_Reach_SU2,"Markarth is close. Silver and secrets, all of it.",hơi nhanh
+Hold_Reach_SU3,I'd rather not meet the Forsworn out here.,"""Forsworn"" bị đọc sai"
+Hold_Pale_YE1,It's so cold here. I should have worn something warmer.,hơi rè
+Hold_Pale_SU2,Nothing but miners and snow out here.,hơi rè
+Hold_Falkreath_ET2,Falkreath is quiet. The dead keep it that way.,"rè, lệch giọng gốc"
+Hold_Falkreath_YE1,These trees are so tall. It's beautiful here.,hơi nhanh
+Hold_Falkreath_YE2,I like the forest here. It's always green.,"câu này hay, rõ accent và không rè"
+Hold_Falkreath_SU3,Falkreath. Not the liveliest place in Skyrim.,
+Hold_Hjaalmarch_ET2,Hjaalmarch. Watch for mudcrabs along the water.,"rè, chậm và lệch giọng gốc"
+Hold_Hjaalmarch_ET3,Morthal isn't far. We can rest there.,lệch giọng gốc
+Hold_Winterhold_ET1,There isn't much left of Winterhold these days.,rè
+Hold_Winterhold_ET3,The mages keep to their College. The townsfolk don't trust them.,rè
+Hold_Winterhold_SU2,"Winterhold. Snow, mages, and not much else.","hơi nhanh, thêm khoảng nghỉ giữa các dấu phẩy"
+Hold_Winterhold_SU3,I hear the Jarl here has very little to rule.,rè
+Loc_DwemerRuin_ET1,Dwarven ruins. Be careful what you touch.,hơi chậm
+Loc_DwemerRuin_ET2,Watch for traps. The Dwemer built them everywhere.,hơi chậm
+Loc_DwemerRuin_ET3,Their machines still guard these halls.,hơi rè
+Loc_DwemerRuin_YE1,The dwarves built all of this? It's incredible.,"""It's incredible"" chưa thực sự lên chất khen lắm, hơi monotone"
+Loc_DwemerRuin_SU1,The Dwemer left so much behind. I wonder why.,hơi rè
+Temple_Kynareth_ET1,The Temple of Kynareth. The priestesses here can heal us.,rè
+Temple_Kynareth_ET2,Kynareth watches over the sky and the wind.,"rè, lệch giọng gốc"
+Temple_Kynareth_ET3,We should make an offering while we're here.,"hơi rè, lệch giọng gốc"
+Temple_Kynareth_YE2,The Gildergreen is right outside. It's lovely.,"thử kết với ""It's so lovely"", và nâng biểu cảm hơn."
+Temple_Kynareth_YE3,Kynareth gave us the sky. I'm grateful for that.,lệch giọng gốc
+Temple_Kynareth_SU1,"The priestesses here are kind. Too kind, maybe.","rè, hơi nhanh"
+Temple_Kynareth_SU2,A temple to the wind. How fitting for Whiterun.,"rè, hơi nhanh"
+Temple_Kynareth_SU3,I prefer my shrines a little less drafty.,rè
+Temple_Dibella_ET1,The Temple of Dibella. Keep your voice down in here.,"rè, lệch giọng gốc"
+Temple_Dibella_ET3,Dibella's followers are very devoted. Show some respect.,"rè, lệch giọng gốc"
+Temple_Dibella_YE3,I'd love to see the inner sanctum one day.,rè. câu này có thể phải thêm check để không nói trong sanctum
+Temple_Dibella_SU1,Dibella. Now there's a goddess I understand.,hơi rè
+Temple_Dibella_SU2,Beauty and love. Every city needs a temple like this.,hơi rè
+Temple_Dibella_SU3,I could stay here for a while.,hơi rè
+Temple_Mara_ET1,The Temple of Mara. People come here to be married.,hơi rè
+Temple_Mara_ET2,Mara watches over families. A good thing to remember.,câu này chuẩn của eventoned nhưng hơi rè
+Temple_Mara_ET3,The priests here help the poor. Not many do in Riften.,hơi rè
+Temple_Mara_SU1,A wedding temple. How romantic.,hơi nhanh
+Temple_Divines_ET1,The Temple of the Divines. Eight gods under one roof.,lệch giọng gốc
+Temple_Divines_ET2,The Thalmor keep watch over this temple now.,nghe như câu hỏi hơn là bình luận
+Temple_Divines_ET3,Say a prayer while we're here. It can't hurt.,lệch giọng gốc
+Temple_Divines_SU2,A grand temple for a grand city.,hơi rè
+Temple_Divines_SU3,The priests here look tired. I can't blame them.,hơi rè
+Temple_Talos_ET1,The Temple of Talos. Few places still honor him openly.,hơi rè
+Temple_Talos_ET2,Talos was a Nord. Windhelm hasn't forgotten.,câu này là tốt nhất trong số các câu eventoned
+Temple_Talos_ET3,The Thalmor would burn this place if they could.,hơi rè
+Temple_Talos_SU1,"Worshipping Talos. Brave, or foolish. I can't decide.",hơi nhanh
+Temple_Talos_SU3,A temple for the people who lost the war.,hơi rè
+Loc_DraugrCrypt_ET2,Keep your voice down. Something might wake.,lệch giọng gốc
+Loc_DraugrCrypt_ET3,Draugr guard these tombs. Be ready.,câu này nghe như accent sultry chứ không phải eventoned
+Loc_DraugrCrypt_YE2,I hate the way the dead stare at you.,thiếu sự sợ hãi trong lời nói
+Loc_FalmerHive_ET1,Falmer. They hunt by sound. Keep quiet.,lệch giọng gốc
+Loc_FalmerHive_ET2,Watch for their traps. The Falmer use poison.,lệch giọng gốc
+Loc_FalmerHive_ET3,This place belongs to the Falmer now.,"lệch giọng gốc, nghe như câu hỏi"
+Loc_FalmerHive_YE3,It smells awful down here.,thiếu biểu cảm
+Loc_FalmerHive_SU1,"The Falmer. Once elves, now this.",hơi nhanh
+Loc_VampireLair_ET1,Vampires. Don't let them get close.,câu này của eventoned cũng chuẩn này
+Loc_VampireLair_ET3,Carry a healing potion. Their bite carries disease.,"câu này bật lên khi ở cửa hang nào đó mà không biết trước là hang vampire thì hơi break immersion. đổi lại thành ""vampire's bite carries diease, you know?"""
+Loc_VampireLair_YE3,Is that blood on the floor?,"rè, câu này nên có biểu cảm hơn"
+Loc_VampireLair_SU1,Vampires. They like their lairs dark and quiet.,hơi nhanh
+Loc_VampireLair_SU2,I'd rather keep my blood where it is.,hơi rè
+Loc_VampireLair_SU3,Be careful. Vampires are charming at first.,hơi rè
+Loc_ForswornCamp_YE1,The Forsworn scare me. They're savage.,hơi rè
+Loc_ForswornCamp_SU2,I'd rather not end up on one of their stakes.,hơi rè
+Loc_ForswornCamp_SU3,These people have nothing to lose.,hơi rè
+Loc_HagravenNest_ET1,A hagraven nest. Their magic is dangerous.,hơi rè
+Loc_HagravenNest_ET2,Keep your distance. Hagravens use fire.,"hơi rè, lệch giọng gốc"
+Loc_HagravenNest_ET3,Hagravens were women once. Not anymore.,"đổi nửa sau thành ""can you believe it?"""
+Loc_HagravenNest_YE1,I've heard hagravens eat people.,hagravens-eat như bị dính vào nhau
+Loc_HagravenNest_YE2,I don't like the look of this place.,nên có thêm biểu cảm
+Loc_HagravenNest_SU2,Feathers and bones. Not my style.,hơi nhanh
+Loc_HagravenNest_SU3,I'd keep my distance from that witch.,hơi rè
+Loc_BanditCamp_ET1,Bandits. There are probably more of them nearby.,lệch giọng gốc
+Loc_BanditCamp_ET2,Careful. Bandits like to ambush travelers.,"rè, lệch giọng gốc, nghe như sultry"
+Loc_BanditCamp_ET3,They'll have lookouts. Watch the high ground.,lệch giọng gốc
+Loc_BanditCamp_YE1,I think there are bandits here. We should be careful.,hơi rè
+Loc_BanditCamp_YE3,Why do bandits always pick the nicest spots?,"rè, bị hơi monotone, nên có cảm xúc hơi ghen/khó chịu"
+Loc_BanditCamp_SU1,Bandits. They must have something worth stealing.,hơi rè
+Loc_BanditCamp_SU2,Bandits never keep anything nice for long.,rè
+Loc_BanditCamp_SU3,"I've met men like this before. Thieves, all of them.",hơi rè
+Loc_WarlockLair_ET1,Necromancers. Watch for raised corpses.,lệch giọng gốc
+Loc_WarlockLair_ET2,Mages hide out here. They'll use their spells.,lệch giọng gốc
+Loc_WarlockLair_ET3,Stay out of sight until we're ready.,lệch giọng gốc
+Loc_WarlockLair_YE3,What are they doing down here?,nên có biểu cảm hơn
+Loc_WarlockLair_SU1,"Mages who left the College, or were thrown out.",hơi rè
+Loc_WarlockLair_SU2,Necromancy. I'll never understand it.,rè
+Loc_DragonLair_ET1,A dragon lair. Stay low and keep moving.,lệch giọng gốc
+Loc_DragonLair_ET2,"If it lands, aim for the wings.",lệch giọng gốc
+Loc_DragonLair_ET3,Find cover. Dragon fire spreads fast.,lệch giọng gốc
+Loc_DragonLair_YE1,A dragon lives here? I want to go home.,thiếu biểu cảm
+Loc_DragonLair_YE3,I hope it's not home.,câu này hơi lạ. đổi hoặc bỏ
+Loc_DragonLair_SU1,A dragon's lair. At least they hoard gold.,rè
+Loc_DragonLair_SU2,This is the last place I want to be.,"hơi rè, thiếu biểu cảm"
+Loc_DragonLair_SU3,"If we live, I want a share of the gold.",hơi rè
+Loc_Mine_ET1,Watch your head. These old tunnels aren't safe.,lệch giọng gốc
+Loc_Mine_ET2,Old mine. There could be anything down here.,lệch giọng gốc
+Loc_Mine_ET3,Watch for falling rocks in here.,lệch giọng gốc
+Loc_Mine_YE2,I hope the walls don't cave in.,rè
+Loc_Mine_YE3,There might be ore in here. Or gems.,rè
+Loc_Mine_SU2,I'll be covered in dust after this.,nên kết thúc bằng một tiếng thở dài thử xem
+Loc_Mine_SU3,"If there are gems in here, I want first pick.","kết thúc bằng "", ok?"""
+Loc_MilitaryFort_ET1,An old fort. There may be soldiers or bandits inside.,lệch giọng gốc
+Loc_MilitaryFort_ET2,These forts were built to hold out a siege.,"lệch giọng gốc, chậm"
+Loc_MilitaryFort_ET3,Watch the towers. Archers like the high ground.,lệch giọng gốc
+Loc_MilitaryFort_YE2,These walls are thick. They built it to last.,rè
+Loc_MilitaryFort_SU3,I'd rather go around than through.,hơi rè
+Loc_AnimalDen_ET1,Something lives in here. Be careful.,lệch giọng gốc
+Loc_AnimalDen_ET2,Animal tracks. Something big lives here.,lệch giọng gốc
+Loc_AnimalDen_ET3,Stay alert. Animals defend their dens.,lệch giọng gốc
+Loc_AnimalDen_YE2,I hope it's not a bear.,thiéu biểu cảm
+Loc_AnimalDen_YE3,I don't want to meet whatever lives here.,"thiéu biểu cảm, chữ lives nghe như left"
+Loc_AnimalDen_SU1,Some animal has made its home here. Let's be careful.,rè
+Loc_AnimalDen_SU2,There are bones everywhere. Let's not linger.,rè
+Loc_AnimalDen_SU3,I'd rather fight bandits than wolves.,chữ cuối rè
+Boss_Start_ET1,There. That one's the leader.,câu này chuẩn eventoned nữa này
+Boss_Start_ET2,This one's dangerous. Be careful.,lệch giọng gốc
+Boss_Start_YE2,This is a terrible idea!,hơi cao
+Boss_Start_YE3,You never said it would be this big!,"lệch giọng gốc, rè"
+Boss_Start_SU2,Now this is more like it.,rè
+Boss_Defeated_ET2,That was the last of them.,lệch giọng gốc
+Boss_Defeated_ET3,Good. Let's see what they were guarding.,"chữ ""good"" lệch giọng gốc"
+Boss_Defeated_YE1,Never do that to me again.,hơi rè
+Boss_Defeated_YE2,We're alive. No thanks to you.,rè
+Boss_Defeated_YE3,I thought we were going to die.,thêm biểu cảm
+Boss_Defeated_SU2,"Now, let's see what they left behind.",rè
+Boss_Defeated_SU3,Not bad. Not bad at all.,"rè, thiếu biểu cảm"
+Weather_Rain_ET1,It's raining. We should find some shelter.,rè
+Weather_Rain_ET3,Rain makes it hard to hear anyone coming.,"rè, lệch giọng gốc"
+Weather_Rain_YE1,I hope the rain stops soon.,rè
+Weather_Rain_YE2,I'm soaked through. I hate this.,"rè, thiếu biểu cảm"
+Weather_Rain_YE3,I like the sound of the rain.,rè
+Weather_Rain_SU2,Rain. Just what I needed.,thiếu biểu cảm. nên có tiếng thở dài ở giữa
+Weather_Rain_SU3,A warm inn would be lovely right now.,rè
+Weather_Snow_ET1,Snow. Keep moving or you'll freeze.,lệch giọng gốc
+Weather_Snow_ET2,This storm could get worse. Keep moving.,"lệch giọng gốc, chậm"
+Weather_Snow_ET3,Watch your footing. The snow hides the ice.,"lệch giọng gốc, rè"
+Weather_Snow_YE1,It's freezing. I can't feel my toes.,chữ freezing thiếu biểu cảm nghe khá kì
+Weather_Clear_ET2,Clear skies. We'll make good time now.,"lệch giọng gốc, rè"
+Weather_Clear_SU2,That's much better. I was getting tired of it.,"thay ""it"" với ""the rain"""
+Time_Night_ET1,It's getting dark. We should find a place to rest.,lệch giọng gốc
+Time_Night_ET2,Wolves hunt at night. Stay alert.,lệch giọng gốc
+Time_Night_ET3,Night travel is dangerous. Keep your eyes open.,"rè, lệch giọng gốc"
+Time_Night_YE2,The stars are bright tonight.,
+Time_Night_SU1,It's late. I'd like a warm bed.,rè
+Time_Night_SU2,The night is lovely. The wolves are not.,rè
+Time_Night_SU3,We should find an inn before it gets darker.,rè
+Time_Dawn_ET3,The sun's coming up. We made it through the night.,"rè, lệch giọng gốc"
+Time_Dawn_YE1,The sunrise is lovely this morning.,hơi rè
+Time_Dawn_YE3,A new day. I like mornings.,rè
+Time_Dawn_SU2,I'm not at my best in the morning.,rè
+Time_Dawn_SU3,At least the light is nice.,rè
+Survival_Cold_ET1,You're freezing. Put on something warmer.,hơi rè
+Survival_Cold_ET3,This cold will kill you if we don't stop.,hơi chậm
+Survival_Cold_YE1,You're shaking. Are you all right?,hơi thiếu biểu cảm
+Survival_Cold_YE2,You look cold. Let's find a fire.,rè
+Survival_Cold_YE3,Your lips are turning blue.,"thêm ""you are freezing""  sau đó"
+Survival_Cold_SU1,You look frozen. Find a cloak.,hơi rè
+Survival_Cold_SU2,We need to get you warm. Now.,"chữ ""Now"" lệch giọng gốc"
+Survival_Cold_SU3,You can't fight like this. Find a fire.,rè
+Survival_Warm_ET1,That's better. Warm up a little longer.,hơi rè
+Survival_Warm_ET3,Rest by the fire. We're not in a hurry.,rè
+Survival_Warm_YE2,I could sit here all night.,rè
+Survival_Warm_SU2,"A fire, at last. I was freezing.",rè
+Survival_Hungry_ET1,You need to eat something.,"nghe như câu hỏi, rè"
+Survival_Hungry_ET2,When did you last eat? You look weak.,"lệch giọng gốc, rè"
+Survival_Hungry_ET3,Eat something before we go on.,rè
+Survival_Hungry_YE2,You should eat. I'm hungry too.,"""too"" nên có biểu cảm hơn"
+Survival_Hungry_YE3,Do we have any bread left?,nghe chưa giống câu hỏi lắm
+Survival_Hungry_SU2,I'd kill for a hot meal right now.,hơi rè
+Survival_Hungry_SU3,Eat something. You look terrible.,rè
+Survival_Tired_ET1,You need rest. Let's find a bed.,hơi rè
+Survival_Tired_ET2,You're tired. That's when mistakes happen.,"lệch giọng gốc, chậm"
+Survival_Tired_ET3,We should stop and sleep for a while.,"rè, chậm"
+Survival_Tired_YE1,You look tired. You should rest.,"thay nửa sau bằng ""We should rest."""
+Survival_Tired_YE2,Can we please rest? I'm exhausted.,rè
+Survival_Tired_YE3,You need to sleep. I could use some too.,hơi rè
+Survival_Tired_SU3,You look exhausted. Let's stop.,hơi rè
+City_Whiterun_ET1,Whiterun. We should rest while we're here.,lệch giọng gốc
+City_Whiterun_ET2,Whiterun. The guards here are good at their job.,lệch giọng gốc
+City_Whiterun_ET3,The Jarl keeps a good city. Mostly.,lệch giọng gốc
+City_Whiterun_YE2,I love Whiterun. There's always something going on.,rè
+City_Whiterun_YE3,I wonder if the Companions are in town.,rè
+City_Whiterun_SU1,Whiterun. People here love to talk.,"rè, hơi nhanh"
+City_Whiterun_SU2,"Whiterun. Good for trade, not much else.",Whiterun đọc sai
+City_Solitude_ET2,Keep your weapons sheathed here. The guards are strict.,"lệch giọng gốc, chậm"
+City_Solitude_ET3,The Blue Palace is up on the hill.,lệch giọng gốc
+City_Solitude_SU1,"Solitude. Finally, a proper city.",hơi nhanh
+City_Solitude_SU2,The finest clothes in Skyrim are sold here.,rè
+City_Solitude_SU3,I could spend all day at Radiant Raiment.,rè
+City_Windhelm_ET1,Windhelm. Ulfric's city. Mind your tongue.,"lệch giọng gốc, nên có check để không nói câu này khi civil ward kết thúc và ulfric bị giết"
+City_Windhelm_ET2,The streets are cold here. The people too.,lệch giọng gốc
+City_Windhelm_ET3,The Palace of the Kings is old. Very old.,rè
+City_Windhelm_YE2,The Dunmer here have a hard life.,rè
+City_Windhelm_YE3,I've heard a lot of stories about Ulfric.,rè
+City_Windhelm_SU1,Windhelm. Old stone and older grudges.,"hơi nhanh, rè"
+City_Windhelm_SU2,It's freezing here. How does anyone live like this?,"""live"" phát âm sai"
+City_Riften_ET2,The guards here can be bought. Remember that.,lệch giọng gốc
+City_Riften_ET3,The Thieves Guild runs this city in all but name.,hơi rè
+City_Riften_YE1,Riften isn't all bad. The lake is nice.,rè
+City_Riften_YE3,The canals here smell awful.,nên có thêm biểu cảm
+City_Riften_SU1,Riften. My kind of city.,rè
+City_Riften_SU2,Everyone here has a secret. Some even keep them.,hơi rè
+City_Riften_SU3,Be careful who you talk to in Riften.,rè
+City_Markarth_YE3,I don't like the way people stare at us here.,hơi rè
+City_Markarth_SU2,Lovely city. I wouldn't trust anyone in it.,hơi rè
+City_Markarth_SU3,The Silver-Bloods know how to live well.,hơi rè
+Town_Riverwood_ET1,Riverwood. We could stop at the inn for a while.,lệch giọng gốc
+Town_Riverwood_ET2,The Sleeping Giant Inn is just up the road.,"rè, lệch giọng gốc"
+Town_Riverwood_YE1,Riverwood's nice. It's so peaceful here.,lệch giọng gốc
+Town_Riverwood_YE3,The river here is clear and cold.,hơi rè
+Town_Riverwood_SU2,Riverwood. Nothing ever happens here.,hơi nhanh
+Town_Rorikstead_ET1,"Rorikstead. Good farmland, despite everything.","rè,lệch giọng gốc"
+Town_Rorikstead_ET2,We can rest at the Frostfruit Inn.,rè
+Town_Rorikstead_ET3,Quiet place. The people work hard here.,rè
+Town_Rorikstead_YE3,It's nice to see a village doing well.,hơi rè
+Town_Ivarstead_ET1,Ivarstead. The steps to High Hrothgar start here.,hơi rè
+Town_Ivarstead_YE1,The Throat of the World is right there.,rè
+Town_Ivarstead_YE2,I'd like to climb the steps someday.,"đổi thành ""I'd like to climb the steps too!"""
+Town_Ivarstead_SU2,Pilgrims and farmers. Not much else here.,rè
+Town_Ivarstead_SU3,I'm not climbing seven thousand steps.,nên có thêm biểu cảm
+Town_DragonBridge_ET1,Dragon Bridge. Imperial soldiers pass through here often.,rè
+Town_DragonBridge_ET2,The bridge is older than anyone can remember.,"nên đổi mở đầu thành ""This bridge..."""
+Town_DragonBridge_ET3,The Four Shields Tavern is right here.,rè
+Town_DragonBridge_SU1,Dragon Bridge. Not much here but the bridge.,rè
+Town_DragonBridge_SU2,Lumber and soldiers. That's all there is here.,rè
+Town_DragonBridge_SU3,"We won't be staying long, will we?","rè, đổi phần cuối thành "", will we now?"""
+Special_HighHrothgar_ET1,High Hrothgar. The Greybeards have lived here for ages.,lệch giọng gốc
+Special_HighHrothgar_ET2,Speak softly. The Greybeards value silence.,lệch giọng gốc
+Special_HighHrothgar_ET3,Not many people ever make it this far up.,"lệch giọng gốc, hơi rè"
+Special_HighHrothgar_YE1,We're high up. I can see half of Skyrim.,hơi rè
+Special_HighHrothgar_SU1,"All those steps, for a cold stone monastery.",rè
+Special_HighHrothgar_SU3,It's very quiet. I don't like it.,rè
+Special_Blackreach_ET2,Careful. The Falmer are everywhere down here.,"lệch giọng gốc, nên nói theo kiểu không biết về nơi này."
+Special_Blackreach_ET3,A whole world under the ground.,"rè, hơi lệch giọng gốc"
+Special_Blackreach_YE1,"It's lovely down here, in a strange way.",rè
+Special_Blackreach_YE3,I never knew this was under Skyrim.,hơi rè
+Special_Blackreach_SU2,"It's lovely here. Strange, but lovely.",rè
+Special_Blackreach_SU3,I'd like to see the sun again soon.,rè
+Special_College_ET1,The College of Winterhold. Mages from all over study here.,rè
+Special_College_ET2,Watch your step on the bridge.,rè
+Special_College_YE2,I wonder if they'd teach me a spell.,rè
+Special_College_YE3,It's even bigger than I imagined.,rè
+Special_College_SU1,Mages. They think they know everything.,"rè, hơi nhanh"
+Special_College_SU2,The College. All books and no fun.,hơi nhanh
+Special_SkyHaven_ET1,Sky Haven Temple. The Blades' old stronghold.,
+Special_SkyHaven_ET2,This place was built to hide from the world.,"rè, hơi chậm"
+Special_SkyHaven_ET3,The Blades once served the Dragonborn emperors.,rè
+Special_SkyHaven_YE1,There's a lot of history in these walls.,rè
+Special_SkyHaven_YE2,"It feels safe here, somehow.",rè
+Special_SkyHaven_SU2,The Blades certainly liked their secrets.,rè

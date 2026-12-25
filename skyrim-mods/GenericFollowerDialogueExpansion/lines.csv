@@ -2,7 +2,7 @@ id,context,voice,line,emotion,condition_note
 Hold_Whiterun_ET1,Hold_Whiterun,FemaleEvenToned,The plains of Whiterun. You can see for miles out here.,Neutral,
 Hold_Whiterun_ET2,Hold_Whiterun,FemaleEvenToned,"Whiterun Hold. Good farmland, and giants in the hills.",Neutral,
 Hold_Whiterun_ET3,Hold_Whiterun,FemaleEvenToned,Keep away from the giants. They mind their own herds.,Neutral,
-Hold_Whiterun_YE1,Hold_Whiterun,FemaleYoungEager,It's so open out here. I like it.,Neutral,
+Hold_Whiterun_YE1,Hold_Whiterun,FemaleYoungEager,"I like it out here, it's so open!",Neutral,
 Hold_Whiterun_YE2,Hold_Whiterun,FemaleYoungEager,I've heard the Companions hunt near here.,Neutral,
 Hold_Whiterun_YE3,Hold_Whiterun,FemaleYoungEager,All these farms. Somebody has to feed Skyrim.,Neutral,
 Hold_Whiterun_SU1,Hold_Whiterun,FemaleSultry,Nothing but grass and wind. I prefer the city.,Neutral,
@@ -93,7 +93,7 @@ Temple_Kynareth_ET1,Temple_Kynareth,FemaleEvenToned,The Temple of Kynareth. The 
 Temple_Kynareth_ET2,Temple_Kynareth,FemaleEvenToned,Kynareth watches over the sky and the wind.,Neutral,
 Temple_Kynareth_ET3,Temple_Kynareth,FemaleEvenToned,We should make an offering while we're here.,Neutral,
 Temple_Kynareth_YE1,Temple_Kynareth,FemaleYoungEager,I always feel calm in Kynareth's temple.,Neutral,
-Temple_Kynareth_YE2,Temple_Kynareth,FemaleYoungEager,The Gildergreen is right outside. It's lovely.,Neutral,
+Temple_Kynareth_YE2,Temple_Kynareth,FemaleYoungEager,The Gildergreen is right outside. It's so lovely.,Neutral,
 Temple_Kynareth_YE3,Temple_Kynareth,FemaleYoungEager,Kynareth gave us the sky. I'm grateful for that.,Neutral,
 Temple_Kynareth_SU1,Temple_Kynareth,FemaleSultry,"The priestesses here are kind. Too kind, maybe.",Neutral,
 Temple_Kynareth_SU2,Temple_Kynareth,FemaleSultry,A temple to the wind. How fitting for Whiterun.,Neutral,
@@ -103,7 +103,7 @@ Temple_Dibella_ET2,Temple_Dibella,FemaleEvenToned,The priestesses don't like str
 Temple_Dibella_ET3,Temple_Dibella,FemaleEvenToned,Dibella's followers are very devoted. Show some respect.,Neutral,
 Temple_Dibella_YE1,Temple_Dibella,FemaleYoungEager,It smells sweet in here. Like flowers.,Neutral,
 Temple_Dibella_YE2,Temple_Dibella,FemaleYoungEager,I've heard Dibella's priestesses are very devoted.,Neutral,
-Temple_Dibella_YE3,Temple_Dibella,FemaleYoungEager,I'd love to see the inner sanctum one day.,Neutral,
+Temple_Dibella_YE3,Temple_Dibella,FemaleYoungEager,I'd love to see the inner sanctum one day.,Neutral,before Heart of Dibella
 Temple_Dibella_SU1,Temple_Dibella,FemaleSultry,Dibella. Now there's a goddess I understand.,Neutral,
 Temple_Dibella_SU2,Temple_Dibella,FemaleSultry,Beauty and love. Every city needs a temple like this.,Neutral,
 Temple_Dibella_SU3,Temple_Dibella,FemaleSultry,I could stay here for a while.,Neutral,
@@ -154,7 +154,7 @@ Loc_FalmerHive_SU2,Loc_FalmerHive,FemaleSultry,I'd rather not be taken by the Fa
 Loc_FalmerHive_SU3,Loc_FalmerHive,FemaleSultry,Nothing down here is worth dying for.,Neutral,
 Loc_VampireLair_ET1,Loc_VampireLair,FemaleEvenToned,Vampires. Don't let them get close.,Neutral,
 Loc_VampireLair_ET2,Loc_VampireLair,FemaleEvenToned,Watch for thralls. Vampires keep servants.,Neutral,
-Loc_VampireLair_ET3,Loc_VampireLair,FemaleEvenToned,Carry a healing potion. Their bite carries disease.,Neutral,
+Loc_VampireLair_ET3,Loc_VampireLair,FemaleEvenToned,"A vampire's bite carries disease, you know?",Neutral,
 Loc_VampireLair_YE1,Loc_VampireLair,FemaleYoungEager,I hate vampires. I really do.,Neutral,
 Loc_VampireLair_YE2,Loc_VampireLair,FemaleYoungEager,I don't want to become one of them.,Neutral,
 Loc_VampireLair_YE3,Loc_VampireLair,FemaleYoungEager,Is that blood on the floor?,Neutral,
@@ -172,7 +172,7 @@ Loc_ForswornCamp_SU2,Loc_ForswornCamp,FemaleSultry,I'd rather not end up on one 
 Loc_ForswornCamp_SU3,Loc_ForswornCamp,FemaleSultry,These people have nothing to lose.,Neutral,
 Loc_HagravenNest_ET1,Loc_HagravenNest,FemaleEvenToned,A hagraven nest. Their magic is dangerous.,Neutral,
 Loc_HagravenNest_ET2,Loc_HagravenNest,FemaleEvenToned,Keep your distance. Hagravens use fire.,Neutral,
-Loc_HagravenNest_ET3,Loc_HagravenNest,FemaleEvenToned,Hagravens were women once. Not anymore.,Neutral,
+Loc_HagravenNest_ET3,Loc_HagravenNest,FemaleEvenToned,Hagravens were women once. Can you believe it?,Neutral,
 Loc_HagravenNest_YE1,Loc_HagravenNest,FemaleYoungEager,I've heard hagravens eat people.,Neutral,
 Loc_HagravenNest_YE2,Loc_HagravenNest,FemaleYoungEager,I don't like the look of this place.,Neutral,
 Loc_HagravenNest_YE3,Loc_HagravenNest,FemaleYoungEager,There are feathers everywhere in here.,Neutral,
@@ -202,7 +202,7 @@ Loc_DragonLair_ET2,Loc_DragonLair,FemaleEvenToned,"If it lands, aim for the wing
 Loc_DragonLair_ET3,Loc_DragonLair,FemaleEvenToned,Find cover. Dragon fire spreads fast.,Neutral,
 Loc_DragonLair_YE1,Loc_DragonLair,FemaleYoungEager,A dragon lives here? I want to go home.,Neutral,
 Loc_DragonLair_YE2,Loc_DragonLair,FemaleYoungEager,I've never been this close to a dragon.,Neutral,
-Loc_DragonLair_YE3,Loc_DragonLair,FemaleYoungEager,I hope it's not home.,Neutral,
+Loc_DragonLair_YE3,Loc_DragonLair,FemaleYoungEager,Please tell me it's not home.,Neutral,
 Loc_DragonLair_SU1,Loc_DragonLair,FemaleSultry,A dragon's lair. At least they hoard gold.,Neutral,
 Loc_DragonLair_SU2,Loc_DragonLair,FemaleSultry,This is the last place I want to be.,Neutral,
 Loc_DragonLair_SU3,Loc_DragonLair,FemaleSultry,"If we live, I want a share of the gold.",Neutral,
@@ -214,7 +214,7 @@ Loc_Mine_YE2,Loc_Mine,FemaleYoungEager,I hope the walls don't cave in.,Neutral,
 Loc_Mine_YE3,Loc_Mine,FemaleYoungEager,There might be ore in here. Or gems.,Neutral,
 Loc_Mine_SU1,Loc_Mine,FemaleSultry,A mine. Not my favorite place to spend the day.,Neutral,
 Loc_Mine_SU2,Loc_Mine,FemaleSultry,I'll be covered in dust after this.,Neutral,
-Loc_Mine_SU3,Loc_Mine,FemaleSultry,"If there are gems in here, I want first pick.",Neutral,
+Loc_Mine_SU3,Loc_Mine,FemaleSultry,"If there are gems in here, I want first pick, okay?",Neutral,
 Loc_MilitaryFort_ET1,Loc_MilitaryFort,FemaleEvenToned,An old fort. There may be soldiers or bandits inside.,Neutral,
 Loc_MilitaryFort_ET2,Loc_MilitaryFort,FemaleEvenToned,These forts were built to hold out a siege.,Neutral,
 Loc_MilitaryFort_ET3,Loc_MilitaryFort,FemaleEvenToned,Watch the towers. Archers like the high ground.,Neutral,
@@ -276,7 +276,7 @@ Weather_Clear_YE1,Weather_Clear,FemaleYoungEager,The sun is out again.,Neutral,
 Weather_Clear_YE2,Weather_Clear,FemaleYoungEager,It's a lovely day now.,Neutral,
 Weather_Clear_YE3,Weather_Clear,FemaleYoungEager,I feel better already. I love the sun.,Neutral,
 Weather_Clear_SU1,Weather_Clear,FemaleSultry,"At last, some decent weather.",Neutral,
-Weather_Clear_SU2,Weather_Clear,FemaleSultry,That's much better. I was getting tired of it.,Neutral,
+Weather_Clear_SU2,Weather_Clear,FemaleSultry,That's much better. I was getting tired of the rain.,Neutral,
 Weather_Clear_SU3,Weather_Clear,FemaleSultry,The sun suits me much better.,Neutral,
 Time_Night_ET1,Time_Night,FemaleEvenToned,It's getting dark. We should find a place to rest.,Neutral,
 Time_Night_ET2,Time_Night,FemaleEvenToned,Wolves hunt at night. Stay alert.,Neutral,
@@ -301,7 +301,7 @@ Survival_Cold_ET2,Survival_Cold,FemaleEvenToned,"We need a fire, or warmer cloth
 Survival_Cold_ET3,Survival_Cold,FemaleEvenToned,This cold will kill you if we don't stop.,Neutral,Survival Mode
 Survival_Cold_YE1,Survival_Cold,FemaleYoungEager,You're shaking. Are you all right?,Neutral,Survival Mode
 Survival_Cold_YE2,Survival_Cold,FemaleYoungEager,You look cold. Let's find a fire.,Neutral,Survival Mode
-Survival_Cold_YE3,Survival_Cold,FemaleYoungEager,Your lips are turning blue.,Neutral,Survival Mode
+Survival_Cold_YE3,Survival_Cold,FemaleYoungEager,Your lips are turning blue. You're freezing.,Neutral,Survival Mode
 Survival_Cold_SU1,Survival_Cold,FemaleSultry,You look frozen. Find a cloak.,Neutral,Survival Mode
 Survival_Cold_SU2,Survival_Cold,FemaleSultry,We need to get you warm. Now.,Neutral,Survival Mode
 Survival_Cold_SU3,Survival_Cold,FemaleSultry,You can't fight like this. Find a fire.,Neutral,Survival Mode
@@ -326,7 +326,7 @@ Survival_Hungry_SU3,Survival_Hungry,FemaleSultry,Eat something. You look terribl
 Survival_Tired_ET1,Survival_Tired,FemaleEvenToned,You need rest. Let's find a bed.,Neutral,Survival Mode
 Survival_Tired_ET2,Survival_Tired,FemaleEvenToned,You're tired. That's when mistakes happen.,Neutral,Survival Mode
 Survival_Tired_ET3,Survival_Tired,FemaleEvenToned,We should stop and sleep for a while.,Neutral,Survival Mode
-Survival_Tired_YE1,Survival_Tired,FemaleYoungEager,You look tired. You should rest.,Neutral,Survival Mode
+Survival_Tired_YE1,Survival_Tired,FemaleYoungEager,You look tired. We should rest.,Neutral,Survival Mode
 Survival_Tired_YE2,Survival_Tired,FemaleYoungEager,Can we please rest? I'm exhausted.,Neutral,Survival Mode
 Survival_Tired_YE3,Survival_Tired,FemaleYoungEager,You need to sleep. I could use some too.,Neutral,Survival Mode
 Survival_Tired_SU1,Survival_Tired,FemaleSultry,You need sleep. We both do.,Neutral,Survival Mode
@@ -350,7 +350,7 @@ City_Solitude_YE3,City_Solitude,FemaleYoungEager,There are ships in the harbor f
 City_Solitude_SU1,City_Solitude,FemaleSultry,"Solitude. Finally, a proper city.",Neutral,
 City_Solitude_SU2,City_Solitude,FemaleSultry,The finest clothes in Skyrim are sold here.,Neutral,
 City_Solitude_SU3,City_Solitude,FemaleSultry,I could spend all day at Radiant Raiment.,Neutral,
-City_Windhelm_ET1,City_Windhelm,FemaleEvenToned,Windhelm. Ulfric's city. Mind your tongue.,Neutral,
+City_Windhelm_ET1,City_Windhelm,FemaleEvenToned,Windhelm. Ulfric's city. Mind your tongue.,Neutral,Ulfric alive
 City_Windhelm_ET2,City_Windhelm,FemaleEvenToned,The streets are cold here. The people too.,Neutral,
 City_Windhelm_ET3,City_Windhelm,FemaleEvenToned,The Palace of the Kings is old. Very old.,Neutral,
 City_Windhelm_YE1,City_Windhelm,FemaleYoungEager,Windhelm is old. You can feel it in the stone.,Neutral,
@@ -399,20 +399,20 @@ Town_Ivarstead_ET1,Town_Ivarstead,FemaleEvenToned,Ivarstead. The steps to High H
 Town_Ivarstead_ET2,Town_Ivarstead,FemaleEvenToned,The Vilemyr Inn is a good place to rest.,Neutral,
 Town_Ivarstead_ET3,Town_Ivarstead,FemaleEvenToned,Not many people pass through Ivarstead.,Neutral,
 Town_Ivarstead_YE1,Town_Ivarstead,FemaleYoungEager,The Throat of the World is right there.,Neutral,
-Town_Ivarstead_YE2,Town_Ivarstead,FemaleYoungEager,I'd like to climb the steps someday.,Neutral,
+Town_Ivarstead_YE2,Town_Ivarstead,FemaleYoungEager,I'd like to climb the steps too!,Neutral,
 Town_Ivarstead_YE3,Town_Ivarstead,FemaleYoungEager,"Ivarstead is a small place, isn't it?",Neutral,
 Town_Ivarstead_SU1,Town_Ivarstead,FemaleSultry,Ivarstead. A village at the foot of a mountain.,Neutral,
 Town_Ivarstead_SU2,Town_Ivarstead,FemaleSultry,Pilgrims and farmers. Not much else here.,Neutral,
 Town_Ivarstead_SU3,Town_Ivarstead,FemaleSultry,I'm not climbing seven thousand steps.,Neutral,
 Town_DragonBridge_ET1,Town_DragonBridge,FemaleEvenToned,Dragon Bridge. Imperial soldiers pass through here often.,Neutral,
-Town_DragonBridge_ET2,Town_DragonBridge,FemaleEvenToned,The bridge is older than anyone can remember.,Neutral,
+Town_DragonBridge_ET2,Town_DragonBridge,FemaleEvenToned,This bridge is older than anyone can remember.,Neutral,
 Town_DragonBridge_ET3,Town_DragonBridge,FemaleEvenToned,The Four Shields Tavern is right here.,Neutral,
 Town_DragonBridge_YE1,Town_DragonBridge,FemaleYoungEager,They say the bridge is older than Solitude.,Neutral,
 Town_DragonBridge_YE2,Town_DragonBridge,FemaleYoungEager,The bridge has dragon heads carved into it.,Neutral,
 Town_DragonBridge_YE3,Town_DragonBridge,FemaleYoungEager,I like this little village.,Neutral,
 Town_DragonBridge_SU1,Town_DragonBridge,FemaleSultry,Dragon Bridge. Not much here but the bridge.,Neutral,
 Town_DragonBridge_SU2,Town_DragonBridge,FemaleSultry,Lumber and soldiers. That's all there is here.,Neutral,
-Town_DragonBridge_SU3,Town_DragonBridge,FemaleSultry,"We won't be staying long, will we?",Neutral,
+Town_DragonBridge_SU3,Town_DragonBridge,FemaleSultry,"We won't be staying long, will we now?",Neutral,
 Special_HighHrothgar_ET1,Special_HighHrothgar,FemaleEvenToned,High Hrothgar. The Greybeards have lived here for ages.,Neutral,
 Special_HighHrothgar_ET2,Special_HighHrothgar,FemaleEvenToned,Speak softly. The Greybeards value silence.,Neutral,
 Special_HighHrothgar_ET3,Special_HighHrothgar,FemaleEvenToned,Not many people ever make it this far up.,Neutral,
@@ -423,7 +423,7 @@ Special_HighHrothgar_SU1,Special_HighHrothgar,FemaleSultry,"All those steps, for
 Special_HighHrothgar_SU2,Special_HighHrothgar,FemaleSultry,The Greybeards could use a fire in here.,Neutral,
 Special_HighHrothgar_SU3,Special_HighHrothgar,FemaleSultry,It's very quiet. I don't like it.,Neutral,
 Special_Blackreach_ET1,Special_Blackreach,FemaleEvenToned,Blackreach. I didn't believe it was real.,Neutral,
-Special_Blackreach_ET2,Special_Blackreach,FemaleEvenToned,Careful. The Falmer are everywhere down here.,Neutral,
+Special_Blackreach_ET2,Special_Blackreach,FemaleEvenToned,Careful. We don't know what's down here.,Neutral,
 Special_Blackreach_ET3,Special_Blackreach,FemaleEvenToned,A whole world under the ground.,Neutral,
 Special_Blackreach_YE1,Special_Blackreach,FemaleYoungEager,"It's lovely down here, in a strange way.",Neutral,
 Special_Blackreach_YE2,Special_Blackreach,FemaleYoungEager,Those mushrooms are glowing. I've never seen that.,Neutral,

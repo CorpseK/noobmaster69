@@ -25,6 +25,9 @@ VOICES = {"FemaleEvenToned": 0x13ADD, "FemaleYoungEager": 0x13ADC, "FemaleSultry
           "FemaleCoward": 0x13AE5, "FemaleOldGrumpy": 0x13AE2, "FemaleOldKindly": 0x13AE1,
           "FemaleShrill": 0x13BC3, "FemaleSoldier": 0x1B560}
 EMOTION = {"Neutral": 0, "Anger": 1, "Disgust": 2, "Fear": 3, "Sad": 4, "Happy": 5, "Surprise": 6, "Puzzled": 7}
+# condition_note text -> condition function that must be 0
+NOTES = [("ulfric alive", 84, 0x1414D),               # GetDeadCount Ulfric
+         ("before heart of dibella", 543, 0x23B6C)]    # GetQuestCompleted T01: afterwards the player may enter the sanctum
 RACES = {"Altmer": (0x13743, 0x88840), "Dunmer": (0x13742, 0x8883D)}
 
 # context -> how the script triggers it (all FormIDs checked against Skyrim.esm 1.6.1170)
@@ -123,6 +126,8 @@ def main():
         for race, ids in RACES.items():
             if f"not {race.lower()}" in note:
                 cond += [ctda(0, 0.0, 69, rid, 0, 2, 0x14) for rid in ids]  # player GetIsRace == 0
+        for key, func, form in NOTES:
+            if key in note: cond.append(ctda(0, 0.0, func, form))
         trdt = struct.pack("<IIIB3sIB3s", EMOTION[r["emotion"]], 50, 0, 1, b"\0\0\0", 0, 1, b"\0\0\0")
         infos[c].append(("INFO", fid, 0, [("ENAM", struct.pack("<HH", 0x0002, 0)), ("CNAM", b"\0"), ("TRDT", trdt),
                                           ("NAM1", Z(r["line"])), ("NAM2", b"\0"), ("NAM3", b"\0")] + cond))

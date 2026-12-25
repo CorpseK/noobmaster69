@@ -34,7 +34,7 @@ Quy tắc viết bản 3 (chốt 23/12 sau khi nghe thử giọng, ưu tiên hơ
 Keyword vanilla đã kiểm tra trong Skyrim.esm: LocTypeDraugrCrypt 0x130E2, FalmerHive 0x130E4, VampireLair 0x130EB, ForswornCamp 0x130EE, HagravenNest 0x130E6, BanditCamp 0x130DF, WarlockLair 0x130EC, DragonLair 0x130E0, Mine 0x18EF1, MilitaryFort 0x130E7, AnimalDen 0x130DE, DwarvenAutomatons 0x130E3.
 Boss = actor có LocRefType `Boss` (LCRT 0x130F7). Gặp boss: lúc vào combat với boss (câu ngắn). Hạ boss: khi boss chết. Không tính cooldown 3 lần đổi location.
 Câu viết theo tính cách giọng, không dựa vào lý lịch riêng của Lydia/Ysolda/Saadia, vì mọi NPC cùng giọng đều dùng chung.
-Câu có ghi chú `not Altmer` sẽ thêm điều kiện chủng tộc.
+Câu có ghi chú `not Altmer` sẽ thêm điều kiện chủng tộc. `Ulfric alive`: chỉ nói khi Ulfric chưa chết. `before Heart of Dibella`: chỉ nói khi chưa xong quest đó.
 
 ## Việc tiếp theo
 - Script Python: CSV → ESL (quest, topic, INFO + điều kiện), Papyrus player alias, file batch xVASynth, danh sách tên .fuz.
@@ -54,6 +54,30 @@ python voice/f5vanilla.py gen build/jobs.json voice_profile voice_work --overrid
 - `voice/overrides.json`: theo id câu, `say` là cách viết lại để đọc đúng tên riêng, `slow` là hệ số kéo dài câu đọc quá nhanh. Đã kiểm tra với giọng vanilla: Hircine = Herseen, Sinding = Sinnding, Hjaalmarch = Yalmarch, Dunmer = Dun-mer, Eola = Ayola. Peryite = Perryite chưa chắc. Câu mới có các tên này thì thêm vào file.
 - Xem câu đọc sai trong `voice_work/report.json` (wer > 0.1). Không commit wav; nén `voice_work/wav` gửi lại cho người dùng.
 - Ở máy nhà (không cần GPU): `py -3 wav2fuz.py voice_work\wav build <stage>`, build từ cùng `lines.csv`.
+
+## Làm lại giọng đợt 1 (26/12, việc cho cloud)
+Người dùng đã nghe 271 câu (từ đầu tới trước phần Daedric), ghi chú từng câu ở `voice/feedback1.csv`. Trong game thoại đã phát ra tiếng.
+
+Lỗi tìm được:
+- EvenToned lệch giọng: mẫu cũ là một câu hỏi và một câu giảng giải, nên hay lên giọng cuối câu và đọc chậm (2,7 từ/giây, vanilla 3,2). Mẫu mới là thoại Lydia. Giọng này phải thẳng, hơi mỉa, khá nhanh, chốt câu bằng nốt ngang hoặc trầm. Câu chuẩn: `Loc_Mine_ET2` bản thử, `Temple_Talos_ET2`, `Loc_VampireLair_ET1`, `Boss_Start_ET1`.
+- Rè: nghi do EQ tăng tiếng cao, giờ script chỉ giảm chứ không tăng trên 1,5 kHz. Chưa chắc hết hẳn: bản thử `Hold_Eastmarch_ET2` và `Hold_Haafingar_ET2` không tăng treble mà vẫn rè nhẹ (dùng mẫu khác, đã bỏ).
+- Take có cuối câu cao hơn vanilla bị trừ điểm (`end` trong report, vanilla khoảng -3,5 nửa cung).
+- `overrides.json` có thêm `ref`: mẫu theo cảm xúc (Fear, Happy, Annoyed, Weary) hoặc mẫu có diễn viên gốc đọc tên (Windhelm, Whiterun, Forsworn). Các mẫu này chưa được nghe thử.
+
+Cách làm:
+1. Dùng `voice_profile2.zip` người dùng gửi trong chat (thay hẳn bản cũ, giải nén ra `voice_profile/`). Làm trong thư mục mới `voice_redo1`, không dùng lại `voice_work`.
+2. Chạy 8 câu đầu, gửi người dùng nghe, báo thời gian mỗi câu, rồi **chờ họ đồng ý**:
+
+```
+python build_esl.py build
+python voice/f5vanilla.py gen build/jobs.json voice_profile voice_redo1 --overrides voice/overrides.json --only voice/redo1.txt --limit 8
+```
+
+3. Được đồng ý thì chạy lại lệnh trên, bỏ `--limit 8`. `redo1.txt` có 375 câu xếp theo thứ tự ưu tiên: 8 câu thử, EvenToned bị chê, Sultry/YoungEager bị chê, EvenToned còn lại. Dừng lúc nào cũng được, chạy lại là làm tiếp.
+4. Xem `voice_redo1/report.json`: câu nào wer > 0.1, hoặc câu trần thuật có `end` > -1.5, thì chạy lại với `--takes 4` (xóa wav của câu đó trước). Có thể thử `--nfe 48` nếu còn rè.
+5. Nén `voice_redo1/wav` và `report.json` thành `GFDE-redo1.zip`, gửi người dùng. Không commit wav hay voice_profile (audio gốc của game).
+
+Chưa làm: tiếng thở dài ở `Loc_Mine_SU2` và `Weather_Rain_SU2` (F5 không tạo chắc được, sẽ thử ghép ở máy nhà).
 
 ## Cần test in-game
 - [ ] Vào từng hold / Dwemer ruin / đền với follower của từng giọng, có câu đúng chỗ.
