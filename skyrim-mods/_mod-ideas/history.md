@@ -24,6 +24,11 @@ Không đề xuất lại các mod/ý tưởng dưới đây.
 | 2026-12-18 | Modlist | Survival Mode CC + Immersive Armors / Cloaks of Skyrim (găng tay) | Numb Fingers: lạnh trong Survival + không đeo găng → lockpick dễ gãy, móc túi khó hơn (SKSE, GMST) |
 | 2026-12-18 | Modlist | No Enchantment Restriction + Skill Uncapper; bản cũ ESP 43922 / 40279 | Fading Echoes: enchant cùng hiệu ứng xếp chồng giảm dần 100/50/25% (SKSE) |
 | 2026-12-18 | Modlist | Open Civil War (11076) + Civil War Aftermath + NFF (55653) + RDO (1187) | Partisan Followers: follower có phe Civil War, đổi relationship/bỏ đi theo lựa chọn phe của player (SKSE) |
+| 2026-12-25 | Modlist | Legacy of the Dragonborn (11802) + Curator's Companion (38529) + Wealthy Merchants (115157) + RelicHunter | Collector's Premium: merchant tăng giá mua relic chưa trưng bày theo độ lớn bảo tàng (SKSE, có thể qua Dynamic Prices Framework 144874) |
+| 2026-12-25 | Modlist | Enhanced Invisibility (61950) + Magic Sneak Attacks (67613) + NPCs React To Invisibility (91480) | Rain-Washed Veil: mưa/tuyết/bơi làm tàng hình hết nhanh hơn (SKSE) |
+| 2026-12-25 | Modlist | Wintersun (22506) + Survival Mode CC | Unclean Hands: bounty cao thì shrine Divine không ban phước/chữa bệnh (SKSE) |
+| 2026-12-25 | Modlist | Lepidoptera (68669) | Gentle Hands: phải sneak/đứng yên mới bắt được bướm, côn trùng (SKSE) |
+| 2026-12-25 | Modlist | SUDs - Skyrim's Unique Drinks (85824) + Survival Mode CC | Warm Now, Cold Later: rượu làm ấm tức thì nhưng lạnh hơn về sau (SKSE) |
 
 Đã kiểm tra và loại (có bản thay thế tốt): Simply Knock (14098), Keep it Clean (17846), The Eloquent Reader (16338), Wet and Cold (644), Wait Your Turn (65091), spell cho NPC của Apocalypse/Odin/Mysticism/Arcanum/Triumvirate, phân phối giáp Immersive Armors/Weapons/Forsworn/Cloaks.
 
@@ -32,3 +37,5 @@ Không đề xuất lại các mod/ý tưởng dưới đây.
 Đã kiểm tra và loại (2026-12-11): follower hunger Survival (đã có Follower Hunger NG 197338), KID warmth Survival cho Cloaks/IA (đã có 188358), phản ứng theo phe Civil War/đồ phe (đã có Disguise 133426, SDS 194152), nhân chứng cạy khóa.
 
 Đã kiểm tra và loại (2026-12-18): follower mệt/ngủ Survival và follower phản đối phạm tội (đã có Rulers of the Mind 201096), follower bị thương (38043, 155157), thời gian trôi khi đọc/chế tạo (Time Flies 39426), summon Daedra phản chủ (gần Magic Rebound).
+
+Đã kiểm tra và loại (2026-12-25): đồ loot bị hỏng (Broken Spoils 202387, 109899), lương follower/housemaid (Follower Wages 202174), thuế nhà (19984, 14216), thời tiết ảnh hưởng sneak (62546), follower từ chối đồ không hợp skill (ngược với FollowerOutfitUnlock), SPID/SkyPatcher cho JaySuS/Dawnguard Arsenal/Aetherium/Kthonia/Volkihar Knight (đã có), SPID Snow Elven Arsenal (làm mất độ hiếm).
