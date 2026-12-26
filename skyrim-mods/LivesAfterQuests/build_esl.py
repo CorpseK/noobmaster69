@@ -200,7 +200,8 @@ def dialogue():
     is_id = lambda base: ctda("==", 1.0, 72, base)
     free = [ctda("==", 0.0, 74, FOLLOWER_COUNT), ctda("==", 0.0, 71, CURRENT_FOLLOWER),
             ctda(">=", 0.0, 403, PLAYER)]               # GetRelationshipRank: not an enemy
-    recruit = fragment("LAQ_Recruit", [p_obj("pDialogueFollower", DIALOGUE_FOLLOWER)])
+    # The vanilla "Lead the way." fragment: makes the speaker a follower, also through mods that replace that script.
+    recruit = fragment("TIF__000B0EE9", [p_obj("pDialogueFollower", DIALOGUE_FOLLOWER)])
     after, infos, gemma = RECRUIT_TOPIC[-1], [], b""
     for i, (name, base, line, prompt, conditions) in enumerate(RECRUITS):
         fid = OWN | 0x840 + i

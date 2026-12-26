@@ -7,7 +7,10 @@
 // gives the actor a merged copy of the NPC record, made when it was spawned, so that copy is updated too
 // whenever the actor loads.
 //
-// No hooks and no hard-coded Address Library IDs: only CommonLib APIs. Nothing is saved.
+// Once one of them follows the player, whoever's dialogue line did it, they also get the courage to fight and
+// to help: some are townspeople who flee from everything. That is a normal actor value change, kept in the save.
+//
+// No hooks and no hard-coded Address Library IDs: only CommonLib APIs.
 //
 // Config: Data/SKSE/Plugins/LivesAfterQuests.ini
 
@@ -18,8 +21,10 @@
 
 #include <algorithm>
 #include <array>
+#include <chrono>
 #include <filesystem>
 #include <string>
+#include <thread>
 
 // Windows API headers must come after CommonLib.
 #include <Windows.h>
@@ -185,6 +190,68 @@ namespace
 		}
 	}
 
+	const Person* FindPerson(const RE::Actor& a_actor)
+	{
+		const auto extra = a_actor.extraList.GetByType<RE::ExtraLeveledCreature>();
+		if (extra && extra->originalBase) {
+			return FindPerson(extra->originalBase);
+		}
+		return FindPerson(a_actor.GetActorBase());
+	}
+
+	void MakeFollowerBrave(RE::Actor& a_actor)
+	{
+		if (!a_actor.IsPlayerTeammate()) {
+			return;
+		}
+		const auto person = FindPerson(a_actor);
+		if (!person) {
+			return;
+		}
+		const auto values = a_actor.AsActorValueOwner();
+		const auto raise = [&](RE::ActorValue a_value, float a_least, const char* a_name) {
+			if (const auto now = values->GetBaseActorValue(a_value); now < a_least) {
+				values->SetActorValue(a_value, a_least);
+				logger::info("{} follows the player: {} raised from {} to {}", person->name, a_name, now, a_least);
+			}
+		};
+		raise(RE::ActorValue::kConfidence, 3.0f, "confidence");  // brave
+		raise(RE::ActorValue::kAssistance, 2.0f, "assistance");  // helps friends and allies
+	}
+
+	void CheckNearbyFollowers()
+	{
+		if (const auto lists = RE::ProcessLists::GetSingleton()) {
+			for (const auto& handle : lists->highActorHandles) {
+				if (const auto actor = handle.get()) {
+					MakeFollowerBrave(*actor);
+				}
+			}
+		}
+	}
+
+	// Someone may just have been recruited. The scripts that make them a follower finish shortly after the talk.
+	class DialogueSink : public RE::BSTEventSink<RE::MenuOpenCloseEvent>
+	{
+	public:
+		static DialogueSink* GetSingleton()
+		{
+			static DialogueSink singleton;
+			return &singleton;
+		}
+
+		RE::BSEventNotifyControl ProcessEvent(const RE::MenuOpenCloseEvent* a_event, RE::BSTEventSource<RE::MenuOpenCloseEvent>*) override
+		{
+			if (a_event && !a_event->opening && a_event->menuName == RE::DialogueMenu::MENU_NAME) {
+				std::thread([] {
+					std::this_thread::sleep_for(2s);
+					SKSE::GetTaskInterface()->AddTask(CheckNearbyFollowers);
+				}).detach();
+			}
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
+
 	class LoadedSink : public RE::BSTEventSink<RE::TESObjectLoadedEvent>
 	{
 	public:
@@ -199,6 +266,7 @@ namespace
 			if (a_event && a_event->loaded) {
 				if (const auto actor = RE::TESForm::LookupByID<RE::Actor>(a_event->formID)) {
 					UpdateMergedCopy(actor);
+					MakeFollowerBrave(*actor);
 				}
 			}
 			return RE::BSEventNotifyControl::kContinue;
@@ -217,6 +285,7 @@ namespace
 			logger::info("bScaleLevel={} iMaxLevel={} bProtected={}", g_config.scaleLevel, g_config.maxLevel, g_config.makeProtected);
 			ScaleAllRecords(true);
 			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESObjectLoadedEvent>(LoadedSink::GetSingleton());
+			RE::UI::GetSingleton()->AddEventSink<RE::MenuOpenCloseEvent>(DialogueSink::GetSingleton());
 			g_ready = true;
 			break;
 		case SKSE::MessagingInterface::kPostLoadGame:
@@ -232,7 +301,7 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 4, 0, 0 },
+	.Version = REL::Version{ 0, 5, 1, 0 },
 	.Name = "LivesAfterQuests"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)

@@ -1,4 +1,4 @@
-# Lives After Quests (bản thử 0.5.0)
+# Lives After Quests (bản thử 0.5.1)
 
 Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower được.
 
@@ -36,29 +36,30 @@ Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower 
 
 ## Level
 `LivesAfterQuests.dll` (plugin SKSE, một DLL cho SE, AE và VR) cho level theo người chơi, tối đa 45, và đặt cờ protected như đa số follower gốc.
-Plugin chỉ đổi record NPC trong bộ nhớ sau khi game nạp xong mọi mod, không hook, không lưu gì vào save.
+Plugin chỉ đổi record NPC trong bộ nhớ sau khi game nạp xong mọi mod, không hook.
+Khi một trong 12 người đang đi theo người chơi, dù được rủ bằng câu của mod hay của RDO, plugin nâng confidence lên 3 và assistance lên 2 để họ không bỏ chạy (Narri vốn nhát). Thay đổi này nằm trong save như mọi actor value khác.
 Chỉnh trong `SKSE/Plugins/LivesAfterQuests.ini`: `iMaxLevel`, `bScaleLevel`, `bProtected`. Mod khác đã cho ai mức cao hơn thì giữ mức đó.
 
 ## Cần có
-SKSE, Address Library và Relationship Dialogue Overhaul (RDO). Không cần SkyPatcher. Thiếu DLL thì mod vẫn chạy, level giữ như bản gốc.
+SKSE, Address Library và Relationship Dialogue Overhaul (RDO). Không cần SkyPatcher. Thiếu DLL thì mod vẫn chạy, nhưng level giữ như bản gốc và người nhát vẫn nhát.
 
 ## Build
 - DLL, ini, esp, seq: GitHub Actions `Build SKSE plugins`, artifact `LivesAfterQuests` (dùng chung khung build với FollowerOutfitUnlock).
 - Riêng esp và seq: `python build_esl.py`, ra thư mục `out/`.
-- Ba file trong `Scripts/Source`: biên dịch bằng PapyrusCompiler của Creation Kit với nguồn script vanilla, ra `Scripts/*.pex`.
+- Hai file trong `Scripts/Source`: biên dịch bằng PapyrusCompiler của Creation Kit với nguồn script vanilla, ra `Scripts/*.pex`.
 
 Thêm người: chỉ thêm vào cuối các bảng trong `build_esl.py`, vì form id đi theo thứ tự, và thêm vào `kPeople` trong `src/main.cpp`.
 
 ## Cài bản thử vào MO2
 1. Chạy `python check_voices.py "<Skyrim>/Data/Skyrim - Voices_en0.bsa"`. Nếu có dòng MISSING thì vẫn cài, nhưng báo lại các dòng đó.
 2. Lấy artifact `LivesAfterQuests` của lần build mới nhất trên nhánh này (tải ở trang run, hoặc `gh run download <run id> -n LivesAfterQuests`).
-3. Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.5.0`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
-4. Biên dịch ba script, chép `*.pex` vào `Scripts/`.
-5. Khi bật 0.5.0 thì tắt các bản cũ.
+3. Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.5.1`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
+4. Biên dịch hai script, chép `*.pex` vào `Scripts/`.
+5. Khi bật 0.5.1 thì tắt các bản cũ.
 
-DLL và ini giống 0.4.0. Máy đã có bản 0.4.x thì sao lưu rồi thay bốn thứ trong thư mục mod đang bật: `LivesAfterQuests.esp`, `Seq/LivesAfterQuests.seq`, `Scripts/LAQ_Recruit.pex` (biên dịch lại) và `Scripts/Source/LAQ_Recruit.psc`. `LivesAfterQuests.esp` phải nằm dưới `Relationship Dialogue Overhaul.esp` trong load order.
+Máy đã có bản 0.4.x thì sao lưu rồi thay ba thứ trong thư mục mod đang bật: `SKSE/Plugins/LivesAfterQuests.dll`, `LivesAfterQuests.esp`, `Seq/LivesAfterQuests.seq`. Chuyển `LAQ_Recruit.pex` và `LAQ_Recruit.psc` vào chỗ sao lưu vì không dùng nữa; hai script còn lại và ini giữ nguyên, không cần biên dịch lại. `LivesAfterQuests.esp` phải nằm dưới `Relationship Dialogue Overhaul.esp` trong load order.
 
-MD5: esp `b9e9745f2110e336948c6bd93466be38`, seq `393c7c8d9103d2200f5914c3b4debd02`.
+MD5: esp `c288d8e91a9449248e9506704e03c555`, seq `393c7c8d9103d2200f5914c3b4debd02`.
 
 ## Thử trong game
 1. Load save, đổi location, đợi khoảng 10 giây để thấy thông báo Selveni và Anska có chỗ ở.
@@ -66,6 +67,7 @@ MD5: esp `b9e9745f2110e336948c6bd93466be38`, seq `393c7c8d9103d2200f5914c3b4debd
 3. Thử trao đồ, chờ, đi theo, nhờ việc, chia tay.
 4. Bấm vào người đó trong console rồi gõ `getlevel`: bằng level người chơi, tối đa 45. Log: `Documents/My Games/Skyrim Special Edition/SKSE/LivesAfterQuests.log`.
 5. Load save đang có sẵn vài người đi theo (nhất là Lynly): phải còn đủ câu trao đồ, chờ, chia tay.
+6. Rủ Narri rồi đánh thử vài con: không được bỏ chạy. Log có dòng `Narri follows the player: confidence raised`.
 
 Dời nhanh tới từng người bằng console, `prid` xong gõ `moveto player`:
 Erdi `000198c7`, Aduri `00019e12`, Gemma `0001b08a`, Endarie `000198ad`, Angi `000cab2e`, Lynly `00019e03`,
