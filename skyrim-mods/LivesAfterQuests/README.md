@@ -31,6 +31,11 @@ Tạo `build/LivesAfterQuests.esp` và `build/Seq/LivesAfterQuests.seq`. Biên d
 hai file trong `Scripts/Source` bằng PapyrusCompiler của Creation Kit với nguồn script vanilla,
 ra `Scripts/*.pex`.
 
+## Cài bản thử vào MO2
+Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.2.0`, không ghi đè bản cũ và không sửa modlist. Trong đó có
+`LivesAfterQuests.esp`, `Seq/LivesAfterQuests.seq`, `Scripts/*.pex` và `Scripts/Source/*.psc`.
+MD5 của bản 0.2.0: esp `f6bbe40c3475e56afa300569a8fa1d28`, seq `dc91e23e3503b1ae5321214d5827ef3f`.
+
 ## Thử nhanh bằng console (dùng save nháp)
 ```
 startquest dunFrostmereCryptQST
