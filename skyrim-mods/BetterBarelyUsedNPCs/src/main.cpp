@@ -1,6 +1,6 @@
-// LivesAfterQuests
+// BetterBarelyUsedNPCs
 //
-// Lets the people of LivesAfterQuests.esp level with the player. Their NPC records are only changed in
+// Lets the people of BetterBarelyUsedNPCs.esp level with the player. Their NPC records are only changed in
 // memory, after all plugins are loaded, so the ESP needs no NPC record and any replacer keeps working.
 //
 // Some of them (Eisa, Selveni, Anska) take their stats from a leveled bandit or warlock. The game then
@@ -12,7 +12,7 @@
 //
 // No hooks and no hard-coded Address Library IDs: only CommonLib APIs.
 //
-// Config: Data/SKSE/Plugins/LivesAfterQuests.ini
+// Config: Data/SKSE/Plugins/BetterBarelyUsedNPCs.ini
 
 #include "RE/Skyrim.h"
 #include "SKSE/SKSE.h"
@@ -44,7 +44,7 @@ namespace
 		if (!logDir) {
 			return;
 		}
-		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>((*logDir / "LivesAfterQuests.log").string(), true);
+		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>((*logDir / "BetterBarelyUsedNPCs.log").string(), true);
 		auto log = std::make_shared<spdlog::logger>("global", std::move(sink));
 		log->set_level(spdlog::level::info);
 		log->flush_on(spdlog::level::info);
@@ -61,7 +61,7 @@ namespace
 
 		void Load()
 		{
-			const auto path = (std::filesystem::current_path() / "Data" / "SKSE" / "Plugins" / "LivesAfterQuests.ini").string();
+			const auto path = (std::filesystem::current_path() / "Data" / "SKSE" / "Plugins" / "BetterBarelyUsedNPCs.ini").string();
 			const auto read = [&](const char* a_key, int a_default) {
 				return static_cast<int>(GetPrivateProfileIntA("General", a_key, a_default, path.c_str()));
 			};
@@ -277,8 +277,8 @@ namespace
 	{
 		switch (a_msg->type) {
 		case SKSE::MessagingInterface::kDataLoaded:
-			if (!RE::TESDataHandler::GetSingleton()->LookupModByName("LivesAfterQuests.esp"sv)) {
-				logger::warn("LivesAfterQuests.esp is not active, doing nothing");
+			if (!RE::TESDataHandler::GetSingleton()->LookupModByName("BetterBarelyUsedNPCs.esp"sv)) {
+				logger::warn("BetterBarelyUsedNPCs.esp is not active, doing nothing");
 				return;
 			}
 			g_config.Load();
@@ -301,8 +301,8 @@ namespace
 }
 
 SKSEPluginInfo(
-	.Version = REL::Version{ 0, 5, 1, 0 },
-	.Name = "LivesAfterQuests"sv,
+	.Version = REL::Version{ 0, 6, 0, 0 },
+	.Name = "BetterBarelyUsedNPCs"sv,
 	.Author = "CorpseK"sv,
 	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
 
@@ -310,7 +310,7 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
 {
 	SKSE::Init(a_skse);
 	SetupLog();
-	logger::info("LivesAfterQuests loaded (game {})", REL::Module::get().version().string());
+	logger::info("BetterBarelyUsedNPCs loaded (game {})", REL::Module::get().version().string());
 	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
 	return true;
 }

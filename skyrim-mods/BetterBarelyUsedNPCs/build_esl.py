@@ -1,4 +1,4 @@
-"""Build LivesAfterQuests.esp (ESL flag) and its .seq file.
+"""Build BetterBarelyUsedNPCs.esp (ESL flag) and its .seq file.
 
 usage: python build_esl.py [outdir]      (default: out/)
 Relationship Dialogue Overhaul (RDO) is a master although no record of it is used: it has the follower commands and
@@ -9,21 +9,22 @@ import os, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
-PLUGIN = "LivesAfterQuests.esp"
+PLUGIN = "BetterBarelyUsedNPCs.esp"
 MASTERS = ["Skyrim.esm", "Relationship Dialogue Overhaul.esp"]
 OWN = len(MASTERS) << 24
-QUEST, PACKAGE = OWN | 0x800, OWN | 0x801          # keep free, used by test versions: 0x802 to 0x805, 0x830 to 0x836, 0x850 to 0x85E
+QUEST, PACKAGE, EISA_PACKAGE = OWN | 0x800, OWN | 0x801, OWN | 0x802
 
 # Skyrim.esm
 PLAYER = 0x14
 FROSTMERE_QST, EISA = 0x0CF915, 0x0D001A
 IRONBIND_QST, SALMA = 0x06CD54, 0x06CD5A
-INN_CELL, INN_MARKER = 0x013A5D, 0x020059           # NightgateInn, XMarker in the middle of the hall
+INN_MARKER = 0x020059                               # NightgateInn, XMarker in the middle of the hall
 INN_BED_FACTION = 0x0D2995                          # owns the guest bed 027E57
 POTENTIAL_FOLLOWER, CURRENT_FOLLOWER = 0x05C84D, 0x05C84E
 FOLLOWER_COUNT = 0x0BCC98                           # global PlayerFollowerCount
 DIALOGUE_FOLLOWER, DIALOGUE_FAVOR_GENERIC = 0x0750BA, 0x05A6DC
 SANDBOX_TEMPLATE = 0x01C254
+MOORSIDE_MARKER = 0x01EB95                          # MorthalMoorsideInn, XMarker in the hall; no spare bed there
 
 A_PLAYER, A_EISA, A_SALMA = 0, 1, 2                 # alias ids
 A_PERSON = 1                                        # alias id in the quests of RESIDENTS
@@ -31,12 +32,10 @@ ALIAS_FLAGS = 0x2 | 0x200 | 0x400                   # optional, allow reserved, 
 
 # People the game keeps in the save (disabled or left in their dungeon). Each gets an own quest and package,
 # so adding a line here is safe for saves that already use the mod. Never reorder: form ids follow the position.
-# name, message, source quest, stage that ends their part, placed actor, home marker, faction owning a spare bed
+# name, source quest, stage that ends their part, placed actor, home marker, faction owning a spare bed
 RESIDENTS = [
-    ("Selveni", "Selveni Nethri is now staying at the Bee and Barb.",
-     0x03A74A, 100, 0x06F120, 0x046762, 0),         # dunSouthfringeQST; RiftenBeeandBarb has no spare bed
-    ("Anska", "Anska has taken a room at the Windpeak Inn.",
-     0x0443F4, 100, 0x0443F2, 0x020070, 0x09DA2C),  # dunHighGateRuinsQST; DawnstarWindpeakInnFaction
+    ("Selveni", 0x03A74A, 100, 0x06F120, 0x046762, 0),           # dunSouthfringeQST; RiftenBeeandBarb has no spare bed
+    ("Anska", 0x0443F4, 100, 0x0443F2, 0x020070, 0x09DA2C),  # dunHighGateRuinsQST; DawnstarWindpeakInnFaction
 ]
 RESIDENT_IDS = [(OWN | 0x810 + 2 * i, OWN | 0x811 + 2 * i) for i in range(len(RESIDENTS))]   # quest, package
 
@@ -49,7 +48,6 @@ def p_obj(n, fid, alias=-1): return wstr(n) + bytes([1, 1]) + struct.pack("<HhI"
 
 
 def p_int(n, v): return wstr(n) + bytes([3, 1]) + struct.pack("<i", v)
-def p_str(n, v): return wstr(n) + bytes([2, 1]) + wstr(v)
 
 
 def script(name, props): return wstr(name) + b"\0" + struct.pack("<H", len(props)) + b"".join(props)
@@ -151,23 +149,24 @@ def quest_record(fid, edid, full, script_name, props, people):
 
 def quest():
     props = [p_obj("FrostmereQuest", FROSTMERE_QST), p_obj("EisaBase", EISA), p_obj("EisaAlias", QUEST, A_EISA),
+             p_obj("EisaMarker", MOORSIDE_MARKER),
              p_obj("IronbindQuest", IRONBIND_QST), p_obj("SalmaBase", SALMA), p_obj("SalmaAlias", QUEST, A_SALMA),
-             p_obj("InnMarker", INN_MARKER), p_obj("InnCell", INN_CELL),
-             p_obj("PotentialFollowerFaction", POTENTIAL_FOLLOWER), p_obj("InnBedFaction", INN_BED_FACTION)]
-    return quest_record(QUEST, "LAQ", "Lives After Quests", "LAQ_PlayerAlias", props,
-                        [(A_EISA, "Eisa", PACKAGE), (A_SALMA, "Salma", PACKAGE)])
+             p_obj("SalmaMarker", INN_MARKER), p_obj("SalmaBedFaction", INN_BED_FACTION),
+             p_obj("PotentialFollowerFaction", POTENTIAL_FOLLOWER)]
+    return quest_record(QUEST, "BBUN", "Better Barely Used NPCs", "BBUN_PlayerAlias", props,
+                        [(A_EISA, "Eisa", EISA_PACKAGE), (A_SALMA, "Salma", PACKAGE)])
 
 
 def residents():
     quests = packs = b""
-    for (name, msg, src, stage, ref, marker, bed), (qid, pid) in zip(RESIDENTS, RESIDENT_IDS):
+    for (name, src, stage, ref, marker, bed), (qid, pid) in zip(RESIDENTS, RESIDENT_IDS):
         props = [p_obj("SourceQuest", src), p_int("DoneStage", stage), p_obj("Person", ref),
                  p_obj("PersonAlias", qid, A_PERSON), p_obj("HomeMarker", marker),
-                 p_obj("PotentialFollowerFaction", POTENTIAL_FOLLOWER), p_str("SettledMessage", msg)]
+                 p_obj("PotentialFollowerFaction", POTENTIAL_FOLLOWER)]
         if bed: props.append(p_obj("BedFaction", bed))
-        quests += quest_record(qid, "LAQ_" + name, "Lives After Quests: " + name, "LAQ_Resident", props,
+        quests += quest_record(qid, "BBUN_" + name, "Better Barely Used NPCs: " + name, "BBUN_Resident", props,
                                [(A_PERSON, name, pid)])
-        packs += package(pid, "LAQ_%sSandbox" % name, marker)
+        packs += package(pid, "BBUN_%sSandbox" % name, marker)
     return quests, packs
 
 
@@ -208,7 +207,7 @@ def dialogue():
         if name == "Gemma":
             gemma = info(fid, 0, line, [is_id(base)] + conditions + free, recruit)
             gemma = rec("DIAL", GEMMA_TOPIC, 0, [
-                ("EDID", Z("LAQ_GemmaRecruit")), ("FULL", Z(prompt)), ("PNAM", struct.pack("<f", 50.0)),
+                ("EDID", Z("BBUN_GemmaRecruit")), ("FULL", Z(prompt)), ("PNAM", struct.pack("<f", 50.0)),
                 ("BNAM", U32(GEMMA_BRANCH)), ("QNAM", U32(GEMMA_QUEST)), ("DATA", bytes(4)), ("SNAM", b"CUST"),
                 ("TIFC", U32(1))]) + grup(U32(GEMMA_TOPIC), 7, gemma)
             continue
@@ -220,11 +219,11 @@ def dialogue():
 def gemma_quest():
     """Start-game-enabled quest without scripts: only finds Ganna for the dialogue condition."""
     quest = rec("QUST", GEMMA_QUEST, 0, [
-        ("EDID", Z("LAQ_Gemma")), ("FULL", Z("Lives After Quests: Gemma")),
+        ("EDID", Z("BBUN_Gemma")), ("FULL", Z("Better Barely Used NPCs: Gemma")),
         ("DNAM", struct.pack("<HBBiI", 0x0011, 10, 0, 0, 0)), ("NEXT", b""), ("ANAM", U32(A_PERSON + 1)),
         ("ALST", U32(A_PERSON)), ("ALID", Z("Ganna")), ("FNAM", U32(0x2 | 0x200)), ("ALUA", U32(GANNA)),   # optional, allow reserved
         ("VTCK", U32(0)), ("ALED", b"")])
-    branch = rec("DLBR", GEMMA_BRANCH, 0, [("EDID", Z("LAQ_GemmaRecruitBranch")), ("QNAM", U32(GEMMA_QUEST)),
+    branch = rec("DLBR", GEMMA_BRANCH, 0, [("EDID", Z("BBUN_GemmaRecruitBranch")), ("QNAM", U32(GEMMA_QUEST)),
                                            ("TNAM", U32(0)), ("DNAM", U32(1)), ("SNAM", U32(GEMMA_TOPIC))])
     return quest, branch
 
@@ -234,10 +233,11 @@ def main():
     dial = dialogue()
     gq, branch = gemma_quest()
     body = (grup(b"DIAL", 0, dial) + grup(b"QUST", 0, quest() + rq + gq)
-            + grup(b"PACK", 0, package(PACKAGE, "LAQ_NightgateSandbox", INN_MARKER) + rp)
+            + grup(b"PACK", 0, package(PACKAGE, "BBUN_NightgateSandbox", INN_MARKER)
+                   + package(EISA_PACKAGE, "BBUN_MoorsideSandbox", MOORSIDE_MARKER) + rp)
             + grup(b"DLBR", 0, branch))
     topics = 2                                          # the vanilla one and Gemma's
-    records = topics + len(RECRUITS) + 2 + 2 * len(RESIDENTS) + 2
+    records = topics + len(RECRUITS) + 3 + 2 * len(RESIDENTS) + 2
     hdr = [("HEDR", struct.pack("<fiI", 1.71, records + 4 + topics, 0x880)), ("CNAM", Z("Corpse.K")),
            ("SNAM", Z("Side characters live on after their quests and can be recruited."))]
     for m in MASTERS: hdr += [("MAST", Z(m)), ("DATA", bytes(8))]

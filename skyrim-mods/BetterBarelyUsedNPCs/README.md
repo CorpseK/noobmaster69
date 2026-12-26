@@ -1,14 +1,15 @@
-# Lives After Quests (bản thử 0.5.1)
+# Better Barely Used NPCs (bản thử 0.6.0)
 
-Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower được.
+Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower được. Ý tưởng lấy từ BUVARP (Barely Used Vanilla Actors Recycle Project), viết lại từ đầu. Tên cũ của các bản thử tới 0.5.1: LivesAfterQuests.
 
-- **Có chỗ ở mới:** Eisa Blackthorn và Salma (Nightgate Inn), Selveni Nethri (The Bee and Barb), Anska (Windpeak Inn).
+- **Có chỗ ở mới:** Eisa Blackthorn (Moorside Inn ở Morthal, nơi game cho cô ấy biến mất), Salma (Nightgate Inn), Selveni Nethri (The Bee and Barb), Anska (Windpeak Inn).
 - **Muốn đi phiêu lưu:** Erdi, Aduri Sarethi, Gemma Uriel, Endarie, Angi, Lynly Star-Sung, Wujeeta, Narri. Họ vẫn sống như cũ, mod chỉ mở câu rủ đi khi đủ điều kiện. Cho nghỉ thì họ về lại lịch sinh hoạt cũ.
 
 ## Cách hoạt động
 - Không có record NPC nào trong ESL, nên replacer nào cũng ăn, không cần patch.
-- Eisa và Salma bị game xóa hẳn: `LAQ_PlayerAlias` tạo lại họ từ record gốc.
-- Selveni (bị disable) và Anska (đứng lại trong hầm mộ) vẫn còn trong save: `LAQ_Resident` dời đúng người đó tới chỗ ở mới.
+- Eisa và Salma bị game xóa hẳn: `BBUN_PlayerAlias` tạo lại họ từ record gốc.
+- Selveni (bị disable) và Anska (đứng lại trong hầm mộ) vẫn còn trong save: `BBUN_Resident` dời đúng người đó tới chỗ ở mới.
+- Mod không hiện thông báo nào, người chơi tự gặp lại họ.
 - Hai script trên chỉ chạy 10 giây sau khi đổi location hoặc load save, và dừng khi người đó đã có chỗ ở.
 - Nhóm phiêu lưu không có script chạy nền, chỉ có điều kiện trên câu thoại.
 - Save cũ đã xong các quest này vẫn dùng được, vì mod chỉ đọc stage.
@@ -35,16 +36,16 @@ Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower 
 - `check_voices.py` dò xem bản gốc có đủ file giọng cho từng câu trả lời không.
 
 ## Level
-`LivesAfterQuests.dll` (plugin SKSE, một DLL cho SE, AE và VR) cho level theo người chơi, tối đa 45, và đặt cờ protected như đa số follower gốc.
+`BetterBarelyUsedNPCs.dll` (plugin SKSE, một DLL cho SE, AE và VR) cho level theo người chơi, tối đa 45, và đặt cờ protected như đa số follower gốc.
 Plugin chỉ đổi record NPC trong bộ nhớ sau khi game nạp xong mọi mod, không hook.
 Khi một trong 12 người đang đi theo người chơi, dù được rủ bằng câu của mod hay của RDO, plugin nâng confidence lên 3 và assistance lên 2 để họ không bỏ chạy (Narri vốn nhát). Thay đổi này nằm trong save như mọi actor value khác.
-Chỉnh trong `SKSE/Plugins/LivesAfterQuests.ini`: `iMaxLevel`, `bScaleLevel`, `bProtected`. Mod khác đã cho ai mức cao hơn thì giữ mức đó.
+Chỉnh trong `SKSE/Plugins/BetterBarelyUsedNPCs.ini`: `iMaxLevel`, `bScaleLevel`, `bProtected`. Mod khác đã cho ai mức cao hơn thì giữ mức đó.
 
 ## Cần có
 SKSE, Address Library và Relationship Dialogue Overhaul (RDO). Không cần SkyPatcher. Thiếu DLL thì mod vẫn chạy, nhưng level giữ như bản gốc và người nhát vẫn nhát.
 
 ## Build
-- DLL, ini, esp, seq: GitHub Actions `Build SKSE plugins`, artifact `LivesAfterQuests` (dùng chung khung build với FollowerOutfitUnlock).
+- DLL, ini, esp, seq: GitHub Actions `Build SKSE plugins`, artifact `BetterBarelyUsedNPCs` (dùng chung khung build với FollowerOutfitUnlock).
 - Riêng esp và seq: `python build_esl.py`, ra thư mục `out/`.
 - Hai file trong `Scripts/Source`: biên dịch bằng PapyrusCompiler của Creation Kit với nguồn script vanilla, ra `Scripts/*.pex`.
 
@@ -52,20 +53,20 @@ Thêm người: chỉ thêm vào cuối các bảng trong `build_esl.py`, vì fo
 
 ## Cài bản thử vào MO2
 1. Chạy `python check_voices.py "<Skyrim>/Data/Skyrim - Voices_en0.bsa"`. Nếu có dòng MISSING thì vẫn cài, nhưng báo lại các dòng đó.
-2. Lấy artifact `LivesAfterQuests` của lần build mới nhất trên nhánh này (tải ở trang run, hoặc `gh run download <run id> -n LivesAfterQuests`).
-3. Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.5.1`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
+2. Lấy artifact `BetterBarelyUsedNPCs` của lần build mới nhất trên nhánh này (tải ở trang run, hoặc `gh run download <run id> -n BetterBarelyUsedNPCs`).
+3. Tạo thư mục mới `MO2/mods/Better Barely Used NPCs 0.6.0`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
 4. Biên dịch hai script, chép `*.pex` vào `Scripts/`.
-5. Khi bật 0.5.1 thì tắt các bản cũ.
+5. Khi bật bản này thì tắt mọi bản `LivesAfterQuests`. `BetterBarelyUsedNPCs.esp` phải nằm dưới `Relationship Dialogue Overhaul.esp` trong load order.
 
-Máy đã có bản 0.4.x thì sao lưu rồi thay ba thứ trong thư mục mod đang bật: `SKSE/Plugins/LivesAfterQuests.dll`, `LivesAfterQuests.esp`, `Seq/LivesAfterQuests.seq`. Chuyển `LAQ_Recruit.pex` và `LAQ_Recruit.psc` vào chỗ sao lưu vì không dùng nữa; hai script còn lại và ini giữ nguyên, không cần biên dịch lại. `LivesAfterQuests.esp` phải nằm dưới `Relationship Dialogue Overhaul.esp` trong load order.
+Tên esp đã đổi nên game coi đây là mod mới. Save từng chạy LivesAfterQuests còn giữ Eisa và Salma cũ, và mod sẽ tạo thêm người thứ hai: thử bằng save từ trước khi cài mod, hoặc cho hai người cũ nghỉ, bấm vào từng người trong console rồi gõ `markfordelete`.
 
-MD5: esp `c288d8e91a9449248e9506704e03c555`, seq `393c7c8d9103d2200f5914c3b4debd02`.
+MD5: esp `70ffd4cd701be44631ddb36c90914f11`, seq `393c7c8d9103d2200f5914c3b4debd02`.
 
 ## Thử trong game
-1. Load save, đổi location, đợi khoảng 10 giây để thấy thông báo Selveni và Anska có chỗ ở.
+1. Load save, đổi location vài lần, rồi tới Moorside Inn (Eisa), Nightgate Inn (Salma), The Bee and Barb (Selveni), Windpeak Inn (Anska). Không được có thông báo nào của mod.
 2. Gặp từng người, rủ đi. Nếu đang có follower khác thì câu rủ không hiện, giống bản gốc.
 3. Thử trao đồ, chờ, đi theo, nhờ việc, chia tay.
-4. Bấm vào người đó trong console rồi gõ `getlevel`: bằng level người chơi, tối đa 45. Log: `Documents/My Games/Skyrim Special Edition/SKSE/LivesAfterQuests.log`.
+4. Bấm vào người đó trong console rồi gõ `getlevel`: bằng level người chơi, tối đa 45. Log: `Documents/My Games/Skyrim Special Edition/SKSE/BetterBarelyUsedNPCs.log`.
 5. Load save đang có sẵn vài người đi theo (nhất là Lynly): phải còn đủ câu trao đồ, chờ, chia tay.
 6. Rủ Narri rồi đánh thử vài con: không được bỏ chạy. Log có dòng `Narri follows the player: confidence raised`.
 

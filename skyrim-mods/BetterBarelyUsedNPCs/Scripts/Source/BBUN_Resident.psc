@@ -1,5 +1,5 @@
-Scriptname LAQ_Resident extends ReferenceAlias
-{Lives After Quests: once a quest is done with one of its people, move that same person to a new home.
+Scriptname BBUN_Resident extends ReferenceAlias
+{Better Barely Used NPCs: once a quest is done with one of its people, move that same person to a new home.
 Each person has their own small quest; this script sits on its Player alias.
 Runs only after a location change or a load, and stops doing anything once the person is settled.
 Properties are filled by build_esl.py.}
@@ -11,7 +11,6 @@ ReferenceAlias Property PersonAlias Auto
 ObjectReference Property HomeMarker Auto
 Faction Property BedFaction Auto        ; may be empty: nobody shares a bed there
 Faction Property PotentialFollowerFaction Auto
-String Property SettledMessage Auto
 
 ; 0 = waiting for the quest, 1 = living at the new home, 2 = dead, never comes back
 Int Property Status = 0 Auto
@@ -77,5 +76,4 @@ Function Settle()
 		Person.SetActorValue("Assistance", 2.0)
 	EndIf
 	Person.EvaluatePackage()
-	Debug.Notification(SettledMessage)
 EndFunction
