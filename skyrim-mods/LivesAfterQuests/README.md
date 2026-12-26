@@ -1,4 +1,4 @@
-# Lives After Quests (bản thử 0.4.1)
+# Lives After Quests (bản thử 0.4.2)
 
 Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower được.
 
@@ -32,6 +32,7 @@ Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower 
 - Mod thêm câu trả lời vào các topic follower có sẵn của game (rủ đi, trao đồ, đi theo, chờ, nhờ việc, chia tay), không tạo topic trùng khi có RDO.
 - Câu trả lời dùng chung câu thoại gốc (`DNAM` trỏ tới shared INFO của Skyrim.esm), nên mod không kèm file giọng nào.
 - Lệnh follower của mod chỉ mở cho người trong `LAQ_CompanionFaction`, tức là người được rủ qua mod này.
+- Câu chào khi đang đi cùng: game gốc không có cho giọng FemaleNord (trừ Mjoll), FemaleCoward, FemaleShrill, FemaleElfHaughty và FemaleArgonian, nên mod thêm vào topic `DialogueFollowerHellos`. Giọng FemaleNord dùng shared INFO. Bốn giọng kia trỏ tới câu chào chung của chính giọng đó trong `DialogueGeneric`; game gốc và RDO không trỏ kiểu này, nên phải nghe thử trong game.
 - `check_voices.py` dò xem bản gốc có đủ file giọng cho từng câu không.
 
 ## Level
@@ -52,20 +53,21 @@ Thêm người: chỉ thêm vào cuối các bảng trong `build_esl.py`, vì fo
 ## Cài bản thử vào MO2
 1. Chạy `python check_voices.py "<Skyrim>/Data/Skyrim - Voices_en0.bsa"`. Nếu có dòng MISSING thì vẫn cài, nhưng báo lại các dòng đó.
 2. Lấy artifact `LivesAfterQuests` của lần build mới nhất trên nhánh này (tải ở trang run, hoặc `gh run download <run id> -n LivesAfterQuests`).
-3. Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.4.1`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
+3. Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.4.2`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
 4. Biên dịch ba script, chép `*.pex` vào `Scripts/`.
-5. Khi bật 0.4.1 thì tắt các bản cũ.
+5. Khi bật 0.4.2 thì tắt các bản cũ.
 
-0.4.1 chỉ sửa câu mời Gemma: DLL, seq và script giống 0.4.0, chỉ thay esp.
+0.4.1 (câu mời Gemma) và 0.4.2 (câu chào khi đi cùng) chỉ đổi esp. Máy đã có 0.4.0 hoặc 0.4.1 thì chạy bước 1, sao lưu `LivesAfterQuests.esp` cũ rồi thay bằng bản mới; DLL, seq và script giữ nguyên.
 
-MD5: esp `1a7aca41bb06bc0439cc0702d99aec42`, seq `19658ada9cf9ce60d5b7070db235f035`.
+MD5: esp `fc8b299b7d0da34e1d6c494fc67a0d19`, seq `19658ada9cf9ce60d5b7070db235f035`.
 
 ## Thử trong game
 1. Load save, đổi location, đợi khoảng 10 giây để thấy thông báo Selveni và Anska có chỗ ở.
 2. Gặp từng người, rủ đi. Nếu đang có follower khác thì câu rủ không hiện, giống bản gốc.
 3. Thử trao đồ, chờ, đi theo, nhờ việc, chia tay.
 4. Bấm vào người đó trong console rồi gõ `getlevel`: bằng level người chơi, tối đa 45. Log: `Documents/My Games/Skyrim Special Edition/SKSE/LivesAfterQuests.log`.
-5. Tắt RDO và lặp lại bước 2, 3 với vài người (dùng save nháp).
+5. Tắt RDO, đang đi cùng thì bắt chuyện vài lần: phải nghe câu chào mới, không phải câu ở quán trọ hay cửa tiệm. Nghe kỹ Selveni, Gemma, Endarie, Wujeeta xem có tiếng không.
+6. Vẫn tắt RDO, lặp lại bước 2, 3 với vài người (dùng save nháp).
 
 Dời nhanh tới từng người bằng console, `prid` xong gõ `moveto player`:
 Erdi `000198c7`, Aduri `00019e12`, Gemma `0001b08a`, Endarie `000198ad`, Angi `000cab2e`, Lynly `00019e03`,

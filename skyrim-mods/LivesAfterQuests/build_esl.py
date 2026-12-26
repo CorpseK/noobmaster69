@@ -131,6 +131,32 @@ COMMANDS = [
     (REFUSE, DONT_THINK_SO, 0, False, []),
 ]
 
+# Greetings while they travel with the player. Vanilla has none for these voices (Mjoll's are tied to her), so they
+# would fall back to their town lines. The other voices keep the vanilla follower greetings.
+HELLO_TOPIC = (0x0284F6, "DialogueFollowerHellos", None, 50.0, 0, DIALOGUE_FOLLOWER, 0x00490700, b"HELO", 0x0D8DF4)
+CURRENT_HIRELING = 0x0BD738                         # hirelings have their own greetings
+NORD, COWARD, SHRILL, ELF_HAUGHTY, ARGONIAN = 0x013AE7, 0x013AE5, 0x013BC3, 0x013AF1, 0x013AEF
+# Voice, waiting (None = both), line. Only add at the end: form ids follow the position.
+# FemaleNord uses shared lines. The others point to the voice's own greeting in DialogueGeneric, because no shared line
+# fits: vanilla only shares lines from shared topics, so whether these are heard has to be tested in game.
+HELLOS = [
+    (NORD, False, 0x0C1390),                        # "Good job out there. Glad you were with us."
+    (NORD, False, 0x0E7203),                        # "What are your thoughts on all this?"
+    (NORD, False, 0x06B151),                        # "Keep your eyes open."
+    (NORD, None, 0x0D74E6),                         # "How are you feeling?"
+    (NORD, True, 0x06B154),                         # "The waiting... the insufferable waiting."
+    (COWARD, None, 0x0A9577),                       # "Y...Yes?"
+    (COWARD, None, 0x0A9B40),                       # "You want something from me?"
+    (SHRILL, None, 0x02846D),                       # "Yeah? What?"
+    (SHRILL, None, 0x021D12),                       # "Good to see you. At least you know how to treat someone properly."
+    (ELF_HAUGHTY, None, 0x0A9B3B),                  # "You want something from me?"
+    (ELF_HAUGHTY, None, 0x0A9B3C),                  # "Speak quickly."
+    (ELF_HAUGHTY, None, 0x022540),                  # "So nice to have pleasant company for a change."
+    (ARGONIAN, None, 0x0A9B3E),                     # "Tidings."
+    (ARGONIAN, None, 0x0A9B3F),                     # "You have questions?"
+    (ARGONIAN, None, 0x0225F0),                     # "It is our most favored company."
+]
+
 
 def sub(s, d): return s.encode() + struct.pack("<H", len(d)) + d
 
@@ -208,10 +234,10 @@ def fragment(name, props):
             + b"\x02\x02" + wstr(name) + b"\x01" + wstr(name) + wstr("Fragment_0"))
 
 
-def info(fid, after, line, conditions, vmad=None, goodbye=True, prompt=None):
+def info(fid, after, line, conditions, vmad=None, goodbye=True, prompt=None, random=0):
     """An answer that shares the response (text and voice file) of a vanilla shared line."""
     subs = [("VMAD", vmad)] if vmad else []
-    subs += [("ENAM", struct.pack("<HH", 1 if goodbye else 0, 0)), ("PNAM", U32(after)), ("CNAM", b"\0"),
+    subs += [("ENAM", struct.pack("<HH", goodbye | random, 0)), ("PNAM", U32(after)), ("CNAM", b"\0"),
              ("DNAM", U32(line))] + conditions
     if prompt: subs.append(("RNAM", Z(prompt)))
     return rec("INFO", fid, 0, subs)
@@ -250,6 +276,15 @@ def dialogue():
         conds = [ctda("==", 1.0, 71, FACTION), ctda("==", 1.0, 71, CURRENT_FOLLOWER)] + conditions
         out += vanilla_topic(topic, [info(OWN | 0x830 + i, topic[-1], line, conds,
                                           vanilla_fragment(frag) if frag else None, goodbye)])
+    after, infos = HELLO_TOPIC[-1], []
+    for i, (voice, waiting, line) in enumerate(HELLOS):
+        conds = [ctda("==", 1.0, 71, FACTION), ctda("==", 1.0, 71, CURRENT_FOLLOWER), ctda("==", 1.0, 426, voice),
+                 ctda("==", 0.0, 71, CURRENT_HIRELING)]
+        if waiting is not None: conds.append(ctda("==", float(waiting), 14, 95))
+        infos.append(info(OWN | 0x850 + i, after, line, conds, goodbye=False,
+                          random=0x02 if voice in [h[0] for h in HELLOS[i + 1:]] else 0x22))       # random, random end
+        after = OWN | 0x850 + i
+    out += vanilla_topic(HELLO_TOPIC, infos)
     return out
 
 
@@ -276,8 +311,8 @@ def main():
     body = (grup(b"FACT", 0, faction()) + grup(b"DIAL", 0, dial) + grup(b"QUST", 0, quest() + rq + gq)
             + grup(b"PACK", 0, package(PACKAGE, "LAQ_NightgateSandbox", INN_MARKER) + rp)
             + grup(b"DLBR", 0, branch))
-    topics = 2 + len(COMMANDS)
-    records = 1 + topics + len(RECRUITS) + len(COMMANDS) + 2 + 2 * len(RESIDENTS) + 2
+    topics = 3 + len(COMMANDS)
+    records = 1 + topics + len(RECRUITS) + len(COMMANDS) + len(HELLOS) + 2 + 2 * len(RESIDENTS) + 2
     hdr = [("HEDR", struct.pack("<fiI", 1.71, records + 5 + topics, 0x880)), ("CNAM", Z("Corpse.K")),
            ("SNAM", Z("Side characters live on after their quests and can be recruited."))]
     for m in MASTERS: hdr += [("MAST", Z(m)), ("DATA", bytes(8))]
