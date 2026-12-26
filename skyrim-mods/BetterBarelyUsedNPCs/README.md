@@ -1,4 +1,4 @@
-# Better Barely Used NPCs (bản thử 0.6.0)
+# Better Barely Used NPCs (bản thử 0.6.1)
 
 Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower được. Ý tưởng lấy từ BUVARP (Barely Used Vanilla Actors Recycle Project), viết lại từ đầu. Tên cũ của các bản thử tới 0.5.1: LivesAfterQuests.
 
@@ -9,7 +9,7 @@ Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower 
 - Không có record NPC nào trong ESL, nên replacer nào cũng ăn, không cần patch.
 - Eisa và Salma bị game xóa hẳn: `BBUN_PlayerAlias` tạo lại họ từ record gốc.
 - Selveni (bị disable) và Anska (đứng lại trong hầm mộ) vẫn còn trong save: `BBUN_Resident` dời đúng người đó tới chỗ ở mới.
-- Niyya: `BBUN_FreedPrisoner` dời thẳng về Windhelm ngay khi đã cứu, nói chuyện xong và người chơi không nhìn thấy, nên không phải chạy bộ về Raven Rock. Chỉ dò 3 giây một lần khi người chơi ở Highpoint Tower, hoặc khi Niyya đã được cứu mà chưa rời đi.
+- Niyya: sau khi được cứu thì chạy ra khỏi hầm như bản gốc. Vừa qua cửa (hoặc người chơi ra trước), `BBUN_FreedPrisoner` dời thẳng về Windhelm, nên không phải chạy bộ về Raven Rock. Chỉ dò 3 giây một lần khi người chơi ở Highpoint Tower, và 1 giây một lần từ lúc được cứu tới lúc rời đi.
 - Mod không hiện thông báo nào, người chơi tự gặp lại họ.
 - Hai script trên chỉ chạy 10 giây sau khi đổi location hoặc load save, và dừng khi người đó đã có chỗ ở.
 - Nhóm phiêu lưu không có script chạy nền, chỉ có điều kiện trên câu thoại.
@@ -62,11 +62,13 @@ Thêm người: chỉ thêm vào cuối các bảng trong `build_esl.py`, vì fo
 
 Tên esp đã đổi nên game coi đây là mod mới. Save từng chạy LivesAfterQuests còn giữ Eisa và Salma cũ, và mod sẽ tạo thêm người thứ hai: thử bằng save từ trước khi cài mod, hoặc cho hai người cũ nghỉ, bấm vào từng người trong console rồi gõ `markfordelete`.
 
+0.6.1 chỉ đổi script `BBUN_FreedPrisoner`, dùng DLL và esp của 0.6.0.
+
 MD5: esp `f5e7ebbb3a85d87a25d9e23ae47c8add`, seq `2e1ca622fd59cc23f1e4766294ec743c`.
 
 ## Thử trong game
 1. Load save, đổi location vài lần, rồi tới Moorside Inn (Eisa), Nightgate Inn (Salma), The Bee and Barb (Selveni), Windpeak Inn (Anska). Không được có thông báo nào của mod.
-2. Cứu Niyya ở Highpoint Tower, nghe hết chuyện rồi quay đi: vài giây sau Niyya phải biến khỏi hầm và ở Candlehearth Hall (Windhelm), không đứng ở The Retching Netch. Save đã cứu từ trước cũng phải thấy Niyya chuyển nhà.
+2. Cứu Niyya ở Highpoint Tower, nghe hết chuyện rồi chạy theo: Niyya phải chạy tới cửa, không biến mất giữa hầm. Qua cửa rồi thì ở Candlehearth Hall (Windhelm), không đứng ở The Retching Netch. Save đã cứu từ trước cũng phải thấy Niyya chuyển nhà.
 3. Gặp từng người, rủ đi. Nếu đang có follower khác thì câu rủ không hiện, giống bản gốc.
 4. Thử trao đồ, chờ, đi theo, nhờ việc, chia tay.
 5. Bấm vào người đó trong console rồi gõ `getlevel`: bằng level người chơi, tối đa 45. Log: `Documents/My Games/Skyrim Special Edition/SKSE/BetterBarelyUsedNPCs.log`.

@@ -2,7 +2,7 @@
 
 Mục tiêu: đăng Nexus, gọn nhẹ, replacer nào cũng dùng được, chỉ cần SKSE, Address Library và RDO.
 
-## Có trong 0.6.0
+## Có trong 0.6.1
 13 người, điều kiện và cách hoạt động: xem [README.md](README.md).
 
 ## Không làm

@@ -1,6 +1,6 @@
 Scriptname BBUN_FreedPrisoner extends ReferenceAlias
-{Better Barely Used NPCs: Niyya. Once the player has freed her and heard her out, take her straight to Windhelm
-instead of letting her run to Raven Rock, where she often dies on the way.
+{Better Barely Used NPCs: Niyya. Once the player has freed her, she runs for the way out. The moment she is through
+the door she is taken to Windhelm, instead of running on to Raven Rock, where she often dies on the way.
 She has no quest stage for this, only a global variable, and she is not a persistent reference, so a second
 alias has to find her. Polls only inside the prison, or while she is freed and not yet gone.
 Properties are filled by build_esl.py.}
@@ -53,7 +53,9 @@ Event OnUpdate()
 	Bool freed = IsFreed()
 	If freed && CanLeave(person)
 		Settle(person)
-	ElseIf freed || Game.GetPlayer().IsInLocation(Prison)
+	ElseIf freed
+		RegisterForSingleUpdate(1.0)       ; short, to catch her right behind the door
+	ElseIf Game.GetPlayer().IsInLocation(Prison)
 		RegisterForSingleUpdate(3.0)
 	EndIf
 EndEvent
@@ -71,11 +73,12 @@ Bool Function CanLeave(Actor akPerson)
 	If akPerson.IsPlayerTeammate() || player.GetParentCell() == HomeMarker.GetParentCell()
 		Return False
 	EndIf
+	; Not loaded: she went through a door, or the player did and left her behind.
 	If !akPerson.Is3DLoaded()
 		Return True
 	EndIf
-	; Let her finish talking, and never let her vanish in front of the player.
-	Return !akPerson.IsInDialogueWithPlayer() && akPerson.GetDistance(player) > 600.0 && !player.HasLOS(akPerson)
+	; Inside the tower she keeps running. Outside, the player came out right behind her: wait until nobody is looking.
+	Return !akPerson.IsInInterior() && !akPerson.IsInDialogueWithPlayer() && akPerson.GetDistance(player) > 600.0 && !player.HasLOS(akPerson)
 EndFunction
 
 Function Settle(Actor akPerson)
