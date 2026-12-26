@@ -80,10 +80,11 @@ namespace
 
 	struct Person
 	{
-		const char*   name;
-		RE::FormID    npc;
-		std::uint16_t minLevel;
-		RE::FormID    templateClass;  // class their stats template would have given, 0 = has own stats
+		const char*      name;
+		RE::FormID       npc;
+		std::uint16_t    minLevel;
+		RE::FormID       templateClass;  // class their stats template would have given, 0 = has own stats
+		std::string_view plugin = kSkyrim;
 	};
 
 	constexpr std::array kPeople{
@@ -99,13 +100,19 @@ namespace
 		Person{ "Lynly Star-Sung", 0x0136BC, 6, 0 },
 		Person{ "Wujeeta", 0x013382, 6, 0 },
 		Person{ "Narri", 0x013654, 4, 0 },
+		Person{ "Niyya", 0x027E42, 4, 0, "Dragonborn.esm"sv },
 	};
+
+	// The NPC records of kPeople, in the same order. Filled once all plugins are loaded.
+	std::array<const RE::TESForm*, kPeople.size()> g_records{};
 
 	const Person* FindPerson(const RE::TESForm* a_npc)
 	{
-		// Skyrim.esm is always at load order index 0, so its form ids can be compared directly.
-		const auto it = std::ranges::find_if(kPeople, [&](const Person& a_person) { return a_npc && a_person.npc == a_npc->GetFormID(); });
-		return it != kPeople.end() ? &*it : nullptr;
+		if (!a_npc) {
+			return nullptr;
+		}
+		const auto it = std::ranges::find(g_records, a_npc);
+		return it != g_records.end() ? &kPeople[it - g_records.begin()] : nullptr;
 	}
 
 	// Safe to run again on a record that was already changed.
@@ -142,8 +149,10 @@ namespace
 	void ScaleAllRecords(bool a_log)
 	{
 		const auto handler = RE::TESDataHandler::GetSingleton();
-		for (const auto& person : kPeople) {
-			const auto npc = handler->LookupForm<RE::TESNPC>(person.npc, kSkyrim);
+		for (std::size_t i = 0; i < kPeople.size(); ++i) {
+			const auto& person = kPeople[i];
+			const auto  npc = handler->LookupForm<RE::TESNPC>(person.npc, person.plugin);
+			g_records[i] = npc;
 			if (!npc) {
 				logger::warn("{}: NPC record {:06X} not found", person.name, person.npc);
 				continue;

@@ -11,6 +11,7 @@ from bsa import read_bsa
 
 VOICES = {"femalenord": ["Eisa", "Anska", "Angi", "Lynly", "Narri"], "femalecoward": ["Selveni"],
           "femaleshrill": ["Gemma"], "femaleelfhaughty": ["Endarie"], "femaleargonian": ["Wujeeta"],
+          "femalecommoner": ["Niyya"],
           "femaleyoungeager": ["Salma", "Erdi", "Aduri"]}
 
 have = {(folder.lower().split("\\")[-1], name.lower()[-14:-4]) for folder, name, _, _ in read_bsa(sys.argv[1])[3]

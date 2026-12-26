@@ -10,7 +10,7 @@ import os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
 PLUGIN = "BetterBarelyUsedNPCs.esp"
-MASTERS = ["Skyrim.esm", "Relationship Dialogue Overhaul.esp"]
+MASTERS = ["Skyrim.esm", "Dragonborn.esm", "Relationship Dialogue Overhaul.esp"]
 OWN = len(MASTERS) << 24
 QUEST, PACKAGE, EISA_PACKAGE = OWN | 0x800, OWN | 0x801, OWN | 0x802
 
@@ -26,7 +26,18 @@ DIALOGUE_FOLLOWER, DIALOGUE_FAVOR_GENERIC = 0x0750BA, 0x05A6DC
 SANDBOX_TEMPLATE = 0x01C254
 MOORSIDE_MARKER = 0x01EB95                          # MorthalMoorsideInn, XMarker in the hall; no spare bed there
 
+# Dragonborn.esm
+DRAGONBORN = 1 << 24
+NIYYA = DRAGONBORN | 0x027E42                       # not a persistent reference either: found by an alias, like Ganna
+NIYYA_GREETED = DRAGONBORN | 0x027E44               # global, 1 once she has thanked the player for freeing her
+NIYYA_DOOR = DRAGONBORN | 0x025967
+OLD_FRIENDS_QST = DRAGONBORN | 0x0195A1             # DLC2TT2, stage 600 ends it
+HIGHPOINT_TOWER = DRAGONBORN | 0x0184FC             # location
+CANDLEHEARTH_MARKER = 0x0209D3                      # WindhelmCandlehearthHall, XMarker upstairs; INN_BED_FACTION owns bed 0CB955
+NIYYA_QUEST, NIYYA_PACKAGE = OWN | 0x830, OWN | 0x831
+
 A_PLAYER, A_EISA, A_SALMA = 0, 1, 2                 # alias ids
+A_FINDER = 2                                        # only finds Niyya
 A_PERSON = 1                                        # alias id in the quests of RESIDENTS
 ALIAS_FLAGS = 0x2 | 0x200 | 0x400                   # optional, allow reserved, protected
 
@@ -103,6 +114,7 @@ RECRUITS = [
      [stage_done(0x041FD2, 200)]),
     ("Narri", 0x013654, GLAD_DECISION, "Still want to come along on one of my adventures?",
      [stage_done(0x0A34DE, 25)]),                                       # Favor258: Thane of Falkreath
+    ("Niyya", NIYYA, GLAD_DECISION, "You made it to the mainland. Care to travel with me?", SETTLED),
 ]
 
 
@@ -131,20 +143,35 @@ def package(fid, edid, marker):
     return rec("PACK", fid, 0, subs)
 
 
-def quest_record(fid, edid, full, script_name, props, people):
+def quest_record(fid, edid, full, script_name, props, people, find=None):
     """Start-game-enabled quest: the script sits on the Player alias, every other alias carries a package."""
     vmad = (struct.pack("<hhH", 5, 2, 0) + b"\x02" + struct.pack("<H", 0) + wstr("")      # no quest script, no fragments
             + struct.pack("<H", 1) + struct.pack("<HhI", 0, A_PLAYER, fid)
             + struct.pack("<hhH", 5, 2, 1) + script(script_name, props))
     subs = [("EDID", Z(edid)), ("VMAD", vmad), ("FULL", Z(full)),
-            ("DNAM", struct.pack("<HBBiI", 0x0011, 10, 0, 0, 0)), ("NEXT", b""), ("ANAM", U32(len(people) + 1)),
+            ("DNAM", struct.pack("<HBBiI", 0x0011, 10, 0, 0, 0)), ("NEXT", b""), ("ANAM", U32(len(people) + 1 + bool(find))),
             ("ALST", U32(A_PLAYER)), ("ALID", Z("Player")), ("FNAM", U32(0)), ("ALFR", U32(PLAYER)),
             ("VTCK", U32(0)), ("ALED", b"")]
     # Priority 10 is below DialogueFollower (50), so follower packages win while they travel with the player.
     for aid, name, pack in people:
         subs += [("ALST", U32(aid)), ("ALID", Z(name)), ("FNAM", U32(ALIAS_FLAGS)), ("ALPC", U32(pack)),
                  ("VTCK", U32(0)), ("ALED", b"")]
+    if find:                                            # alias without a package that finds a unique NPC
+        aid, name, base = find
+        subs += [("ALST", U32(aid)), ("ALID", Z(name)), ("FNAM", U32(0x2 | 0x200)), ("ALUA", U32(base)),
+                 ("VTCK", U32(0)), ("ALED", b"")]
     return rec("QUST", fid, 0, subs)
+
+
+def niyya():
+    props = [p_obj("Greeted", NIYYA_GREETED), p_obj("SourceQuest", OLD_FRIENDS_QST), p_int("OverStage", 600),
+             p_obj("CellDoor", NIYYA_DOOR), p_obj("Prison", HIGHPOINT_TOWER),
+             p_obj("Finder", NIYYA_QUEST, A_FINDER), p_obj("PersonAlias", NIYYA_QUEST, A_PERSON),
+             p_obj("HomeMarker", CANDLEHEARTH_MARKER), p_obj("BedFaction", INN_BED_FACTION),
+             p_obj("PotentialFollowerFaction", POTENTIAL_FOLLOWER)]
+    return (quest_record(NIYYA_QUEST, "BBUN_Niyya", "Better Barely Used NPCs: Niyya", "BBUN_FreedPrisoner", props,
+                         [(A_PERSON, "Niyya", NIYYA_PACKAGE)], find=(A_FINDER, "NiyyaFinder", NIYYA)),
+            package(NIYYA_PACKAGE, "BBUN_NiyyaSandbox", CANDLEHEARTH_MARKER))
 
 
 def quest():
@@ -230,20 +257,21 @@ def gemma_quest():
 
 def main():
     rq, rp = residents()
+    nq, np = niyya()
     dial = dialogue()
     gq, branch = gemma_quest()
-    body = (grup(b"DIAL", 0, dial) + grup(b"QUST", 0, quest() + rq + gq)
+    body = (grup(b"DIAL", 0, dial) + grup(b"QUST", 0, quest() + rq + gq + nq)
             + grup(b"PACK", 0, package(PACKAGE, "BBUN_NightgateSandbox", INN_MARKER)
-                   + package(EISA_PACKAGE, "BBUN_MoorsideSandbox", MOORSIDE_MARKER) + rp)
+                   + package(EISA_PACKAGE, "BBUN_MoorsideSandbox", MOORSIDE_MARKER) + rp + np)
             + grup(b"DLBR", 0, branch))
     topics = 2                                          # the vanilla one and Gemma's
-    records = topics + len(RECRUITS) + 3 + 2 * len(RESIDENTS) + 2
+    records = topics + len(RECRUITS) + 3 + 2 * len(RESIDENTS) + 2 + 2
     hdr = [("HEDR", struct.pack("<fiI", 1.71, records + 4 + topics, 0x880)), ("CNAM", Z("Corpse.K")),
            ("SNAM", Z("Side characters live on after their quests and can be recruited."))]
     for m in MASTERS: hdr += [("MAST", Z(m)), ("DATA", bytes(8))]
     os.makedirs(os.path.join(OUT, "Seq"), exist_ok=True)
     with open(os.path.join(OUT, PLUGIN), "wb") as f: f.write(rec("TES4", 0, 0x200, hdr) + body)
-    with open(os.path.join(OUT, "Seq", PLUGIN[:-4] + ".seq"), "wb") as f: f.write(b"".join(U32(q) for q in [QUEST] + [r[0] for r in RESIDENT_IDS] + [GEMMA_QUEST]))
+    with open(os.path.join(OUT, "Seq", PLUGIN[:-4] + ".seq"), "wb") as f: f.write(b"".join(U32(q) for q in [QUEST] + [r[0] for r in RESIDENT_IDS] + [GEMMA_QUEST, NIYYA_QUEST]))
     print("wrote", os.path.join(OUT, PLUGIN))
 
 
