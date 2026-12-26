@@ -1,0 +1,247 @@
+// LivesAfterQuests
+//
+// Lets the people of LivesAfterQuests.esp level with the player. Their NPC records are only changed in
+// memory, after all plugins are loaded, so the ESP needs no NPC record and any replacer keeps working.
+//
+// Some of them (Eisa, Selveni, Anska) take their stats from a leveled bandit or warlock. The game then
+// gives the actor a merged copy of the NPC record, made when it was spawned, so that copy is updated too
+// whenever the actor loads.
+//
+// No hooks and no hard-coded Address Library IDs: only CommonLib APIs. Nothing is saved.
+//
+// Config: Data/SKSE/Plugins/LivesAfterQuests.ini
+
+#include "RE/Skyrim.h"
+#include "SKSE/SKSE.h"
+
+#include <spdlog/sinks/basic_file_sink.h>
+
+#include <algorithm>
+#include <array>
+#include <filesystem>
+#include <string>
+
+// Windows API headers must come after CommonLib.
+#include <Windows.h>
+
+using namespace std::literals;
+
+namespace
+{
+	namespace logger = SKSE::log;
+
+	using Flag = RE::ACTOR_BASE_DATA::Flag;
+	using TemplateFlag = RE::ACTOR_BASE_DATA::TEMPLATE_USE_FLAG;
+
+	void SetupLog()
+	{
+		auto logDir = logger::log_directory();
+		if (!logDir) {
+			return;
+		}
+		auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>((*logDir / "LivesAfterQuests.log").string(), true);
+		auto log = std::make_shared<spdlog::logger>("global", std::move(sink));
+		log->set_level(spdlog::level::info);
+		log->flush_on(spdlog::level::info);
+		spdlog::set_default_logger(std::move(log));
+		spdlog::set_pattern("[%H:%M:%S] [%l] %v");
+	}
+
+	struct Config
+	{
+		bool          scaleLevel = true;
+		std::uint16_t maxLevel = 45;
+		bool          makeProtected = true;
+		bool          verbose = false;
+
+		void Load()
+		{
+			const auto path = (std::filesystem::current_path() / "Data" / "SKSE" / "Plugins" / "LivesAfterQuests.ini").string();
+			const auto read = [&](const char* a_key, int a_default) {
+				return static_cast<int>(GetPrivateProfileIntA("General", a_key, a_default, path.c_str()));
+			};
+			scaleLevel = read("bScaleLevel", 1) != 0;
+			maxLevel = static_cast<std::uint16_t>(std::clamp(read("iMaxLevel", 45), 1, 1000));
+			makeProtected = read("bProtected", 1) != 0;
+			verbose = read("bVerboseLog", 0) != 0;
+		}
+	};
+
+	Config g_config;
+	bool   g_ready = false;
+
+	constexpr auto          kSkyrim = "Skyrim.esm"sv;
+	constexpr std::uint16_t kPlayerLevel = 1000;  // level field of a PC Level Mult NPC: 1000 = 1.0 x the player's level
+
+	struct Person
+	{
+		const char*   name;
+		RE::FormID    npc;
+		std::uint16_t minLevel;
+		RE::FormID    templateClass;  // class their stats template would have given, 0 = has own stats
+	};
+
+	constexpr std::array kPeople{
+		Person{ "Eisa Blackthorn", 0x0D001A, 6, 0x01CE17 },  // EncClassBanditMelee
+		Person{ "Salma", 0x06CD5A, 3, 0 },
+		Person{ "Selveni Nethri", 0x03A745, 6, 0x01CE14 },  // CombatMageConjurer
+		Person{ "Anska", 0x0443F3, 6, 0x039D30 },           // EncClassBanditWizard
+		Person{ "Erdi", 0x013271, 6, 0 },
+		Person{ "Aduri Sarethi", 0x019BFF, 6, 0 },
+		Person{ "Gemma Uriel", 0x014040, 4, 0 },
+		Person{ "Endarie", 0x01326F, 6, 0 },
+		Person{ "Angi", 0x0CAB2F, 10, 0 },
+		Person{ "Lynly Star-Sung", 0x0136BC, 6, 0 },
+		Person{ "Wujeeta", 0x013382, 6, 0 },
+		Person{ "Narri", 0x013654, 4, 0 },
+	};
+
+	const Person* FindPerson(const RE::TESForm* a_npc)
+	{
+		// Skyrim.esm is always at load order index 0, so its form ids can be compared directly.
+		const auto it = std::ranges::find_if(kPeople, [&](const Person& a_person) { return a_npc && a_person.npc == a_npc->GetFormID(); });
+		return it != kPeople.end() ? &*it : nullptr;
+	}
+
+	// Safe to run again on a record that was already changed.
+	void ScaleRecord(const Person& a_person, RE::TESNPC* a_npc)
+	{
+		auto& data = a_npc->actorData;
+		if (g_config.makeProtected) {
+			data.actorBaseFlags.set(Flag::kProtected);
+		}
+		if (!g_config.scaleLevel) {
+			return;
+		}
+
+		if (a_person.templateClass != 0 && data.templateUseFlags.any(TemplateFlag::kStats)) {
+			data.templateUseFlags.reset(TemplateFlag::kStats);
+			if (const auto npcClass = RE::TESDataHandler::GetSingleton()->LookupForm<RE::TESClass>(a_person.templateClass, kSkyrim)) {
+				a_npc->npcClass = npcClass;
+			}
+		}
+
+		if (data.actorBaseFlags.any(Flag::kPCLevelMult)) {
+			// Already follows the player (vanilla Salma, or another mod): only ever raise the limit. 0 = no limit.
+			if (data.calcLevelMax != 0) {
+				data.calcLevelMax = (std::max)(data.calcLevelMax, g_config.maxLevel);
+			}
+		} else {
+			data.level = kPlayerLevel;
+			data.calcLevelMin = (std::min)(a_person.minLevel, g_config.maxLevel);
+			data.calcLevelMax = g_config.maxLevel;
+		}
+		data.actorBaseFlags.set(Flag::kPCLevelMult, Flag::kAutoCalcStats);
+	}
+
+	void ScaleAllRecords(bool a_log)
+	{
+		const auto handler = RE::TESDataHandler::GetSingleton();
+		for (const auto& person : kPeople) {
+			const auto npc = handler->LookupForm<RE::TESNPC>(person.npc, kSkyrim);
+			if (!npc) {
+				logger::warn("{}: NPC record {:06X} not found", person.name, person.npc);
+				continue;
+			}
+			ScaleRecord(person, npc);
+			if (a_log) {
+				const auto& data = npc->actorData;
+				logger::info("{}: follows the player's level: {}, level field {}, from {} to {}, protected: {}", person.name,
+					npc->HasPCLevelMult(), data.level, data.calcLevelMin, data.calcLevelMax, npc->IsProtected());
+			}
+		}
+	}
+
+	// Actors with a leveled template use a merged copy of their record; bring it in line with the original.
+	void UpdateMergedCopy(RE::Actor* a_actor)
+	{
+		const auto extra = a_actor->extraList.GetByType<RE::ExtraLeveledCreature>();
+		if (!extra || !extra->originalBase) {
+			return;
+		}
+		const auto person = FindPerson(extra->originalBase);
+		const auto original = person ? extra->originalBase->As<RE::TESNPC>() : nullptr;
+		const auto copy = a_actor->GetActorBase();
+		if (!original || !copy || copy == original) {
+			return;
+		}
+
+		const auto& from = original->actorData;
+		auto&       to = copy->actorData;
+		if (g_config.makeProtected) {
+			to.actorBaseFlags.set(Flag::kProtected);
+		}
+		if (g_config.scaleLevel) {
+			to.actorBaseFlags.set(Flag::kPCLevelMult, Flag::kAutoCalcStats);
+			to.templateUseFlags.reset(TemplateFlag::kStats);
+			to.level = from.level;
+			to.calcLevelMin = from.calcLevelMin;
+			to.calcLevelMax = from.calcLevelMax;
+			copy->npcClass = original->npcClass;
+		}
+		if (g_config.verbose) {
+			logger::info("{} [{:08X}]: merged record {:08X} updated, level is now {}", person->name, a_actor->GetFormID(),
+				copy->GetFormID(), a_actor->GetLevel());
+		}
+	}
+
+	class LoadedSink : public RE::BSTEventSink<RE::TESObjectLoadedEvent>
+	{
+	public:
+		static LoadedSink* GetSingleton()
+		{
+			static LoadedSink singleton;
+			return &singleton;
+		}
+
+		RE::BSEventNotifyControl ProcessEvent(const RE::TESObjectLoadedEvent* a_event, RE::BSTEventSource<RE::TESObjectLoadedEvent>*) override
+		{
+			if (a_event && a_event->loaded) {
+				if (const auto actor = RE::TESForm::LookupByID<RE::Actor>(a_event->formID)) {
+					UpdateMergedCopy(actor);
+				}
+			}
+			return RE::BSEventNotifyControl::kContinue;
+		}
+	};
+
+	void OnMessage(SKSE::MessagingInterface::Message* a_msg)
+	{
+		switch (a_msg->type) {
+		case SKSE::MessagingInterface::kDataLoaded:
+			if (!RE::TESDataHandler::GetSingleton()->LookupModByName("LivesAfterQuests.esp"sv)) {
+				logger::warn("LivesAfterQuests.esp is not active, doing nothing");
+				return;
+			}
+			g_config.Load();
+			logger::info("bScaleLevel={} iMaxLevel={} bProtected={}", g_config.scaleLevel, g_config.maxLevel, g_config.makeProtected);
+			ScaleAllRecords(true);
+			RE::ScriptEventSourceHolder::GetSingleton()->AddEventSink<RE::TESObjectLoadedEvent>(LoadedSink::GetSingleton());
+			g_ready = true;
+			break;
+		case SKSE::MessagingInterface::kPostLoadGame:
+			// A save can bring back the old flags of an NPC record that a script once changed.
+			if (g_ready) {
+				ScaleAllRecords(false);
+			}
+			break;
+		default:
+			break;
+		}
+	}
+}
+
+SKSEPluginInfo(
+	.Version = REL::Version{ 0, 4, 0, 0 },
+	.Name = "LivesAfterQuests"sv,
+	.Author = "CorpseK"sv,
+	.RuntimeCompatibility = SKSE::VersionIndependence::AddressLibrary)
+
+SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
+{
+	SKSE::Init(a_skse);
+	SetupLog();
+	logger::info("LivesAfterQuests loaded (game {})", REL::Module::get().version().string());
+	SKSE::GetMessagingInterface()->RegisterListener(OnMessage);
+	return true;
+}

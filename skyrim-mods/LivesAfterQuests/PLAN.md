@@ -1,8 +1,8 @@
 # Kế hoạch
 
-Mục tiêu: đăng Nexus, gọn nhẹ, replacer nào cũng dùng được, chỉ cần plugin SKSE phổ biến.
+Mục tiêu: đăng Nexus, gọn nhẹ, replacer nào cũng dùng được, chỉ cần SKSE và Address Library.
 
-## Có trong 0.3.0
+## Có trong 0.4.0
 12 người, điều kiện và cách hoạt động: xem [README.md](README.md).
 
 ## Không làm

@@ -1,4 +1,4 @@
-# Lives After Quests (bản thử 0.3.0)
+# Lives After Quests (bản thử 0.4.0)
 
 Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower được.
 
@@ -35,36 +35,34 @@ Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower 
 - `check_voices.py` dò xem bản gốc có đủ file giọng cho từng câu không.
 
 ## Level
-`SKSE/Plugins/SkyPatcher/npc/LivesAfterQuests/LivesAfterQuests.ini`: level theo người chơi, tối đa 45, và cờ protected như follower gốc.
-Sửa `calcLevelMax` trong file đó để đổi mức tối đa. Không có SkyPatcher thì mod vẫn chạy, level giữ như bản gốc.
+`LivesAfterQuests.dll` (plugin SKSE, một DLL cho SE, AE và VR) cho level theo người chơi, tối đa 45, và đặt cờ protected như đa số follower gốc.
+Plugin chỉ đổi record NPC trong bộ nhớ sau khi game nạp xong mọi mod, không hook, không lưu gì vào save.
+Chỉnh trong `SKSE/Plugins/LivesAfterQuests.ini`: `iMaxLevel`, `bScaleLevel`, `bProtected`. Mod khác đã cho ai mức cao hơn thì giữ mức đó.
+
+## Cần có
+SKSE và Address Library. Không cần RDO hay SkyPatcher. Thiếu DLL thì mod vẫn chạy, level giữ như bản gốc.
 
 ## Build
-```
-python build_esl.py build
-```
-Tạo esp, seq và ini trong `build/`. Biên dịch ba file trong `Scripts/Source` bằng PapyrusCompiler của
-Creation Kit với nguồn script vanilla, ra `Scripts/*.pex`.
+- DLL, ini, esp, seq: GitHub Actions `Build SKSE plugins`, artifact `LivesAfterQuests` (dùng chung khung build với FollowerOutfitUnlock).
+- Riêng esp và seq: `python build_esl.py`, ra thư mục `out/`.
+- Ba file trong `Scripts/Source`: biên dịch bằng PapyrusCompiler của Creation Kit với nguồn script vanilla, ra `Scripts/*.pex`.
 
-Thêm người: chỉ thêm vào cuối các bảng trong `build_esl.py`, vì form id đi theo thứ tự.
+Thêm người: chỉ thêm vào cuối các bảng trong `build_esl.py`, vì form id đi theo thứ tự, và thêm vào `kPeople` trong `src/main.cpp`.
 
 ## Cài bản thử vào MO2
-Trước khi cài, chạy `python check_voices.py "<Skyrim>/Data/Skyrim - Voices_en0.bsa"`. Nếu có dòng MISSING thì vẫn cài, nhưng báo lại các dòng đó.
+1. Chạy `python check_voices.py "<Skyrim>/Data/Skyrim - Voices_en0.bsa"`. Nếu có dòng MISSING thì vẫn cài, nhưng báo lại các dòng đó.
+2. Lấy artifact `LivesAfterQuests` của lần build mới nhất trên nhánh này (tải ở trang run, hoặc `gh run download <run id> -n LivesAfterQuests`).
+3. Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.4.0`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
+4. Biên dịch ba script, chép `*.pex` vào `Scripts/`.
+5. Khi bật 0.4.0 thì tắt 0.1.0.
 
-Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.3.0`, không ghi đè bản cũ và không sửa modlist. Trong đó có
-toàn bộ `build/`, `Scripts/*.pex` và `Scripts/Source/*.psc`. Khi bật 0.3.0 thì tắt 0.1.0.
-
-MD5 của bản 0.3.0:
-- `LivesAfterQuests.esp`: `2ed54e3a6cbb428ee228c2eb96eb5756`
-- `Seq/LivesAfterQuests.seq`: `19658ada9cf9ce60d5b7070db235f035`
-- `SKSE/Plugins/SkyPatcher/npc/LivesAfterQuests/LivesAfterQuests.ini`: `1657d35c5fcd6c5a5f71f78351647b04`
-
-Kiểm tra SkyPatcher đang cài có hiểu `setFlags`, `removeTemplateFlags`, `class`, `calcLevelMax` không.
+MD5: esp `2ed54e3a6cbb428ee228c2eb96eb5756`, seq `19658ada9cf9ce60d5b7070db235f035`.
 
 ## Thử trong game
 1. Load save, đổi location, đợi khoảng 10 giây để thấy thông báo Selveni và Anska có chỗ ở.
 2. Gặp từng người, rủ đi. Nếu đang có follower khác thì câu rủ không hiện, giống bản gốc.
 3. Thử trao đồ, chờ, đi theo, nhờ việc, chia tay.
-4. Bấm vào người đó trong console rồi gõ `getlevel`: bằng level người chơi, tối đa 45.
+4. Bấm vào người đó trong console rồi gõ `getlevel`: bằng level người chơi, tối đa 45. Log: `Documents/My Games/Skyrim Special Edition/SKSE/LivesAfterQuests.log`.
 5. Tắt RDO và lặp lại bước 2, 3 với vài người (dùng save nháp).
 
 Dời nhanh tới từng người bằng console, `prid` xong gõ `moveto player`:

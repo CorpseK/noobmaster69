@@ -1,12 +1,12 @@
 """Build LivesAfterQuests.esp (ESL flag, only master Skyrim.esm) and its .seq file.
 
-usage: python build_esl.py [outdir]      (default: build/)
-The Papyrus scripts are compiled separately, see README.md.
+usage: python build_esl.py [outdir]      (default: out/)
+The SKSE plugin (levels) and the Papyrus scripts are built separately, see README.md.
 """
 import os, struct, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "build")
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
 PLUGIN = "LivesAfterQuests.esp"
 MASTERS = ["Skyrim.esm"]
 OWN = len(MASTERS) << 24
@@ -130,14 +130,6 @@ COMMANDS = [
     (AGREE, OF_COURSE, 0, False, []),
     (REFUSE, DONT_THINK_SO, 0, False, []),
 ]
-
-MAX_LEVEL = 45
-# Name, base NPC, lowest level, stats come from a leveled template, class that template would have given
-LEVELS = [("Eisa Blackthorn", EISA, 6, True, 0x01CE17), ("Salma", SALMA, 3, False, 0),
-          ("Selveni Nethri", 0x03A745, 6, True, 0x01CE14), ("Anska", 0x0443F3, 6, True, 0x039D30),
-          ("Erdi", 0x013271, 6, False, 0), ("Aduri Sarethi", 0x019BFF, 6, False, 0),
-          ("Gemma Uriel", 0x014040, 4, False, 0), ("Endarie", 0x01326F, 6, False, 0), ("Angi", 0x0CAB2F, 10, False, 0),
-          ("Lynly Star-Sung", 0x0136BC, 6, False, 0), ("Wujeeta", 0x013382, 6, False, 0), ("Narri", 0x013654, 4, False, 0)]
 
 
 def sub(s, d): return s.encode() + struct.pack("<H", len(d)) + d
@@ -277,20 +269,6 @@ def faction():
     return rec("FACT", FACTION, 0, [("EDID", Z("LAQ_CompanionFaction")), ("DATA", U32(1))])     # hidden from the player
 
 
-def skypatcher():
-    """Level scaling lives in an ini, so NPC records stay untouched and players can edit the numbers."""
-    out = ["; Lives After Quests: needs SkyPatcher. These people level with the player.",
-           "; calcLevelMin / calcLevelMax are the lowest and highest level; change them as you like.",
-           "; Without SkyPatcher the mod still works, they just keep their vanilla level.", ""]
-    for name, base, low, templated, cls in LEVELS:
-        out.append("; " + name)
-        line = "filterByNpcs=Skyrim.esm|%06X" % base
-        if templated: line += ":removeTemplateFlags=stats:class=Skyrim.esm|%06X" % cls
-        line += ":setFlags=pclevelmult,autocalcstats,protected:level=1000:calcLevelMin=%d:calcLevelMax=%d" % (low, MAX_LEVEL)
-        out.append(line)
-    return "\r\n".join(out) + "\r\n"
-
-
 def main():
     rq, rp = residents()
     dial = dialogue()
@@ -303,11 +281,9 @@ def main():
     hdr = [("HEDR", struct.pack("<fiI", 1.71, records + 5 + topics, 0x880)), ("CNAM", Z("Corpse.K")),
            ("SNAM", Z("Side characters live on after their quests and can be recruited."))]
     for m in MASTERS: hdr += [("MAST", Z(m)), ("DATA", bytes(8))]
-    ini = os.path.join(OUT, "SKSE", "Plugins", "SkyPatcher", "npc", "LivesAfterQuests")
-    for d in (os.path.join(OUT, "Seq"), ini): os.makedirs(d, exist_ok=True)
+    os.makedirs(os.path.join(OUT, "Seq"), exist_ok=True)
     with open(os.path.join(OUT, PLUGIN), "wb") as f: f.write(rec("TES4", 0, 0x200, hdr) + body)
     with open(os.path.join(OUT, "Seq", PLUGIN[:-4] + ".seq"), "wb") as f: f.write(b"".join(U32(q) for q in [QUEST] + [r[0] for r in RESIDENT_IDS] + [GEMMA_QUEST]))
-    with open(os.path.join(ini, "LivesAfterQuests.ini"), "w", newline="") as f: f.write(skypatcher())
     print("wrote", os.path.join(OUT, PLUGIN))
 
 
