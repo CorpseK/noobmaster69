@@ -106,7 +106,7 @@ RECRUITS = [
      [stage_done(0x0A2C9B, 25)]),                                       # Favor252: Thane of Haafingar
     ("Aduri", 0x019BFF, HOW_ARGUE, "There's more to see than this farm. Travel with me.",
      [stage_done(0x0C9BA0, 200)]),                                      # NN01: A Return To Your Roots
-    ("Gemma", 0x014040, HOW_ARGUE, "You've had enough of this mill. Come with me.",
+    ("Gemma", 0x014040, HOW_ARGUE, "You've had enough of this mine. Come with me.",
      [ctda(">=", 1.0, 403, PLAYER, alias=A_PERSON)]),                   # her sister likes the player: sold her firewood
     ("Endarie", 0x01326F, JUST_ONCE, "The shop can spare you for a while. Come with me.",
      [ctda("==", 0.0, 74, 0x0AC96B), stage_done(0x0C7D1C, 200)]),       # invested; wore Taarie's outfit to the palace

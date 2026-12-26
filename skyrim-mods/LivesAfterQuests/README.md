@@ -1,4 +1,4 @@
-# Lives After Quests (bản thử 0.4.0)
+# Lives After Quests (bản thử 0.4.1)
 
 Nhân vật phụ sống tiếp sau quest của họ và rủ đi làm follower được.
 
@@ -52,11 +52,13 @@ Thêm người: chỉ thêm vào cuối các bảng trong `build_esl.py`, vì fo
 ## Cài bản thử vào MO2
 1. Chạy `python check_voices.py "<Skyrim>/Data/Skyrim - Voices_en0.bsa"`. Nếu có dòng MISSING thì vẫn cài, nhưng báo lại các dòng đó.
 2. Lấy artifact `LivesAfterQuests` của lần build mới nhất trên nhánh này (tải ở trang run, hoặc `gh run download <run id> -n LivesAfterQuests`).
-3. Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.4.0`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
+3. Tạo thư mục mới `MO2/mods/LivesAfterQuests 0.4.1`, không ghi đè bản cũ và không sửa modlist. Chép toàn bộ artifact vào đó.
 4. Biên dịch ba script, chép `*.pex` vào `Scripts/`.
-5. Khi bật 0.4.0 thì tắt 0.1.0.
+5. Khi bật 0.4.1 thì tắt các bản cũ.
 
-MD5: esp `2ed54e3a6cbb428ee228c2eb96eb5756`, seq `19658ada9cf9ce60d5b7070db235f035`.
+0.4.1 chỉ sửa câu mời Gemma: DLL, seq và script giống 0.4.0, chỉ thay esp.
+
+MD5: esp `1a7aca41bb06bc0439cc0702d99aec42`, seq `19658ada9cf9ce60d5b7070db235f035`.
 
 ## Thử trong game
 1. Load save, đổi location, đợi khoảng 10 giây để thấy thông báo Selveni và Anska có chỗ ở.
