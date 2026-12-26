@@ -1,6 +1,8 @@
-"""Build LivesAfterQuests.esp (ESL flag, only master Skyrim.esm) and its .seq file.
+"""Build LivesAfterQuests.esp (ESL flag) and its .seq file.
 
 usage: python build_esl.py [outdir]      (default: out/)
+Relationship Dialogue Overhaul (RDO) is a master although no record of it is used: it has the follower commands and
+greetings for every voice, and as a master nobody ends up with a follower who takes no orders.
 The SKSE plugin (levels) and the Papyrus scripts are built separately, see README.md.
 """
 import os, struct, sys
@@ -8,10 +10,9 @@ import os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "out")
 PLUGIN = "LivesAfterQuests.esp"
-MASTERS = ["Skyrim.esm"]
+MASTERS = ["Skyrim.esm", "Relationship Dialogue Overhaul.esp"]
 OWN = len(MASTERS) << 24
-QUEST, PACKAGE = OWN | 0x800, OWN | 0x801          # 0x802 to 0x804 were used by 0.1.0 and 0.2.0, keep them free
-FACTION = OWN | 0x805                               # people recruited through this mod
+QUEST, PACKAGE = OWN | 0x800, OWN | 0x801          # keep free, used by test versions: 0x802 to 0x805, 0x830 to 0x836, 0x850 to 0x85E
 
 # Skyrim.esm
 PLAYER = 0x14
@@ -22,7 +23,6 @@ INN_BED_FACTION = 0x0D2995                          # owns the guest bed 027E57
 POTENTIAL_FOLLOWER, CURRENT_FOLLOWER = 0x05C84D, 0x05C84E
 FOLLOWER_COUNT = 0x0BCC98                           # global PlayerFollowerCount
 DIALOGUE_FOLLOWER, DIALOGUE_FAVOR_GENERIC = 0x0750BA, 0x05A6DC
-DISMISSED_FOLLOWER = 0x05C84C
 SANDBOX_TEMPLATE = 0x01C254
 
 A_PLAYER, A_EISA, A_SALMA = 0, 1, 2                 # alias ids
@@ -64,31 +64,18 @@ def ctda(op, val, func, p1=0, p2=0, alias=-1):
 def stage_done(quest_id, stage): return ctda("==", 1.0, 59, quest_id, stage)
 
 
-# Vanilla shared lines, recorded for every voice below, so no voice file is shipped and RDO is not needed.
-UNDERSTAND, OF_COURSE = 0x0DBA21, 0x0DBA22          # "I understand." / "Of course."
+# Vanilla shared lines, recorded for every voice below, so no voice file is shipped.
 JUST_ONCE = 0x0E0CBA                                # "Okay. Just this once."
 HOW_ARGUE = 0x0E0CBB                                # "How can I argue with that?"
 TALKED_INTO = 0x0E0CBC                              # "Okay, okay. You've talked me into it."
-DONT_THINK_SO = 0x0E0CC4                            # "Nah. I don't think so."
 GLAD_DECISION = 0x0ABD8A                            # "Excellent. I think you'll be glad that you made this decision."
-KNOW_WHERE = 0x0ABD8B                               # "If you change your mind, you know where to find me."
 MANY_THANKS = 0x0B80A3                              # "Many thanks!" (FemaleArgonian)
 SURE = 0x0D8DAD                                     # "Sure." (FemaleNord)
 
-# Vanilla topics that get extra answers. Their own fields are repeated as they are in Skyrim.esm.
+# Vanilla topic that gets extra answers. Its own fields are repeated as they are in Skyrim.esm (RDO keeps them too).
 # form id, editor id, text, priority, branch, quest, DATA, subtype, last vanilla INFO
 RECRUIT_TOPIC = (0x0B0EE6, "DialogueFavorGenericFollowBranchTopic", "Follow me. I need your help.", 18.0, 0x0B0EF8,
                  DIALOGUE_FAVOR_GENERIC, 0, b"CUST", 0x0FE6F7)
-TRADE = (0x060020, "DialogueFollowerTradeTopic", "I need to trade some things with you.", 25.0, 0x060024,
-         DIALOGUE_FOLLOWER, 0, b"CUST", 0x0D8DC1)
-FOLLOW = (0x075083, "DialogueFollowerFollowTopic", "Follow me.", 95.0, 0x0750BD, DIALOGUE_FOLLOWER, 0, b"CUST", 0x0D8DB3)
-WAIT = (0x075084, "DialogueFollowerWaitTopic", "Wait here.", 95.0, 0x0750BC, DIALOGUE_FOLLOWER, 0, b"CUST", 0x0D8E1C)
-DISMISS = (0x05C80C, "DialogueFollowerDismissTopic", "It's time for us to part ways.", 10.0, 0x05C84F,
-           DIALOGUE_FOLLOWER, 0, b"CUST", 0x0D8DD4)
-FAVOR = (0x026E0E, "DialogueFollowerFavorStateTopic", "I need you to do something.", 75.0, 0x027095,
-         DIALOGUE_FOLLOWER, 0, b"CUST", 0x0DE50E)
-AGREE = (0x026EC9, None, None, 50.0, 0, DIALOGUE_FOLLOWER, 0x00100400, b"AGRE", 0x0FE6F3)
-REFUSE = (0x026EC3, None, None, 50.0, 0, DIALOGUE_FOLLOWER, 0x00110400, b"REFU", 0x0FE6F8)
 
 # Gemma's condition reads her sister. Ganna is not a persistent reference, so a quest alias has to find her,
 # and conditions can only use aliases of the quest that owns the topic: Gemma gets her own quest and topic.
@@ -118,43 +105,6 @@ RECRUITS = [
      [stage_done(0x041FD2, 200)]),
     ("Narri", 0x013654, GLAD_DECISION, "Still want to come along on one of my adventures?",
      [stage_done(0x0A34DE, 25)]),                                       # Favor258: Thane of Falkreath
-]
-# Topic, answer, vanilla INFO whose script fragment does the work, ends the conversation, extra conditions.
-# Voices with vanilla follower lines keep those, because ours come last in each topic.
-COMMANDS = [
-    (TRADE, OF_COURSE, 0x07A1E8, False, []),
-    (FOLLOW, OF_COURSE, 0x07A1EB, True, [ctda("==", 1.0, 14, 95)]),     # actor value WaitingForPlayer
-    (WAIT, UNDERSTAND, 0x07A1E9, True, [ctda("==", 0.0, 14, 95)]),
-    (DISMISS, KNOW_WHERE, 0x07A1EA, True, []),
-    (FAVOR, OF_COURSE, 0x0E1567, True, []),
-    (AGREE, OF_COURSE, 0, False, []),
-    (REFUSE, DONT_THINK_SO, 0, False, []),
-]
-
-# Greetings while they travel with the player. Vanilla has none for these voices (Mjoll's are tied to her), so they
-# would fall back to their town lines. The other voices keep the vanilla follower greetings.
-HELLO_TOPIC = (0x0284F6, "DialogueFollowerHellos", None, 50.0, 0, DIALOGUE_FOLLOWER, 0x00490700, b"HELO", 0x0D8DF4)
-CURRENT_HIRELING = 0x0BD738                         # hirelings have their own greetings
-NORD, COWARD, SHRILL, ELF_HAUGHTY, ARGONIAN = 0x013AE7, 0x013AE5, 0x013BC3, 0x013AF1, 0x013AEF
-# Voice, waiting (None = both), line. Only add at the end: form ids follow the position.
-# FemaleNord uses shared lines. The others point to the voice's own greeting in DialogueGeneric, because no shared line
-# fits: vanilla only shares lines from shared topics, so whether these are heard has to be tested in game.
-HELLOS = [
-    (NORD, False, 0x0C1390),                        # "Good job out there. Glad you were with us."
-    (NORD, False, 0x0E7203),                        # "What are your thoughts on all this?"
-    (NORD, False, 0x06B151),                        # "Keep your eyes open."
-    (NORD, None, 0x0D74E6),                         # "How are you feeling?"
-    (NORD, True, 0x06B154),                         # "The waiting... the insufferable waiting."
-    (COWARD, None, 0x0A9577),                       # "Y...Yes?"
-    (COWARD, None, 0x0A9B40),                       # "You want something from me?"
-    (SHRILL, None, 0x02846D),                       # "Yeah? What?"
-    (SHRILL, None, 0x021D12),                       # "Good to see you. At least you know how to treat someone properly."
-    (ELF_HAUGHTY, None, 0x0A9B3B),                  # "You want something from me?"
-    (ELF_HAUGHTY, None, 0x0A9B3C),                  # "Speak quickly."
-    (ELF_HAUGHTY, None, 0x022540),                  # "So nice to have pleasant company for a change."
-    (ARGONIAN, None, 0x0A9B3E),                     # "Tidings."
-    (ARGONIAN, None, 0x0A9B3F),                     # "You have questions?"
-    (ARGONIAN, None, 0x0225F0),                     # "It is our most favored company."
 ]
 
 
@@ -221,23 +171,15 @@ def residents():
     return quests, packs
 
 
-def vanilla_fragment(info):
-    """Reuse the script fragment of a vanilla follower INFO, so mods that replace those scripts still apply."""
-    name = "TIF__%08X" % info
-    props = [p_obj("pDialogueFollower", DIALOGUE_FOLLOWER)] if info == 0x07A1EA else []
-    if info == 0x07A1EA: props.insert(0, p_obj("DismissedFollowerFaction", DISMISSED_FOLLOWER))
-    return fragment(name, props)
-
-
 def fragment(name, props):
     return (struct.pack("<hhH", 5, 2, 1) + script(name, props)
             + b"\x02\x02" + wstr(name) + b"\x01" + wstr(name) + wstr("Fragment_0"))
 
 
-def info(fid, after, line, conditions, vmad=None, goodbye=True, prompt=None, random=0):
+def info(fid, after, line, conditions, vmad=None, goodbye=True, prompt=None):
     """An answer that shares the response (text and voice file) of a vanilla shared line."""
     subs = [("VMAD", vmad)] if vmad else []
-    subs += [("ENAM", struct.pack("<HH", goodbye | random, 0)), ("PNAM", U32(after)), ("CNAM", b"\0"),
+    subs += [("ENAM", struct.pack("<HH", goodbye, 0)), ("PNAM", U32(after)), ("CNAM", b"\0"),
              ("DNAM", U32(line))] + conditions
     if prompt: subs.append(("RNAM", Z(prompt)))
     return rec("INFO", fid, 0, subs)
@@ -258,7 +200,7 @@ def dialogue():
     is_id = lambda base: ctda("==", 1.0, 72, base)
     free = [ctda("==", 0.0, 74, FOLLOWER_COUNT), ctda("==", 0.0, 71, CURRENT_FOLLOWER),
             ctda(">=", 0.0, 403, PLAYER)]               # GetRelationshipRank: not an enemy
-    recruit = fragment("LAQ_Recruit", [p_obj("pDialogueFollower", DIALOGUE_FOLLOWER), p_obj("CompanionFaction", FACTION)])
+    recruit = fragment("LAQ_Recruit", [p_obj("pDialogueFollower", DIALOGUE_FOLLOWER)])
     after, infos, gemma = RECRUIT_TOPIC[-1], [], b""
     for i, (name, base, line, prompt, conditions) in enumerate(RECRUITS):
         fid = OWN | 0x840 + i
@@ -271,21 +213,7 @@ def dialogue():
             continue
         infos.append(info(fid, after, line, [is_id(base)] + conditions + free, recruit, prompt=prompt))
         after = fid
-    out = gemma + vanilla_topic(RECRUIT_TOPIC, infos)
-    for i, (topic, line, frag, goodbye, conditions) in enumerate(COMMANDS):
-        conds = [ctda("==", 1.0, 71, FACTION), ctda("==", 1.0, 71, CURRENT_FOLLOWER)] + conditions
-        out += vanilla_topic(topic, [info(OWN | 0x830 + i, topic[-1], line, conds,
-                                          vanilla_fragment(frag) if frag else None, goodbye)])
-    after, infos = HELLO_TOPIC[-1], []
-    for i, (voice, waiting, line) in enumerate(HELLOS):
-        conds = [ctda("==", 1.0, 71, FACTION), ctda("==", 1.0, 71, CURRENT_FOLLOWER), ctda("==", 1.0, 426, voice),
-                 ctda("==", 0.0, 71, CURRENT_HIRELING)]
-        if waiting is not None: conds.append(ctda("==", float(waiting), 14, 95))
-        infos.append(info(OWN | 0x850 + i, after, line, conds, goodbye=False,
-                          random=0x02 if voice in [h[0] for h in HELLOS[i + 1:]] else 0x22))       # random, random end
-        after = OWN | 0x850 + i
-    out += vanilla_topic(HELLO_TOPIC, infos)
-    return out
+    return gemma + vanilla_topic(RECRUIT_TOPIC, infos)
 
 
 def gemma_quest():
@@ -300,20 +228,16 @@ def gemma_quest():
     return quest, branch
 
 
-def faction():
-    return rec("FACT", FACTION, 0, [("EDID", Z("LAQ_CompanionFaction")), ("DATA", U32(1))])     # hidden from the player
-
-
 def main():
     rq, rp = residents()
     dial = dialogue()
     gq, branch = gemma_quest()
-    body = (grup(b"FACT", 0, faction()) + grup(b"DIAL", 0, dial) + grup(b"QUST", 0, quest() + rq + gq)
+    body = (grup(b"DIAL", 0, dial) + grup(b"QUST", 0, quest() + rq + gq)
             + grup(b"PACK", 0, package(PACKAGE, "LAQ_NightgateSandbox", INN_MARKER) + rp)
             + grup(b"DLBR", 0, branch))
-    topics = 3 + len(COMMANDS)
-    records = 1 + topics + len(RECRUITS) + len(COMMANDS) + len(HELLOS) + 2 + 2 * len(RESIDENTS) + 2
-    hdr = [("HEDR", struct.pack("<fiI", 1.71, records + 5 + topics, 0x880)), ("CNAM", Z("Corpse.K")),
+    topics = 2                                          # the vanilla one and Gemma's
+    records = topics + len(RECRUITS) + 2 + 2 * len(RESIDENTS) + 2
+    hdr = [("HEDR", struct.pack("<fiI", 1.71, records + 4 + topics, 0x880)), ("CNAM", Z("Corpse.K")),
            ("SNAM", Z("Side characters live on after their quests and can be recruited."))]
     for m in MASTERS: hdr += [("MAST", Z(m)), ("DATA", bytes(8))]
     os.makedirs(os.path.join(OUT, "Seq"), exist_ok=True)

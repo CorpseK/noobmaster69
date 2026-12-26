@@ -3,11 +3,9 @@ Scriptname LAQ_Recruit extends TopicInfo
 Properties are filled by build_esl.py.}
 
 Quest Property pDialogueFollower Auto
-Faction Property CompanionFaction Auto  ; opens our follower commands, for voices without vanilla ones
 
 Function Fragment_0(ObjectReference akSpeakerRef)
 	Actor who = akSpeakerRef as Actor
-	who.AddToFaction(CompanionFaction)
 	; Townspeople flee from fights and help nobody, which makes for a useless follower.
 	If who.GetBaseActorValue("Confidence") < 3.0
 		who.SetActorValue("Confidence", 3.0)

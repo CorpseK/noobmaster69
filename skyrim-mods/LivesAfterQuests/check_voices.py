@@ -15,13 +15,10 @@ VOICES = {"femalenord": ["Eisa", "Anska", "Angi", "Lynly", "Narri"], "femalecowa
 
 have = {(folder.lower().split("\\")[-1], name.lower()[-14:-4]) for folder, name, _, _ in read_bsa(sys.argv[1])[3]
         if "skyrim.esm" in folder.lower()}
-VOICE_IDS = {"femalenord": b.NORD, "femalecoward": b.COWARD, "femaleshrill": b.SHRILL,
-             "femaleelfhaughty": b.ELF_HAUGHTY, "femaleargonian": b.ARGONIAN}
 answers = {r[0]: r[2] for r in b.RECRUITS}
 missing = 0
 for voice, people in VOICES.items():
-    for line in sorted({answers[p] for p in people} | {c[1] for c in b.COMMANDS}
-                       | {h[2] for h in b.HELLOS if h[0] == VOICE_IDS.get(voice)}):
+    for line in sorted({answers[p] for p in people}):
         ok = (voice, "%08x_1" % line) in have
         missing += not ok
         print("ok     " if ok else "MISSING", voice, "%08X" % line)
